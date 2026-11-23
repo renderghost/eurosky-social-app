@@ -522,7 +522,7 @@ describe('social posts', () => {
     ).toMatchObject({fontSize: 16})
   })
 
-  it('places the media below the post text', () => {
+  it('places the media above the post text, like news cards', () => {
     render(<NewsCard article={imagePost} size="standard" />)
     const all = screen.root.findAll(
       node =>
@@ -531,8 +531,8 @@ describe('social posts', () => {
           node.props.testID === 'newsCardMedia'),
     )
     expect(all.map(node => node.props.testID as string)).toEqual([
-      'newsCardSocialText',
       'newsCardMedia',
+      'newsCardSocialText',
     ])
   })
 

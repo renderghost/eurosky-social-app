@@ -76,6 +76,8 @@ import {ListFooter} from '#/components/Lists'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
+import {type PostThreadListItem} from '#/features/publishers/postPage/conversation/conversation'
+import {usePublisherPostPage} from '#/features/publishers/postPage/conversation/usePublisherPostPage'
 import {publisherThreadArticle} from '#/features/publishers/threadArticle'
 
 const PARENT_CHUNK_SIZE = IS_NATIVE ? 5 : 20
@@ -559,6 +561,15 @@ export function PostThread({
     )
   }, [slices, showReplySkeletons])
 
+  // EUROSKY: the news post page's reading column and conversation tabs.
+  const publisherPostPage = usePublisherPostPage({
+    items: deferredSlices,
+    view: thread.state.view,
+    sort: thread.state.sort,
+    setSort: setSortWrapped,
+    onReply: onReplyToAnchor,
+  })
+
   const isTombstoneView = useMemo(() => {
     if (deferredSlices.length > 1) return false
     return deferredSlices.every(
@@ -739,7 +750,8 @@ export function PostThread({
         <Layout.Header.Slot>
           <HeaderDropdown
             sort={thread.state.sort}
-            setSort={setSortWrapped}
+            setSort={publisherPostPage.setSort}
+            mostLiked={publisherPostPage.mostLiked}
             view={thread.state.view}
             setView={setViewWrapped}
             showReader={hasOpThreadChain || thread.state.view === 'reader'}
@@ -757,18 +769,21 @@ export function PostThread({
           feedDescriptor={feedFeedback.feedDescriptor}>
           <List
             ref={listRef}
-            data={deferredSlices}
-            renderItem={renderItem}
+            data={publisherPostPage.items}
+            renderItem={publisherPostPage.renderItem(renderItem)}
             keyExtractor={keyExtractor}
             onContentSizeChange={platform({
               web: onContentSizeChangeWebOnly,
               default: onContentSizeChangeNativeOnly,
             })}
             onStartReached={onStartReached}
-            onEndReached={onEndReached}
+            onEndReached={() => {
+              onEndReached()
+              publisherPostPage.onEndReached()
+            }}
             onEndReachedThreshold={4}
             onStartReachedThreshold={1}
-            onItemSeen={(item: ReaderItem) => {
+            onItemSeen={(item: PostThreadListItem) => {
               // Track post:view for parent posts and replies (non-anchor posts)
               if (item.type === 'threadPost' && item.depth !== 0) {
                 trackThreadItemView(item.value.post)
@@ -932,6 +947,6 @@ function MobileComposePrompt({onPressReply}: {onPressReply: () => unknown}) {
   )
 }
 
-const keyExtractor = (item: ReaderItem) => {
+const keyExtractor = (item: PostThreadListItem) => {
   return item.key
 }

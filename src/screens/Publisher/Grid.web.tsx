@@ -1,22 +1,38 @@
+import {Children} from 'react'
+
+import {useTheme} from '#/alf'
+
+/** Cells are separated by hairlines with no gaps, like Discover's grid. */
+const CELL_PADDING = 24
+
 export function PublisherGrid({
   children,
-  wide,
+  columns,
 }: {
   children: React.ReactNode
-  wide: boolean
+  columns: number
 }) {
+  const t = useTheme()
+  const rule = `1px solid ${t.atoms.border_contrast_low.borderColor}`
   return (
     <div
       data-testid="publisherDirectoryList"
       style={{
         display: 'grid',
-        gridTemplateColumns: wide
-          ? 'repeat(2, minmax(0, 1fr))'
-          : 'minmax(0, 1fr)',
-        gap: 16,
-        padding: 16,
+        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
       }}>
-      {children}
+      {Children.toArray(children).map((child, index) => (
+        <div
+          key={index}
+          style={{
+            minWidth: 0,
+            padding: CELL_PADDING,
+            borderBottom: rule,
+            ...(index % columns < columns - 1 ? {borderRight: rule} : {}),
+          }}>
+          {child}
+        </div>
+      ))}
     </div>
   )
 }

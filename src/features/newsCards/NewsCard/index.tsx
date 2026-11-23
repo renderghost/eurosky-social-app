@@ -242,7 +242,6 @@ function NewsCardInner({
       ) : (
         story
       )}
-      {social && !isCompact && media}
       {isLead && <View style={a.flex_1} pointerEvents="none" />}
       <CardActions post={post} createdAt={article.item.record.createdAt} />
     </View>
@@ -301,7 +300,7 @@ function NewsCardInner({
         </>
       ) : (
         <>
-          {!social && media}
+          {media}
           {body}
         </>
       )}
