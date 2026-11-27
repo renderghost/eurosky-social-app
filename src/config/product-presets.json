@@ -65,7 +65,9 @@
         "Start": {"contentWidth": "wide"},
         "Publisher": {"contentWidth": "wide"},
         "PublisherDirectory": {"contentWidth": "wide"},
-        "PostThread": {"contentWidth": "wide"}
+        "PostThread": {"contentWidth": "wide"},
+        "NewsWelcome": {"contentWidth": "wide"},
+        "NewsWelcomeHome": {"contentWidth": "wide"}
       }
     },
     "capabilities": {

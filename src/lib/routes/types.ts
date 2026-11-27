@@ -35,6 +35,9 @@ export type CommonNavigatorParams = {
   Lists: undefined
   NewsFeed: undefined
   NewsSettings: undefined
+  /** Dev-only onboarding prototype (`src/features/newsOnboarding`). */
+  NewsWelcome: {persona?: 'new' | 'social'} | undefined
+  NewsWelcomeHome: undefined
   Frontpage: {name?: string; view?: 'conversation'}
   PublisherDirectory: undefined
   Following: undefined
