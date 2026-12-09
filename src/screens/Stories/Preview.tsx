@@ -1,5 +1,6 @@
 import {View} from 'react-native'
 
+import {moderationOptsOverrideContext} from '#/state/preferences/moderation-opts'
 import {
   ArchivedStoryBody,
   StoryBody,
@@ -16,6 +17,11 @@ import {
   RowStoryCard,
   StoryBand,
 } from '#/features/stories/components/StoryCards'
+import {
+  ConversationList,
+  VideoRow,
+} from '#/features/stories/components/StoryConversation'
+import {hasVideo} from '#/features/stories/conversation'
 import {buildStoryGroups} from '#/features/stories/groups'
 import {
   PREVIEW_ARCHIVED_STORY,
@@ -23,6 +29,10 @@ import {
   PREVIEW_STORIES,
   PREVIEW_STORY_PAGE,
 } from '#/features/stories/preview/fixtures'
+import {
+  PREVIEW_MODERATION_OPTS,
+  PREVIEW_POSTS,
+} from '#/features/stories/preview/posts'
 import {StoriesItem, storyGroupItems} from './StoriesItems'
 
 /*
@@ -49,98 +59,82 @@ export function StoriesPreviewScreen() {
     {type: 'caughtUp' as const, key: 'caughtUp'},
   ]
   return (
-    <Layout.Screen testID="storiesPreviewScreen">
-      <Layout.Content>
-        <View
-          style={[
-            a.w_full,
-            a.px_xl,
-            a.py_2xl,
-            a.gap_2xl,
-            {maxWidth: 1400, alignSelf: 'center'},
-          ]}>
-          <Section title="Story page (EUR-757)">
-            <StoryBody
-              story={PREVIEW_STORY_PAGE}
-              related={PREVIEW_MORE_STORIES.slice(0, 7)}
-              aside={<AsidePlaceholder />}
-            />
-          </Section>
-          <Section title="Story page: closed story (note only)">
-            <StoryBody
-              story={{
-                ...PREVIEW_STORY_PAGE,
-                state: 'closed',
-                events: PREVIEW_STORY_PAGE.events.slice(4),
-              }}
-              related={[]}
-            />
-          </Section>
-          <Section title="Story page: archived story">
-            <ArchivedStoryBody story={PREVIEW_ARCHIVED_STORY} />
-          </Section>
-          <Section title="Story page: unknown story">
-            <StoryNotFound />
-          </Section>
-          <Section title="Stories tab (EUR-756): groups as the tab builds them">
-            {tabItems.map(item => (
-              <StoriesItem key={item.key} item={item} onRetry={() => {}} />
-            ))}
-          </Section>
-          <Section title="Stories tab: account server without news access (403)">
-            <StoriesError
-              error={new DutchApiError(403, 'preview')}
-              onRetry={() => {}}
-            />
-          </Section>
-          <Section title="Stories tab: other load failure">
-            <StoriesError
-              error={new DutchApiError(500, 'preview')}
-              onRetry={() => {}}
-            />
-          </Section>
-          <Section title="Story cards: hero, band of two, band of three, rows">
-            <HeroStoryCard card={cards[0]} />
-            <StoryBand cards={cards.slice(1, 3)} size="two" />
-            <StoryBand cards={cards.slice(3, 6)} size="three" />
-            <View>
-              {cards.slice(6).map(card => (
-                <RowStoryCard key={card.key} card={card} />
+    <moderationOptsOverrideContext.Provider value={PREVIEW_MODERATION_OPTS}>
+      <Layout.Screen testID="storiesPreviewScreen">
+        <Layout.Content>
+          <View
+            style={[
+              a.w_full,
+              a.px_xl,
+              a.py_2xl,
+              a.gap_2xl,
+              {maxWidth: 1400, alignSelf: 'center'},
+            ]}>
+            <Section title="Story page (EUR-757)">
+              <StoryBody
+                story={PREVIEW_STORY_PAGE}
+                related={PREVIEW_MORE_STORIES.slice(0, 7)}
+                aside={<ConversationList posts={PREVIEW_POSTS} />}
+                video={<VideoRow posts={PREVIEW_POSTS.filter(hasVideo)} />}
+              />
+            </Section>
+            <Section title="Conversation: no posts yet, and loading">
+              <ConversationList posts={[]} />
+              <ConversationList posts={undefined} loading />
+            </Section>
+            <Section title="Story page: closed story (note only)">
+              <StoryBody
+                story={{
+                  ...PREVIEW_STORY_PAGE,
+                  state: 'closed',
+                  events: PREVIEW_STORY_PAGE.events.slice(4),
+                }}
+                related={[]}
+              />
+            </Section>
+            <Section title="Story page: archived story">
+              <ArchivedStoryBody story={PREVIEW_ARCHIVED_STORY} />
+            </Section>
+            <Section title="Story page: unknown story">
+              <StoryNotFound />
+            </Section>
+            <Section title="Stories tab (EUR-756): groups as the tab builds them">
+              {tabItems.map(item => (
+                <StoriesItem key={item.key} item={item} onRetry={() => {}} />
               ))}
-            </View>
-          </Section>
-          <Section title="Without images">
-            <HeroStoryCard card={withoutImages[1]} />
-            <StoryBand cards={withoutImages.slice(2, 4)} size="two" />
-            <StoryBand cards={withoutImages.slice(4, 7)} size="three" />
-            <RowStoryCard card={withoutImages[7]} />
-          </Section>
-        </View>
-      </Layout.Content>
-    </Layout.Screen>
-  )
-}
-
-/** Where the conversation column goes; built in EUR-758. */
-function AsidePlaceholder() {
-  const t = useTheme()
-  return (
-    <View
-      style={[
-        a.p_lg,
-        a.rounded_sm,
-        a.border,
-        t.atoms.border_contrast_low,
-        {borderStyle: 'dashed', minHeight: 320},
-      ]}>
-      <Text style={[a.text_md, a.font_bold, t.atoms.text_contrast_medium]}>
-        Conversation column (EUR-758)
-      </Text>
-      <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
-        Posts linking to the coverage, and Share story, go here. Beside the
-        story on wide screens; after the top-line on phones.
-      </Text>
-    </View>
+            </Section>
+            <Section title="Stories tab: account server without news access (403)">
+              <StoriesError
+                error={new DutchApiError(403, 'preview')}
+                onRetry={() => {}}
+              />
+            </Section>
+            <Section title="Stories tab: other load failure">
+              <StoriesError
+                error={new DutchApiError(500, 'preview')}
+                onRetry={() => {}}
+              />
+            </Section>
+            <Section title="Story cards: hero, band of two, band of three, rows">
+              <HeroStoryCard card={cards[0]} />
+              <StoryBand cards={cards.slice(1, 3)} size="two" />
+              <StoryBand cards={cards.slice(3, 6)} size="three" />
+              <View>
+                {cards.slice(6).map(card => (
+                  <RowStoryCard key={card.key} card={card} />
+                ))}
+              </View>
+            </Section>
+            <Section title="Without images">
+              <HeroStoryCard card={withoutImages[1]} />
+              <StoryBand cards={withoutImages.slice(2, 4)} size="two" />
+              <StoryBand cards={withoutImages.slice(4, 7)} size="three" />
+              <RowStoryCard card={withoutImages[7]} />
+            </Section>
+          </View>
+        </Layout.Content>
+      </Layout.Screen>
+    </moderationOptsOverrideContext.Provider>
   )
 }
 

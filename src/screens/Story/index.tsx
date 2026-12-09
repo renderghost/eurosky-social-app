@@ -10,6 +10,11 @@ import {atoms as a} from '#/alf'
 import * as Layout from '#/components/Layout'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {StoriesWidth} from '#/features/stories/components/StoriesWidth'
+import {
+  StoryConversation,
+  StoryVideos,
+} from '#/features/stories/components/StoryConversation'
+import {linkedPostUris} from '#/features/stories/conversation'
 import {isNewsNotFoundError} from '#/features/stories/errors'
 import {
   createStoryQueryKey,
@@ -81,7 +86,14 @@ export function StoryScreen({route, navigation}: Props) {
             ) : isArchivedStory(thread) ? (
               <ArchivedStoryBody story={thread} />
             ) : (
-              <StoryBody story={thread} related={related?.data} />
+              <StoryBody
+                story={thread}
+                related={related?.data}
+                aside={
+                  <StoryConversation uris={linkedPostUris(thread.events)} />
+                }
+                video={<StoryVideos uris={linkedPostUris(thread.events)} />}
+              />
             )}
           </StoriesWidth>
         </View>

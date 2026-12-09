@@ -38,11 +38,14 @@ export function StoryBody({
   story,
   related,
   aside,
+  video,
 }: {
   story: DutchThread
   /** Current stories on the same top topic; undefined while loading. */
   related: DutchThread[] | undefined
   aside?: React.ReactNode
+  /** The video row; renders nothing when the posts carry no video. */
+  video?: React.ReactNode
 }) {
   const {gtTablet} = useBreakpoints()
   const {contentLanguages} = useLanguagePrefs()
@@ -55,6 +58,7 @@ export function StoryBody({
       {closed && <ClosedNote />}
       <StoryTopLine top={top} timeline={timeline} />
       {!gtTablet && aside}
+      {video}
       <Coverage story={story} />
       <RelatedStories
         stories={related ? relatedStories(related, story.key) : []}

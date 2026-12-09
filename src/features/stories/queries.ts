@@ -1,8 +1,9 @@
+import {type AtUriString} from '@atproto/syntax'
 import {useInfiniteQuery, useQueries, useQuery} from '@tanstack/react-query'
 
 import {STALE} from '#/state/queries'
 import {createQueryKey} from '#/state/queries/util'
-import {useMaybePdsClient} from '#/state/session'
+import {useAppviewClient, useMaybePdsClient} from '#/state/session'
 import {
   buildDutchApiUrl,
   DUTCH_WORLD_SCOPE,
@@ -15,6 +16,8 @@ import {
   type DutchStoryResponse,
   type DutchThreadsResponse,
 } from '#/features/news/dutch/types'
+import {app} from '#/lexicons'
+import {chunk, inRequestedOrder} from './conversation'
 import {isNewsNotFoundError, retryNewsRead} from './errors'
 import {nextStoriesOffset} from './paging'
 
@@ -235,6 +238,45 @@ export function useArticleLookupQuery({
         if (isNewsNotFoundError(error)) return null
         throw error
       }
+    },
+  })
+}
+
+export const storyPostsQueryKeyRoot = 'storyPosts'
+export const createStoryPostsQueryKey = (args: {uris: string[]}) =>
+  createQueryKey(storyPostsQueryKeyRoot, args)
+
+/** URIs one `getPosts` call takes. */
+const POSTS_PER_LOOKUP = 25
+
+/**
+ * The Bluesky posts the news service named, looked up for their authors,
+ * counts and media, in the order given. Only these posts: no search.
+ */
+export function useStoryPostsQuery({
+  uris,
+  enabled = true,
+}: {
+  uris: string[]
+  enabled?: boolean
+}) {
+  const client = useAppviewClient()
+  return useQuery({
+    queryKey: createStoryPostsQueryKey({uris}),
+    staleTime: STALE.MINUTES.ONE,
+    enabled: enabled && uris.length > 0,
+    async queryFn() {
+      const pages = await Promise.all(
+        chunk(uris, POSTS_PER_LOOKUP).map(part =>
+          client.call(app.bsky.feed.getPosts, {
+            uris: part as AtUriString[],
+          }),
+        ),
+      )
+      return inRequestedOrder(
+        uris,
+        pages.flatMap(page => page.posts),
+      )
     },
   })
 }
