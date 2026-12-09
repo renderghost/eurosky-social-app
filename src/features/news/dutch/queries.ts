@@ -14,6 +14,9 @@ import {createQueryKey} from '#/state/queries/util'
 import {useMaybePdsClient} from '#/state/session'
 import {com} from '#/lexicons'
 import {parseThreadStoryId} from './adapt'
+import {DutchApiError} from './errors'
+
+export {DutchApiError}
 import {
   buildDutchApiUrl,
   DUTCH_API_LXM,
@@ -582,16 +585,10 @@ function tokenLifetimeMs(bearerToken: string): number {
  * following it would only surface later as a parse or CORS failure. See
  * ./README.md "Access".
  */
-/** A non-OK answer from the Dutch API, by status, for callers that tell them apart. */
-class DutchApiError extends Error {
-  status: number
-  constructor(status: number, url: string) {
-    super(`Dutch API ${status} for ${url}`)
-    this.status = status
-  }
-}
-
-async function fetchDutchApi<T>(client: Client, url: string): Promise<T> {
+export async function fetchDutchApi<T>(
+  client: Client,
+  url: string,
+): Promise<T> {
   let res = await requestDutchApi(client, url)
   if (res.status === 401) {
     cachedTokens.delete(client)
