@@ -274,7 +274,9 @@ export function BottomBar({navigation, state}: BottomTabBarProps) {
                 onPress={onPressHome}
                 accessibilityRole="tab"
                 accessibilityLabel={
-                  PRODUCT.id === 'news' ? l`Discover` : l`Home`
+                  PRODUCT.id === 'news'
+                    ? l({message: 'Today', context: 'news app navigation'})
+                    : l`Home`
                 }
                 accessibilityHint=""
               />
@@ -419,7 +421,15 @@ export function BottomBar({navigation, state}: BottomTabBarProps) {
                 onPress={onPressProfile}
                 onLongPress={onLongPressProfile}
                 accessibilityRole="tab"
-                accessibilityLabel={l`Profile`}
+                accessibilityLabel={
+                  PRODUCT.id === 'news'
+                    ? l({
+                        message: 'You',
+                        context:
+                          "news app navigation: the reader's own profile",
+                      })
+                    : l`Profile`
+                }
                 accessibilityHint=""
               />
             </NavigationSlot>

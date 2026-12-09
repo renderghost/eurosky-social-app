@@ -35,7 +35,7 @@ import {useFetchHandle} from '#/state/queries/handle'
 import {useUnreadMessageCount} from '#/state/queries/messages/list-conversations'
 import {useModerationInboxUnreadCountQuery} from '#/state/queries/moderation-inbox'
 import {useUnreadNotifications} from '#/state/queries/notifications/unread'
-import {useProfilesQuery} from '#/state/queries/profile'
+import {useProfileQuery, useProfilesQuery} from '#/state/queries/profile'
 import {type SessionAccount, useSession, useSessionApi} from '#/state/session'
 import {useLoggedOutViewControls} from '#/state/shell/logged-out'
 import {useCloseAllActiveElements} from '#/state/util'
@@ -83,6 +83,7 @@ import {useActorStatus} from '#/features/liveNow'
 import {
   groupStartingAt,
   isNavigationActive,
+  isSecondaryDestination,
 } from '#/features/product/navigation/model'
 import {NavGroupHeading} from '#/features/product/navigation/NavGroupHeading'
 import {useProductNavigation} from '#/features/product/navigation/useProductNavigation'
@@ -92,6 +93,7 @@ import {getComposeButtonLayout} from './composeButtonLayout'
 
 const LARGE_ELEMENT_SIZE = 48
 const NAV_ICON_WIDTH = 28
+const SECONDARY_NAV_ICON_WIDTH = 20
 
 export const LEFT_NAV_STANDARD_WIDTH = 240
 export const LEFT_NAV_MINIMAL_WIDTH = 80
@@ -402,6 +404,10 @@ interface NavItemProps {
   tab?: SidebarTab
   selected?: boolean
   onNavigateTab?: (tab: SidebarTab) => void
+  /** A smaller item, for links below the main destinations. */
+  secondary?: boolean
+  /** Shows the reader's avatar in place of the icon. */
+  avatar?: boolean
 }
 
 function NavItem({
@@ -416,6 +422,8 @@ function NavItem({
   tab,
   selected,
   onNavigateTab,
+  secondary = false,
+  avatar = false,
 }: NavItemProps) {
   const t = useTheme()
   const {t: l} = useLingui()
@@ -476,7 +484,7 @@ function NavItem({
       style={[
         a.flex_row,
         a.align_center,
-        a.p_md,
+        secondary ? [a.px_md, a.py_sm] : a.p_md,
         a.rounded_full,
         a.gap_sm,
         a.outline_inset_1,
@@ -501,7 +509,15 @@ function NavItem({
           },
           a.z_10,
         ]}>
-        <Icon aria-hidden={true} width={NAV_ICON_WIDTH} style={t.atoms.text} />
+        {avatar && currentAccount ? (
+          <NavItemAvatar did={currentAccount.did} />
+        ) : (
+          <Icon
+            aria-hidden={true}
+            width={secondary ? SECONDARY_NAV_ICON_WIDTH : NAV_ICON_WIDTH}
+            style={t.atoms.text}
+          />
+        )}
         {typeof count === 'string' && count ? (
           <View
             style={[
@@ -557,11 +573,28 @@ function NavItem({
         ) : null}
       </View>
       {!minimal && (
-        <Text style={[a.text_xl, isSelected ? a.font_bold : a.font_normal]}>
+        <Text
+          style={[
+            secondary ? a.text_md : a.text_xl,
+            isSelected ? a.font_bold : a.font_normal,
+          ]}>
           {label}
         </Text>
       )}
     </PressableWithHover>
+  )
+}
+
+/** The reader's avatar, standing in for the You item's icon. */
+function NavItemAvatar({did}: {did: string}) {
+  const {data: profile} = useProfileQuery({did})
+  return (
+    <UserAvatar
+      avatar={profile?.avatar}
+      size={NAV_ICON_WIDTH - 4}
+      type={profile?.associated?.labeler ? 'labeler' : 'user'}
+      hideLiveBadge
+    />
   )
 }
 
@@ -717,7 +750,10 @@ function DesktopLeftNavContent({
             href="/"
             dataSet={{noUnderline: 1}}
             role="link"
-            accessibilityLabel={l`Discover`}
+            accessibilityLabel={l({
+              message: 'Today',
+              context: 'news app navigation',
+            })}
             accessibilityHint=""
             hoverStyle={{opacity: 0.8}}
             style={[a.self_start]}>
@@ -761,6 +797,8 @@ function DesktopLeftNavContent({
             onNavigateTab={onNavigateTab}
             minimal={leftNavMinimal}
             icons={destination.icons}
+            secondary={isSecondaryDestination(destination, PRODUCT.navigation)}
+            avatar={PRODUCT.id === 'news' && destination.id === 'profile'}
             count={
               destination.id === 'notifications'
                 ? numUnreadNotifications

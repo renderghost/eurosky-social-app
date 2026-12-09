@@ -39,6 +39,7 @@ export type CommonNavigatorParams = {
   PublisherDirectory: undefined
   Following: undefined
   LatestNews: undefined
+  Stories: undefined
   Publisher: {publisher: string}
   Shorts: {initialPostUri?: string} | undefined
   NewsExplore: undefined

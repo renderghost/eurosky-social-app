@@ -37,6 +37,7 @@ jest.mock('#/state/session', () => ({
 }))
 jest.mock('#/state/queries/profile', () => ({
   useProfilesQuery: () => ({isLoading: true}),
+  useProfileQuery: () => ({}),
 }))
 jest.mock('#/state/queries/handle', () => ({}))
 jest.mock('#/state/queries/messages/list-conversations', () => ({
@@ -59,7 +60,12 @@ jest.mock('#/view/com/util/PressableWithHover', () => ({
   PressableWithHover: (require('react-native') as typeof import('react-native'))
     .View,
 }))
-jest.mock('#/view/com/util/UserAvatar', () => ({}))
+jest.mock('#/view/com/util/UserAvatar', () => ({
+  UserAvatar: () => {
+    const {View} = require('react-native') as typeof import('react-native')
+    return <View testID="navItemAvatar" />
+  },
+}))
 jest.mock('#/view/shell/NavSignupCard', () => ({NavSignupCard: () => null}))
 jest.mock('#/screens/Shorts/Theme', () => ({
   ShortsTheme: ({children}: React.PropsWithChildren<{}>) => {
@@ -169,11 +175,13 @@ it.each([false, true])(
       )
     expect(links.map(link => link.props.accessibilityLabel)).toEqual([
       'home',
+      'stories',
       'following',
+      'publisher',
+      'profile',
+      'shorts',
       'saved',
       'latest',
-      'publisher',
-      'shorts',
     ])
     const section = screen
       .UNSAFE_getAllByType(View)
@@ -282,36 +290,47 @@ it('leaves no empty rail for signed-out news readers on narrow desktops', () => 
 })
 
 it.each([false, true])(
-  'separates the news sidebar into For you and Explore (minimal: %s)',
+  'sets Video, Saved and Latest apart under a rule, without a heading (minimal: %s)',
   minimal => {
     mockMinimal = minimal
     jest.replaceProperty(PRODUCT, 'id', 'news')
     jest.replaceProperty(PRODUCT, 'layout', getProduct('news').layout)
     jest.replaceProperty(PRODUCT, 'navigation', getProduct('news').navigation)
     const screen = render(<DesktopLeftNav routeName="Home" />)
-    if (minimal) {
-      expect(screen.queryByTestId('navGroupHeading-forYou')).toBeNull()
-      expect(screen.queryByTestId('navGroupHeading-explore')).toBeNull()
-    } else {
-      expect(screen.getByTestId('navGroupHeading-forYou')).toBeTruthy()
-      expect(screen.getByTestId('navGroupHeading-explore')).toBeTruthy()
-    }
-    expect(screen.queryByTestId('navGroupDivider-forYou')).toBeNull()
-    expect(screen.getByTestId('navGroupDivider-explore')).toBeTruthy()
+    expect(screen.queryByTestId('navGroupHeading-secondary')).toBeNull()
+    expect(screen.queryByTestId('navGroupHeading-forYou')).toBeNull()
     const nodes = screen.UNSAFE_getAllByType(View)
     const divider = nodes.find(
-      node => node.props.testID === 'navGroupDivider-explore',
+      node => node.props.testID === 'navGroupDivider-secondary',
     )!
-    const latest = nodes.find(
-      node =>
-        node.props.role === 'link' &&
-        node.props.accessibilityLabel === 'latest',
-    )!
-    expect(nodes.indexOf(divider)).toBeLessThan(nodes.indexOf(latest))
+    const link = (id: string) =>
+      nodes.find(
+        node =>
+          node.props.role === 'link' && node.props.accessibilityLabel === id,
+      )!
+    expect(nodes.indexOf(divider)).toBeGreaterThan(
+      nodes.indexOf(link('profile')),
+    )
+    expect(nodes.indexOf(divider)).toBeLessThan(nodes.indexOf(link('shorts')))
   },
 )
 
-it('links the news logo to Discover', () => {
+it("shows the reader's avatar for You in the news sidebar", () => {
+  jest.replaceProperty(PRODUCT, 'id', 'news')
+  jest.replaceProperty(PRODUCT, 'layout', getProduct('news').layout)
+  jest.replaceProperty(PRODUCT, 'navigation', getProduct('news').navigation)
+  const screen = render(<DesktopLeftNav routeName="Home" />)
+  const you = screen
+    .UNSAFE_getAllByType(View)
+    .find(
+      node =>
+        node.props.role === 'link' &&
+        node.props.accessibilityLabel === 'profile',
+    )!
+  expect(you.findAllByProps({testID: 'navItemAvatar'})).not.toHaveLength(0)
+})
+
+it('links the news logo to Today', () => {
   jest.replaceProperty(PRODUCT, 'id', 'news')
   jest.replaceProperty(PRODUCT, 'layout', getProduct('news').layout)
   jest.replaceProperty(PRODUCT, 'navigation', getProduct('news').navigation)

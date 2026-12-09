@@ -14,11 +14,17 @@ import {
   Newspaper_Filled_Corner2_Rounded,
   Newspaper_Stroke2_Corner2_Rounded,
 } from '#/components/icons/Newspaper'
+import {SquareBehindSquare4_Stroke2_Corner0_Rounded} from '#/components/icons/Square'
 import {VideoClip_Filled_Corner0_Rounded} from '#/components/icons/VideoClip'
 import {NAVIGATION_IDS} from '#/config/navigation'
 import {getProduct} from '#/config/product'
 import {getNavigationDestinations} from './destinations'
-import {groupStartingAt, isNavigationActive, selectNavigation} from './model'
+import {
+  groupStartingAt,
+  isNavigationActive,
+  isSecondaryDestination,
+  selectNavigation,
+} from './model'
 import {NavigationItems, NavigationSlot} from './NavigationItems'
 
 jest.mock('#/alf', () => ({}))
@@ -294,54 +300,69 @@ describe('news navigation (#5)', () => {
       messagingEnabled: false,
     }).map(destination => destination.id)
 
-  it('groups the signed-in sidebar into For you and Explore, without Profile', () => {
-    expect(ids(true, 'sidebar')).toEqual([
-      'home',
-      'following',
-      'saved',
-      'latest',
-      'publisher',
-      'shorts',
-    ])
-    expect(news.navigation.groups).toMatchObject({
-      home: 'forYou',
-      following: 'forYou',
-      saved: 'forYou',
-      latest: 'explore',
-      publisher: 'explore',
-      shorts: 'explore',
-    })
-  })
+  it.each(['sidebar', 'drawer'] as const)(
+    'puts the five slots then Video, Saved and Latest in the signed-in %s',
+    surface => {
+      expect(ids(true, surface)).toEqual([
+        'home',
+        'stories',
+        'following',
+        'publisher',
+        'profile',
+        'shorts',
+        'saved',
+        'latest',
+      ])
+      expect(news.navigation.groups).toEqual({
+        shorts: 'secondary',
+        saved: 'secondary',
+        latest: 'secondary',
+      })
+    },
+  )
 
   it('shows signed-out readers only public destinations', () => {
-    expect(ids(false, 'sidebar')).toEqual(['home', 'latest', 'shorts'])
-    expect(ids(false, 'drawer')).toEqual(['home', 'latest', 'shorts'])
+    expect(ids(false, 'sidebar')).toEqual(['home', 'shorts', 'latest'])
+    expect(ids(false, 'drawer')).toEqual(['home', 'shorts', 'latest'])
   })
 
-  it('puts Discover, Following, News, Video and Saved in the bottom bar', () => {
+  it('puts Today, Stories, Following, Explore and You in the bottom bar', () => {
     expect(ids(true, 'bottomBar')).toEqual([
       'home',
+      'stories',
       'following',
-      'latest',
-      'shorts',
-      'saved',
+      'publisher',
+      'profile',
     ])
   })
 
   it('names the news destinations for readers', () => {
-    expect(newsDestinations.home.label.message).toBe('Discover')
-    expect(newsDestinations.publisher.label.message).toBe('Publishers')
+    expect(newsDestinations.home.label.message).toBe('Today')
+    expect(newsDestinations.stories.label.message).toBe('Stories')
+    expect(newsDestinations.publisher.label.message).toBe('Explore')
+    expect(newsDestinations.profile.label.message).toBe('You')
     expect(newsDestinations.shorts.label.message).toBe('Video')
+    expect(newsDestinations.latest.label.message).toBe('Latest')
+    expect(newsDestinations.stories).toMatchObject({
+      href: '/stories',
+      target: {name: 'Stories'},
+    })
+    expect(newsDestinations.stories.icons.inactive).toBe(
+      SquareBehindSquare4_Stroke2_Corner0_Rounded,
+    )
     expect(newsDestinations.following).toMatchObject({href: '/following'})
     expect(newsDestinations.latest).toMatchObject({href: '/latest'})
-    expect(newsDestinations.latest.label.message).toBe('News')
     expect(newsDestinations.following.public).toBeFalsy()
+    expect(newsDestinations.stories.public).toBeFalsy()
     expect(newsDestinations.latest.public).toBe(true)
   })
 
   it('keeps the social product labels', () => {
     expect(definitions.home.label.message).toBe('Home')
     expect(definitions.shorts.label.message).toBe('Shorts')
+    expect(definitions.profile.label.message).toBe('Profile')
+    expect(definitions.publisher.label.message).toBe('Publisher')
+    expect(definitions.latest.label.message).toBe('News')
   })
 })
 
@@ -364,7 +385,24 @@ describe('navigation groups', () => {
       sidebar.map((_, index) =>
         groupStartingAt(sidebar, index, news.navigation),
       ),
-    ).toEqual(['forYou', undefined, undefined, 'explore', undefined, undefined])
+    ).toEqual([
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      'secondary',
+      undefined,
+      undefined,
+    ])
+  })
+
+  it('marks only Video, Saved and Latest as secondary', () => {
+    expect(
+      sidebar
+        .filter(item => isSecondaryDestination(item, news.navigation))
+        .map(item => item.id),
+    ).toEqual(['shorts', 'saved', 'latest'])
   })
 
   it('has no groups for the social product', () => {
@@ -385,11 +423,11 @@ describe('navigation groups', () => {
       <NavigationItems
         destinations={sidebar}
         renderBefore={(destination, index) =>
-          index === 3 ? <Text>{`before ${destination.id}`}</Text> : null
+          index === 5 ? <Text>{`before ${destination.id}`}</Text> : null
         }
         renderItem={destination => <Text>{destination.id}</Text>}
       />,
     )
-    expect(screen.getByText('before latest')).toBeTruthy()
+    expect(screen.getByText('before shorts')).toBeTruthy()
   })
 })

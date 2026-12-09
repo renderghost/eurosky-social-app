@@ -150,7 +150,11 @@ export function BottomBarWeb() {
                 routeName="Home"
                 href="/"
                 navItem="home"
-                label={PRODUCT.id === 'news' ? _(msg`Discover`) : undefined}
+                label={
+                  PRODUCT.id === 'news'
+                    ? _(msg({message: 'Today', context: 'news app navigation'}))
+                    : undefined
+                }
                 hasNew={hasHomeBadge && isFollowingV2HomeDotEnabled(ax)}>
                 {({isActive}) => {
                   const Icon =
@@ -244,6 +248,17 @@ export function BottomBarWeb() {
                     : '/'
                 }
                 navItem="profile"
+                label={
+                  PRODUCT.id === 'news'
+                    ? _(
+                        msg({
+                          message: 'You',
+                          context:
+                            "news app navigation: the reader's own profile",
+                        }),
+                      )
+                    : undefined
+                }
                 onLongPress={onLongPressProfile}>
                 {({isActive}) => (
                   <View style={styles.ctrlIconSizingWrapper}>

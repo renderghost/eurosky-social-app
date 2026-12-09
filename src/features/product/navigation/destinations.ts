@@ -52,6 +52,7 @@ import {
   SettingsGear2_Stroke2_Corner0_Rounded as Settings,
 } from '#/components/icons/Settings'
 import {Sparkle_Stroke2_Corner0_Rounded as Discover} from '#/components/icons/Sparkle'
+import {SquareBehindSquare4_Stroke2_Corner0_Rounded as Stories} from '#/components/icons/Square'
 import {
   UserCircle_Filled_Corner0_Rounded as ProfileFilled,
   UserCircle_Stroke2_Corner0_Rounded as Profile,
@@ -98,7 +99,10 @@ export function getNavigationDestinations(
   return {
     home: {
       id: 'home',
-      label: product.id === 'news' ? msg`Discover` : msg`Home`,
+      label:
+        product.id === 'news'
+          ? msg({message: 'Today', context: 'news app navigation'})
+          : msg`Home`,
       href: '/',
       routes: ['Home'],
       icons:
@@ -108,6 +112,19 @@ export function getNavigationDestinations(
       metricItem: 'home',
       tab: 'Home',
       public: true,
+    },
+    stories: {
+      id: 'stories',
+      label: msg({
+        message: 'Stories',
+        context: 'news app navigation: the big news stories',
+      }),
+      href: '/stories',
+      routes: ['Stories'],
+      /* Placeholder icon: a story is a stack of coverage. */
+      icons: {inactive: Stories, active: Stories},
+      metricItem: 'stories',
+      target: {name: 'Stories', params: undefined},
     },
     following: {
       id: 'following',
@@ -120,7 +137,13 @@ export function getNavigationDestinations(
     },
     latest: {
       id: 'latest',
-      label: msg({message: 'News', context: 'all news stories, latest first'}),
+      label:
+        product.id === 'news'
+          ? msg({
+              message: 'Latest',
+              context: 'news app navigation: all news, latest first',
+            })
+          : msg({message: 'News', context: 'all news stories, latest first'}),
       href: '/latest',
       routes: ['LatestNews'],
       icons: {inactive: News, active: NewsFilled},
@@ -149,7 +172,10 @@ export function getNavigationDestinations(
     },
     publisher: {
       id: 'publisher',
-      label: product.id === 'news' ? msg`Publishers` : msg`Publisher`,
+      label:
+        product.id === 'news'
+          ? msg({message: 'Explore', context: 'news app navigation'})
+          : msg`Publisher`,
       href: '/publishers',
       routes: ['PublisherDirectory', 'Publisher'],
       icons:
@@ -241,7 +267,13 @@ export function getNavigationDestinations(
     },
     profile: {
       id: 'profile',
-      label: msg`Profile`,
+      label:
+        product.id === 'news'
+          ? msg({
+              message: 'You',
+              context: "news app navigation: the reader's own profile",
+            })
+          : msg`Profile`,
       href: account ? makeProfileLink(account) : '/profile/me',
       routes: ['Profile', 'MyProfile'],
       icons: {inactive: Profile, active: ProfileFilled},
