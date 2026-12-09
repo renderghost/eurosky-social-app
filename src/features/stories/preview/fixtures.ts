@@ -1,0 +1,266 @@
+/*
+ * Sample stories for the dev-only design preview (/dev/stories-preview).
+ * Placeholder content, shaped like the news API's answers. Not shipped: the
+ * preview route renders nothing outside development builds.
+ */
+import {
+  type DutchArticle,
+  type DutchEvent,
+  type DutchThread,
+} from '#/features/news/dutch/types'
+
+const HOUR = 60 * 60 * 1000
+
+function gradient(from: string, to: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/></svg>`
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
+}
+
+const IMAGES = [
+  gradient('#9fb4c7', '#5d7a91'),
+  gradient('#c9b09a', '#8e7360'),
+  gradient('#a7c99a', '#5e9a5c'),
+  gradient('#9cc7c2', '#4f8f88'),
+  gradient('#c79cba', '#8e4f78'),
+  gradient('#b2b7dd', '#5d6596'),
+]
+
+const OUTLETS: Record<string, {name: string; country: string; lang: string}> = {
+  figaro: {name: 'Le Figaro', country: 'fr', lang: 'fr'},
+  spiegel: {name: 'SPIEGEL', country: 'de', lang: 'de'},
+  reuters: {name: 'Reuters', country: 'gb', lang: 'en'},
+  politico: {name: 'Politico', country: 'be', lang: 'en'},
+  nos: {name: 'NOS', country: 'nl', lang: 'nl'},
+  lemonde: {name: 'Le Monde', country: 'fr', lang: 'fr'},
+  guardian: {name: 'The Guardian', country: 'gb', lang: 'en'},
+  marca: {name: 'Marca', country: 'es', lang: 'es'},
+  kicker: {name: 'kicker', country: 'de', lang: 'de'},
+  rte: {name: 'RTÉ', country: 'ie', lang: 'en'},
+  irishtimes: {name: 'The Irish Times', country: 'ie', lang: 'en'},
+}
+
+function article(
+  outlet: keyof typeof OUTLETS,
+  title: string,
+  hoursAgo: number,
+  imageUrl: string | null = null,
+): DutchArticle {
+  const o = OUTLETS[outlet]
+  return {
+    uri: `https://${outlet}.example/${encodeURIComponent(title)}`,
+    title,
+    summary: null,
+    imageUrl,
+    publishedAt: new Date(Date.now() - hoursAgo * HOUR).toISOString(),
+    outlet: {slug: outlet, did: null, name: o.name, country: o.country},
+    siteUrl: null,
+    province: null,
+    lang: o.lang,
+    labels: [],
+  }
+}
+
+function story({
+  key,
+  theme = null,
+  outlets,
+  countries,
+  posts,
+  hoursAgo,
+  articles,
+}: {
+  key: string
+  theme?: string | null
+  outlets: number
+  countries: number
+  posts: number
+  hoursAgo: number
+  articles: DutchArticle[]
+}): DutchThread {
+  const [lead, ...rest] = articles
+  const event: DutchEvent = {
+    key: `${key}-e1`,
+    day: new Date(Date.now() - hoursAgo * HOUR).toISOString().slice(0, 10),
+    lead,
+    articles: rest,
+  }
+  return {
+    id: 0,
+    key,
+    scope: 'all',
+    kind: 'story',
+    headline: lead.title,
+    theme,
+    counts: {events: 1, posts, articles: outlets * 3, outlets},
+    provinces: {},
+    countries: ['fr', 'de', 'gb', 'nl', 'es', 'ie', 'be', 'it', 'pl'].slice(
+      0,
+      countries,
+    ),
+    languages: [],
+    firstSeen: new Date(Date.now() - (hoursAgo + 48) * HOUR).toISOString(),
+    lastSeen: new Date(Date.now() - hoursAgo * HOUR).toISOString(),
+    lead,
+    events: [event],
+  }
+}
+
+export const PREVIEW_STORIES: DutchThread[] = [
+  story({
+    key: 'a00000000001',
+    theme: 'crime-law-and-justice',
+    outlets: 175,
+    countries: 9,
+    posts: 412,
+    hoursAgo: 1,
+    articles: [
+      article(
+        'reuters',
+        'China’s top spy agency recruited woman who targeted Jensen Huang',
+        1,
+        IMAGES[0],
+      ),
+      article(
+        'spiegel',
+        'Megaspeed »ermöglichte« laut US-Ermittlern Chip-Schmuggel nach China',
+        2,
+      ),
+      article(
+        'figaro',
+        'Un intermédiaire de Megaspeed inculpé pour contrebande de puces Nvidia',
+        3,
+      ),
+    ],
+  }),
+  story({
+    key: 'a00000000002',
+    theme: 'politics',
+    outlets: 62,
+    countries: 6,
+    posts: 96,
+    hoursAgo: 2,
+    articles: [
+      article(
+        'politico',
+        'EU leaders agree emergency energy package',
+        2,
+        IMAGES[1],
+      ),
+      article('nos', 'EU-leiders eens over noodpakket energie', 3),
+      article('lemonde', 'Les dirigeants de l’UE s’accordent sur l’énergie', 4),
+    ],
+  }),
+  story({
+    key: 'a00000000003',
+    theme: 'sport',
+    outlets: 34,
+    countries: 5,
+    posts: 210,
+    hoursAgo: 3,
+    articles: [
+      article(
+        'guardian',
+        'Champions League: holders knocked out in extra time',
+        3,
+        IMAGES[2],
+      ),
+      article('marca', 'El campeón cae en la prórroga', 4),
+      article('kicker', 'Titelverteidiger scheitert in der Verlängerung', 4),
+    ],
+  }),
+  story({
+    key: 'a00000000004',
+    outlets: 24,
+    countries: 2,
+    posts: 40,
+    hoursAgo: 4,
+    articles: [
+      article(
+        'rte',
+        'Storm Bram brings flooding to Ireland and Wales',
+        4,
+        IMAGES[3],
+      ),
+      article('irishtimes', 'Homes evacuated as Storm Bram floods towns', 5),
+    ],
+  }),
+  story({
+    key: 'a00000000005',
+    outlets: 14,
+    countries: 4,
+    posts: 70,
+    hoursAgo: 5,
+    articles: [
+      article(
+        'guardian',
+        'As prices for new drugs soar, patients face tough choices',
+        5,
+        IMAGES[4],
+      ),
+      article('spiegel', 'Neue Medikamente werden immer teurer', 6),
+    ],
+  }),
+  story({
+    key: 'a00000000006',
+    outlets: 13,
+    countries: 1,
+    posts: 55,
+    hoursAgo: 6,
+    articles: [
+      article('nos', 'Dutch cabinet survives confidence vote', 6),
+      article('reuters', 'Dutch government survives no-confidence motion', 6),
+    ],
+  }),
+  story({
+    key: 'a00000000007',
+    outlets: 7,
+    countries: 3,
+    posts: 30,
+    hoursAgo: 7,
+    articles: [
+      article(
+        'reuters',
+        'Iceland eruption reopens fissure near Grindavík',
+        7,
+        IMAGES[3],
+      ),
+      article('guardian', 'Volcano erupts again on Reykjanes peninsula', 8),
+    ],
+  }),
+  story({
+    key: 'a00000000008',
+    outlets: 9,
+    countries: 1,
+    posts: 12,
+    hoursAgo: 8,
+    articles: [
+      article(
+        'politico',
+        'Belgian rail strike called for Friday',
+        8,
+        IMAGES[1],
+      ),
+      article('nos', 'Spoorstaking in België op vrijdag', 9),
+    ],
+  }),
+  story({
+    key: 'a00000000009',
+    outlets: 11,
+    countries: 4,
+    posts: 48,
+    hoursAgo: 9,
+    articles: [
+      article(
+        'reuters',
+        'EU fines search giant over ad-tech practices',
+        9,
+        IMAGES[5],
+      ),
+      article(
+        'lemonde',
+        'Bruxelles inflige une amende au géant de la recherche',
+        10,
+      ),
+    ],
+  }),
+]
