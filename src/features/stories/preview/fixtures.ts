@@ -302,3 +302,126 @@ export const PREVIEW_MORE_STORIES: DutchThread[] = MORE_HEADLINES.map(
       ],
     }),
 )
+
+const SUMMARY =
+  'EU energy ministers agreed a joint gas purchasing scheme and a cap on wholesale prices after talks ran through the night, ending weeks of deadlock between northern and southern member states.'
+
+const EVENT_DAYS: [number, string, (keyof typeof OUTLETS)[], number][] = [
+  [
+    0,
+    'Ministers agree joint gas buying and price cap',
+    Object.keys(OUTLETS),
+    2.4,
+  ],
+  [
+    1,
+    'Talks run through the night as deadlock holds',
+    ['reuters', 'politico', 'spiegel', 'nos', 'lemonde'],
+    1.6,
+  ],
+  [
+    2,
+    'Southern states push for wider price cap',
+    ['politico', 'marca', 'reuters'],
+    1.1,
+  ],
+  [
+    4,
+    'Commission tables emergency energy package',
+    ['reuters', 'figaro', 'spiegel', 'guardian'],
+    1.4,
+  ],
+  [7, 'Gas prices jump after supply warning', ['reuters', 'guardian'], 0.8],
+  [
+    9,
+    'Leaders call for coordinated response on energy',
+    ['politico', 'lemonde', 'nos'],
+    0.9,
+  ],
+]
+
+function pageEvent(
+  [daysAgo, headline, outlets, burst]: (typeof EVENT_DAYS)[number],
+  index: number,
+): DutchEvent {
+  const hours = daysAgo * 24 + 3
+  const articles = outlets.map((outlet, i) => {
+    const a = article(
+      outlet,
+      i === 0 || outlet === 'reuters'
+        ? headline
+        : `${headline} (${OUTLETS[outlet].name})`,
+      hours + i,
+      index === 0 && i === 0 ? IMAGES[1] : null,
+    )
+    return index === 0 && outlet === 'reuters' ? {...a, summary: SUMMARY} : a
+  })
+  /* The latest event has more articles than it shows at first. */
+  const extra =
+    index === 0
+      ? Array.from({length: 5}, (_, i) =>
+          article(
+            'reuters',
+            `Energy deal: what it means, part ${i + 1}`,
+            hours + 12 + i,
+          ),
+        )
+      : []
+  const [lead, ...rest] = [...articles, ...extra]
+  return {
+    key: `c0000000e00${index}`,
+    day: new Date(Date.now() - hours * HOUR).toISOString().slice(0, 10),
+    lead,
+    articles: rest,
+    headline,
+    size: articles.length + extra.length + (EVENT_DAYS.length - index) * 3,
+    burst,
+    counts: {
+      posts: 40 - index * 5,
+      articles: articles.length + extra.length,
+      outlets: outlets.length,
+    },
+  }
+}
+
+/** A full story, as the story page receives it. */
+export const PREVIEW_STORY_PAGE: DutchThread = {
+  ...PREVIEW_STORIES[1],
+  key: 'c00000000001',
+  theme: 'politics',
+  counts: {events: 6, posts: 96, articles: 184, outlets: 62},
+  countries: ['fr', 'de', 'gb', 'nl', 'es', 'ie', 'be'],
+  languages: ['en', 'fr', 'de', 'nl', 'es'],
+  firstSeen: new Date(Date.now() - (9 * 24 + 3) * HOUR).toISOString(),
+  lastSeen: new Date(Date.now() - 3 * HOUR).toISOString(),
+  topics: [{slug: 'energy', articles: 120, share: 0.65}],
+  state: 'open',
+  events: EVENT_DAYS.map(pageEvent),
+}
+PREVIEW_STORY_PAGE.lead = PREVIEW_STORY_PAGE.events[0].lead
+PREVIEW_STORY_PAGE.headline = PREVIEW_STORY_PAGE.events[0].headline ?? null
+
+/** A story the service archived. */
+export const PREVIEW_ARCHIVED_STORY = {
+  key: 'c00000000002',
+  scope: 'all',
+  state: 'archived' as const,
+  archivedAt: new Date(Date.now() - 30 * 24 * HOUR).toISOString(),
+  headline: 'Dutch cabinet falls over asylum policy',
+  events: [
+    {
+      key: 'c0000000ea01',
+      day: '2026-10-12',
+      headline: 'Coalition partner quits over asylum plan',
+      size: 40,
+      outlets: 18,
+    },
+    {
+      key: 'c0000000ea02',
+      day: '2026-10-13',
+      headline: 'Prime minister offers resignation to the King',
+      size: 62,
+      outlets: 25,
+    },
+  ],
+}

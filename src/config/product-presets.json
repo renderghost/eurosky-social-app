@@ -132,6 +132,9 @@
         },
         "StoriesGroup": {
           "contentWidth": "wide"
+        },
+        "Story": {
+          "contentWidth": "wide"
         }
       }
     },

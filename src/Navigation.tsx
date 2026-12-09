@@ -158,6 +158,7 @@ import {Wizard} from '#/screens/StarterPack/Wizard'
 import {StoriesScreen} from '#/screens/Stories'
 import {StoriesGroupScreen} from '#/screens/Stories/GroupList'
 import {StoriesPreviewScreen} from '#/screens/Stories/Preview'
+import {StoryScreen} from '#/screens/Story'
 import TopicScreen from '#/screens/Topic'
 import {VideoFeed} from '#/screens/VideoFeed'
 import {type Theme, useBreakpoints, useTheme} from '#/alf'
@@ -281,6 +282,19 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
             msg({
               message: 'Stories',
               context: 'news app navigation: the big news stories',
+            }),
+          ),
+          requireAuth: true,
+        }}
+      />
+      <Stack.Screen
+        name="Story"
+        getComponent={() => StoryScreen}
+        options={{
+          title: title(
+            msg({
+              message: 'Story',
+              context: 'news app: the page of one news story',
             }),
           ),
           requireAuth: true,

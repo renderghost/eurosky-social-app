@@ -1,5 +1,10 @@
 import {View} from 'react-native'
 
+import {
+  ArchivedStoryBody,
+  StoryBody,
+  StoryNotFound,
+} from '#/screens/Story/StoryBody'
 import {atoms as a, useTheme} from '#/alf'
 import * as Layout from '#/components/Layout'
 import {Text} from '#/components/Typography'
@@ -13,8 +18,10 @@ import {
 } from '#/features/stories/components/StoryCards'
 import {buildStoryGroups} from '#/features/stories/groups'
 import {
+  PREVIEW_ARCHIVED_STORY,
   PREVIEW_MORE_STORIES,
   PREVIEW_STORIES,
+  PREVIEW_STORY_PAGE,
 } from '#/features/stories/preview/fixtures'
 import {StoriesItem, storyGroupItems} from './StoriesItems'
 
@@ -52,6 +59,29 @@ export function StoriesPreviewScreen() {
             a.gap_2xl,
             {maxWidth: 1400, alignSelf: 'center'},
           ]}>
+          <Section title="Story page (EUR-757)">
+            <StoryBody
+              story={PREVIEW_STORY_PAGE}
+              related={PREVIEW_MORE_STORIES.slice(0, 7)}
+              aside={<AsidePlaceholder />}
+            />
+          </Section>
+          <Section title="Story page: closed story (note only)">
+            <StoryBody
+              story={{
+                ...PREVIEW_STORY_PAGE,
+                state: 'closed',
+                events: PREVIEW_STORY_PAGE.events.slice(4),
+              }}
+              related={[]}
+            />
+          </Section>
+          <Section title="Story page: archived story">
+            <ArchivedStoryBody story={PREVIEW_ARCHIVED_STORY} />
+          </Section>
+          <Section title="Story page: unknown story">
+            <StoryNotFound />
+          </Section>
           <Section title="Stories tab (EUR-756): groups as the tab builds them">
             {tabItems.map(item => (
               <StoriesItem key={item.key} item={item} onRetry={() => {}} />
@@ -88,6 +118,29 @@ export function StoriesPreviewScreen() {
         </View>
       </Layout.Content>
     </Layout.Screen>
+  )
+}
+
+/** Where the conversation column goes; built in EUR-758. */
+function AsidePlaceholder() {
+  const t = useTheme()
+  return (
+    <View
+      style={[
+        a.p_lg,
+        a.rounded_sm,
+        a.border,
+        t.atoms.border_contrast_low,
+        {borderStyle: 'dashed', minHeight: 320},
+      ]}>
+      <Text style={[a.text_md, a.font_bold, t.atoms.text_contrast_medium]}>
+        Conversation column (EUR-758)
+      </Text>
+      <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
+        Posts linking to the coverage, and Share story, go here. Beside the
+        story on wide screens; after the top-line on phones.
+      </Text>
+    </View>
   )
 }
 

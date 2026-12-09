@@ -33,6 +33,7 @@ export const router = new Router<AllNavigatableRoutes>({
   LatestNews: '/latest',
   Stories: '/stories',
   StoriesGroup: '/stories/more/:group',
+  Story: '/stories/:key',
   StoriesPreview: '/dev/stories-preview',
   Publisher: '/publisher/:publisher',
   Shorts: '/shorts',

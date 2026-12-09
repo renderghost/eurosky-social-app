@@ -1,0 +1,262 @@
+import {useState} from 'react'
+import {View} from 'react-native'
+import {Trans, useLingui} from '@lingui/react/macro'
+
+import {useLanguagePrefs} from '#/state/preferences/languages'
+import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
+import {Button, ButtonText} from '#/components/Button'
+import {Text} from '#/components/Typography'
+import {
+  type DutchArchivedThread,
+  type DutchThread,
+} from '#/features/news/dutch/types'
+import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
+import {EventCoverage} from '#/features/stories/components/EventCoverage'
+import {RowStoryCard, StoryBand} from '#/features/stories/components/StoryCards'
+import {StoryGroupHeading} from '#/features/stories/components/StoryGroup'
+import {StoryTopLine} from '#/features/stories/components/StoryTopLine'
+import {sortEventsNewestFirst} from '#/features/stories/events'
+import {
+  relatedStories,
+  storyTimeline,
+  toStoryTopLine,
+} from '#/features/stories/storyPage'
+
+/** Events shown before "Show more events". */
+const EVENTS_SHOWN = 10
+/** Width of the conversation column beside the story on wide screens. */
+const ASIDE_WIDTH = 380
+/** The main column's widest: what it gets beside the aside at full width. */
+const MAIN_MAX_WIDTH = 920
+
+/**
+ * The story page's content. Wide screens: the story in the main column and
+ * `aside` (the conversation) in a column that stays in view. Narrow screens:
+ * one column, with `aside` straight after the top-line.
+ */
+export function StoryBody({
+  story,
+  related,
+  aside,
+}: {
+  story: DutchThread
+  /** Current stories on the same top topic; undefined while loading. */
+  related: DutchThread[] | undefined
+  aside?: React.ReactNode
+}) {
+  const {gtTablet} = useBreakpoints()
+  const {contentLanguages} = useLanguagePrefs()
+  const top = toStoryTopLine(story, contentLanguages)
+  const timeline = storyTimeline(story.events)
+  const closed = story.state === 'closed'
+
+  const main = (
+    <>
+      {closed && <ClosedNote />}
+      <StoryTopLine top={top} timeline={timeline} />
+      {!gtTablet && aside}
+      <Coverage story={story} />
+      <RelatedStories
+        stories={related ? relatedStories(related, story.key) : []}
+      />
+    </>
+  )
+
+  if (!gtTablet) {
+    return <View style={[a.gap_3xl]}>{main}</View>
+  }
+  return (
+    <View style={[a.flex_row, a.align_start, a.gap_3xl]}>
+      <View style={[a.flex_1, a.gap_3xl, {maxWidth: MAIN_MAX_WIDTH}]}>
+        {main}
+      </View>
+      {aside && (
+        <View
+          style={[{width: ASIDE_WIDTH}, web({position: 'sticky', top: 16})]}>
+          {aside}
+        </View>
+      )}
+    </View>
+  )
+}
+
+/** Coverage by event, newest first. */
+function Coverage({story}: {story: DutchThread}) {
+  const {t: l} = useLingui()
+  const [showAll, setShowAll] = useState(false)
+  const events = sortEventsNewestFirst(story.events)
+  const shown = showAll ? events : events.slice(0, EVENTS_SHOWN)
+  if (events.length === 0) return null
+  return (
+    <View testID="storyCoverage" style={[a.gap_2xl]}>
+      <StoryGroupHeading
+        title={l({
+          message: 'Coverage by event',
+          context: 'story page section: the articles, grouped by event',
+        })}
+      />
+      {shown.map(event => (
+        <EventCoverage key={event.key} event={event} />
+      ))}
+      {!showAll && events.length > EVENTS_SHOWN && (
+        <Button
+          label={l`Show all ${events.length} events`}
+          color="secondary"
+          size="small"
+          style={[a.self_start]}
+          onPress={() => setShowAll(true)}>
+          <ButtonText>
+            <Trans>Show more events</Trans>
+          </ButtonText>
+        </Button>
+      )}
+    </View>
+  )
+}
+
+/**
+ * Up to six stories on the same topic. Those with a picture in bands of
+ * three, the rest as rows, so no card shows an empty frame.
+ */
+function RelatedStories({stories}: {stories: DutchThread[]}) {
+  const {t: l} = useLingui()
+  const {contentLanguages} = useLanguagePrefs()
+  const cards = stories
+    .map(story => toStoryCardModel(story, contentLanguages))
+    .filter((card): card is StoryCardModel => !!card)
+  if (cards.length === 0) return null
+  const pictured = cards.filter(card => !!card.imageUrl)
+  const bands: StoryCardModel[][] = []
+  for (let i = 0; i < pictured.length; i += 3) {
+    bands.push(pictured.slice(i, i + 3))
+  }
+  const rows = cards.filter(card => !card.imageUrl)
+  return (
+    <View testID="storyRelated" style={[a.gap_xl]}>
+      <StoryGroupHeading
+        title={l({
+          message: 'Related stories',
+          context: 'story page section: other stories on the same topic',
+        })}
+      />
+      {bands.map(band => (
+        <StoryBand key={band[0].key} cards={band} size="three" />
+      ))}
+      {rows.length > 0 && (
+        <View>
+          {rows.map(card => (
+            <RowStoryCard key={card.key} card={card} />
+          ))}
+        </View>
+      )}
+    </View>
+  )
+}
+
+/** A quiet note above the story. */
+function StoryNoteText({children}: {children: React.ReactNode}) {
+  const t = useTheme()
+  return (
+    <Text
+      style={[
+        a.px_md,
+        a.py_sm,
+        a.rounded_sm,
+        a.self_start,
+        a.text_sm,
+        a.leading_snug,
+        t.atoms.bg_contrast_25,
+        t.atoms.text_contrast_high,
+      ]}>
+      {children}
+    </Text>
+  )
+}
+
+function ClosedNote() {
+  return (
+    <StoryNoteText>
+      <Trans>This story is no longer developing.</Trans>
+    </StoryNoteText>
+  )
+}
+
+/**
+ * A story the service archived: its headline and its days are left, its
+ * articles and posts are not.
+ */
+export function ArchivedStoryBody({story}: {story: DutchArchivedThread}) {
+  const t = useTheme()
+  const {gtMobile} = useBreakpoints()
+  const {i18n} = useLingui()
+  const days = [...(story.events ?? [])].sort((x, y) =>
+    x.day < y.day ? 1 : x.day > y.day ? -1 : 0,
+  )
+  return (
+    <View testID="storyArchived" style={[a.gap_xl, {maxWidth: 760}]}>
+      <StoryNoteText>
+        <Trans>
+          This story has been archived. Its articles and posts are no longer
+          kept.
+        </Trans>
+      </StoryNoteText>
+      {story.headline && (
+        <Text
+          emoji
+          accessibilityRole="header"
+          style={[
+            gtMobile ? a.text_5xl : a.text_3xl,
+            a.font_bold,
+            a.leading_tight,
+            t.atoms.text,
+          ]}>
+          {story.headline}
+        </Text>
+      )}
+      {days.length > 0 && (
+        <View>
+          {days.map(event => (
+            <View
+              key={event.key}
+              style={[
+                a.py_sm,
+                a.gap_2xs,
+                a.border_t,
+                t.atoms.border_contrast_low,
+              ]}>
+              <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>
+                {i18n.date(new Date(`${event.day}T12:00:00Z`), {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </Text>
+              {event.headline && (
+                <Text emoji style={[a.text_md, a.leading_snug, t.atoms.text]}>
+                  {event.headline}
+                </Text>
+              )}
+            </View>
+          ))}
+        </View>
+      )}
+    </View>
+  )
+}
+
+/** The story isn't there: an unknown or mistyped key. */
+export function StoryNotFound() {
+  const t = useTheme()
+  return (
+    <View testID="storyNotFound" style={[a.py_2xl, a.gap_sm, {maxWidth: 560}]}>
+      <Text style={[a.text_lg, a.font_bold, t.atoms.text]}>
+        <Trans>This story isn’t available</Trans>
+      </Text>
+      <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_medium]}>
+        <Trans>
+          It may have been merged into another story, or the link is wrong.
+        </Trans>
+      </Text>
+    </View>
+  )
+}

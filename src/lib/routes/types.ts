@@ -42,6 +42,7 @@ export type CommonNavigatorParams = {
   Stories: undefined
   /** One Stories group as a full list: `biggest`, `discussed` or a theme slug. */
   StoriesGroup: {group: string}
+  Story: {key: string}
   /** Dev-only design preview of the Stories components. */
   StoriesPreview: undefined
   Publisher: {publisher: string}
