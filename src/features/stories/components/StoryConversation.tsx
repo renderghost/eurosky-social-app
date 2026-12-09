@@ -9,15 +9,15 @@ import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {Text} from '#/components/Typography'
 import {type app} from '#/lexicons'
-import {hasVideo} from '../conversation'
+import {hasVideo, tierPosts} from '../conversation'
 import {useStoryPostsQuery} from '../queries'
 
 /**
- * Posts shown before "Show more": fewer on phones, where the conversation
- * sits above the coverage.
+ * Posts each tier shows before "Show more": fewer on phones, where the
+ * conversation sits above the coverage.
  */
-const POSTS_SHOWN = 10
-const POSTS_SHOWN_PHONE = 3
+const POSTS_SHOWN = 5
+const POSTS_SHOWN_PHONE = 2
 /** Width of a post in the video row. */
 const VIDEO_CARD_WIDTH = 320
 
@@ -54,7 +54,7 @@ function ConversationHeading({title}: {title: string}) {
 }
 
 /**
- * "Posts linking to the coverage": the posts the news service matched by a
+ * "Conversation": the posts the news service matched by a
  * link, looked up on Bluesky, shown with the app's own post component, so
  * moderation, likes, reposts, replies and inline video all work as anywhere
  * else. `pinnedUri` puts one post first under its own label (the
@@ -62,10 +62,13 @@ function ConversationHeading({title}: {title: string}) {
  */
 export function StoryConversation({
   uris,
+  publishers,
   pinnedUri,
   header,
 }: {
   uris: string[]
+  /** The Bluesky accounts of the outlets covering it. */
+  publishers: ReadonlySet<string>
   pinnedUri?: string | null
   /** Shown above the heading: Share story, on the story page. */
   header?: React.ReactNode
@@ -83,15 +86,21 @@ export function StoryConversation({
       }
       failed={query.isError}
       onRetry={() => void query.refetch()}
+      publishers={publishers}
       pinnedUri={pinnedUri}
       header={header}
     />
   )
 }
 
-/** The conversation's look, from posts already looked up and moderated. */
+/**
+ * The conversation's look, from posts already looked up and moderated: the
+ * pinned post first, then people you follow, The Atmosphere (everyone else)
+ * and publishers, each with its own "Show more".
+ */
 export function ConversationList({
   posts,
+  publishers = new Set(),
   loading = false,
   failed = false,
   onRetry,
@@ -99,6 +108,7 @@ export function ConversationList({
   header,
 }: {
   posts: app.bsky.feed.defs.PostView[] | undefined
+  publishers?: ReadonlySet<string>
   loading?: boolean
   failed?: boolean
   onRetry?: () => void
@@ -107,15 +117,21 @@ export function ConversationList({
 }) {
   const t = useTheme()
   const {t: l} = useLingui()
-  const {gtTablet} = useBreakpoints()
-  const [expanded, setExpanded] = useState(false)
-  const limit = gtTablet ? POSTS_SHOWN : POSTS_SHOWN_PHONE
   const all = posts ?? []
-  const shown = expanded ? all : all.slice(0, limit)
+  const pinned = all.find(post => post.uri === pinnedUri)
+  const tiers = tierPosts(
+    all.filter(post => post !== pinned),
+    publishers,
+  )
   return (
     <View testID="storyConversation" style={[a.gap_md]}>
       {header}
-      <ConversationHeading title={l`Posts linking to the coverage`} />
+      <ConversationHeading
+        title={l({
+          message: 'Conversation',
+          context: 'heading: Bluesky posts about a news story',
+        })}
+      />
       {loading ? (
         <View style={[a.py_xl, a.align_center]}>
           <ActivityIndicator />
@@ -139,40 +155,97 @@ export function ConversationList({
         </View>
       ) : all.length === 0 ? (
         <Text style={[a.text_sm, a.leading_snug, t.atoms.text_contrast_medium]}>
-          <Trans>No posts link to this coverage yet.</Trans>
+          <Trans>No one on Bluesky has linked to this coverage yet.</Trans>
         </Text>
       ) : (
-        <View>
-          {shown.map((post, index) => (
-            <View key={post.uri}>
-              {post.uri === pinnedUri && (
-                <Text
-                  style={[
-                    a.text_xs,
-                    a.font_semi_bold,
-                    a.pt_sm,
-                    t.atoms.text_contrast_medium,
-                    {letterSpacing: 0.6, textTransform: 'uppercase'},
-                  ]}>
-                  <Trans>From the publisher</Trans>
-                </Text>
-              )}
-              <Post post={post} hideTopBorder={index === 0} />
-            </View>
-          ))}
-          {!expanded && all.length > limit && (
-            <Button
-              label={l`Show all ${all.length} posts`}
-              color="secondary"
-              size="small"
-              style={[a.self_start, a.mt_md]}
-              onPress={() => setExpanded(true)}>
-              <ButtonText>
-                <Trans>Show more</Trans>
-              </ButtonText>
-            </Button>
+        <View style={[a.gap_lg]}>
+          {pinned && (
+            <ConversationTier
+              testID="conversationPinned"
+              title={l`From the publisher`}
+              posts={[pinned]}
+            />
           )}
+          <ConversationTier
+            testID="conversationFollowing"
+            title={l({
+              message: 'People you follow',
+              context:
+                'conversation tier: posts by accounts the reader follows',
+            })}
+            posts={tiers.following}
+          />
+          <ConversationTier
+            testID="conversationAtmosphere"
+            title={l({
+              message: 'The Atmosphere',
+              context:
+                'conversation tier: posts by everyone else on Bluesky and the open social web',
+            })}
+            posts={tiers.atmosphere}
+          />
+          <ConversationTier
+            testID="conversationPublishers"
+            title={l({
+              message: 'Publishers',
+              context:
+                'conversation tier: posts by the news outlets covering it',
+            })}
+            posts={tiers.publishers}
+          />
         </View>
+      )}
+    </View>
+  )
+}
+
+/**
+ * One tier: a small label with its count, then its posts, the first few
+ * until "Show more". Nothing when it has none.
+ */
+function ConversationTier({
+  title,
+  posts,
+  testID,
+}: {
+  title: string
+  posts: app.bsky.feed.defs.PostView[]
+  testID: string
+}) {
+  const t = useTheme()
+  const {t: l, i18n} = useLingui()
+  const {gtTablet} = useBreakpoints()
+  const [expanded, setExpanded] = useState(false)
+  if (posts.length === 0) return null
+  const limit = gtTablet ? POSTS_SHOWN : POSTS_SHOWN_PHONE
+  const shown = expanded ? posts : posts.slice(0, limit)
+  return (
+    <View testID={testID}>
+      <Text
+        style={[
+          a.text_xs,
+          a.font_semi_bold,
+          t.atoms.text_contrast_medium,
+          {letterSpacing: 0.6, textTransform: 'uppercase'},
+        ]}>
+        {title}
+        {' · '}
+        {i18n.number(posts.length)}
+      </Text>
+      {shown.map((post, index) => (
+        <Post key={post.uri} post={post} hideTopBorder={index === 0} />
+      ))}
+      {!expanded && posts.length > limit && (
+        <Button
+          label={l`Show all ${posts.length} posts: ${title}`}
+          color="secondary"
+          size="small"
+          style={[a.self_start, a.mt_sm]}
+          onPress={() => setExpanded(true)}>
+          <ButtonText>
+            <Trans>Show more</Trans>
+          </ButtonText>
+        </Button>
       )}
     </View>
   )

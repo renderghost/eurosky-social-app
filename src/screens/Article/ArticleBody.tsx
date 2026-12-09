@@ -10,6 +10,7 @@ import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {type ArticlePageModel} from '#/features/stories/articlePage'
 import {ArticleRow} from '#/features/stories/components/EventCoverage'
+import {OutletAvatarsProvider} from '#/features/stories/components/OutletLogo'
 import {ShareButton} from '#/features/stories/components/ShareButton'
 import {StoryGroupHeading} from '#/features/stories/components/StoryGroup'
 import {articleHref, storyHref} from '#/features/stories/links'
@@ -40,19 +41,27 @@ export function ArticleBody({
       <OtherVersions page={page} />
     </>
   )
-  if (!gtTablet) return <View style={[a.gap_3xl]}>{main}</View>
   return (
-    <View style={[a.flex_row, a.align_start, a.gap_3xl]}>
-      <View style={[a.flex_1, a.gap_3xl, {maxWidth: MAIN_MAX_WIDTH}]}>
-        {main}
-      </View>
-      {aside && (
-        <View
-          style={[{width: ASIDE_WIDTH}, web({position: 'sticky', top: 16})]}>
-          {aside}
+    <OutletAvatarsProvider articles={page.otherVersions}>
+      {gtTablet ? (
+        <View style={[a.flex_row, a.align_start, a.gap_3xl]}>
+          <View style={[a.flex_1, a.gap_3xl, {maxWidth: MAIN_MAX_WIDTH}]}>
+            {main}
+          </View>
+          {aside && (
+            <View
+              style={[
+                {width: ASIDE_WIDTH},
+                web({position: 'sticky', top: 16}),
+              ]}>
+              {aside}
+            </View>
+          )}
         </View>
+      ) : (
+        <View style={[a.gap_3xl]}>{main}</View>
       )}
-    </View>
+    </OutletAvatarsProvider>
   )
 }
 

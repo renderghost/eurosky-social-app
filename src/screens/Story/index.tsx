@@ -15,7 +15,7 @@ import {
   StoryConversation,
   StoryVideos,
 } from '#/features/stories/components/StoryConversation'
-import {linkedPostUris} from '#/features/stories/conversation'
+import {linkedPostUris, publisherDids} from '#/features/stories/conversation'
 import {isNewsNotFoundError} from '#/features/stories/errors'
 import {storyHref} from '#/features/stories/links'
 import {
@@ -24,6 +24,7 @@ import {
   useStoryQuery,
 } from '#/features/stories/queries'
 import {isArchivedStory} from '#/features/stories/story'
+import {eventArticles} from '#/features/stories/storyPage'
 import {ArchivedStoryBody, StoryBody, StoryNotFound} from './StoryBody'
 
 type Props = NativeStackScreenProps<CommonNavigatorParams, 'Story'>
@@ -94,6 +95,9 @@ export function StoryScreen({route, navigation}: Props) {
                 aside={
                   <StoryConversation
                     uris={linkedPostUris(thread.events)}
+                    publishers={publisherDids(
+                      thread.events.flatMap(eventArticles),
+                    )}
                     header={
                       <ShareButton
                         kind="story"

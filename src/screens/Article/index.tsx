@@ -10,11 +10,13 @@ import {toArticlePage} from '#/features/stories/articlePage'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {StoriesWidth} from '#/features/stories/components/StoriesWidth'
 import {StoryConversation} from '#/features/stories/components/StoryConversation'
+import {publisherDids} from '#/features/stories/conversation'
 import {
   useArticleLookupQuery,
   useStoryEventQuery,
 } from '#/features/stories/queries'
 import {isArchivedEvent} from '#/features/stories/story'
+import {eventArticles} from '#/features/stories/storyPage'
 import {ArticleBody, ArticleNotFound} from './ArticleBody'
 
 type Props = NativeStackScreenProps<CommonNavigatorParams, 'Article'>
@@ -69,6 +71,9 @@ export function ArticleScreen({route}: Props) {
                 aside={
                   <StoryConversation
                     uris={page.postUris}
+                    publishers={publisherDids(
+                      event ? eventArticles(event) : [],
+                    )}
                     pinnedUri={page.publisherPostUri}
                   />
                 }

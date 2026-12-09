@@ -13,6 +13,8 @@ import {Text} from '#/components/Typography'
 import {DutchApiError} from '#/features/news/dutch/errors'
 import {toArticlePage} from '#/features/stories/articlePage'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
+import {EventCoverage} from '#/features/stories/components/EventCoverage'
+import {OutletAvatarsPreviewProvider} from '#/features/stories/components/OutletLogo'
 import {ShareButton} from '#/features/stories/components/ShareButton'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {
@@ -24,12 +26,14 @@ import {
   ConversationList,
   VideoRow,
 } from '#/features/stories/components/StoryConversation'
-import {hasVideo} from '#/features/stories/conversation'
+import {StoryStats} from '#/features/stories/components/StoryStats'
+import {hasVideo, publisherDids} from '#/features/stories/conversation'
 import {buildStoryGroups} from '#/features/stories/groups'
 import {storyHref} from '#/features/stories/links'
 import {
   PREVIEW_ARCHIVED_STORY,
   PREVIEW_MORE_STORIES,
+  PREVIEW_OUTLET_AVATARS,
   PREVIEW_STORIES,
   PREVIEW_STORY_PAGE,
   previewArticleLookup,
@@ -38,6 +42,11 @@ import {
   PREVIEW_MODERATION_OPTS,
   PREVIEW_POSTS,
 } from '#/features/stories/preview/posts'
+import {
+  eventArticles,
+  storyTimeline,
+  toStoryTopLine,
+} from '#/features/stories/storyPage'
 import {StoriesItem, storyGroupItems} from './StoriesItems'
 
 /*
@@ -45,6 +54,9 @@ import {StoriesItem, storyGroupItems} from './StoriesItems'
  * reviewing designs without a news API session. Debug-only strings, so not
  * translated. Registered for development builds only.
  */
+const PREVIEW_TOP = toStoryTopLine(PREVIEW_STORY_PAGE, ['en'])
+const PREVIEW_ARTICLES = PREVIEW_STORY_PAGE.events.flatMap(eventArticles)
+
 export function StoriesPreviewScreen() {
   const cards = PREVIEW_STORIES.map(story =>
     toStoryCardModel(story, ['en']),
@@ -65,128 +77,169 @@ export function StoriesPreviewScreen() {
   ]
   return (
     <moderationOptsOverrideContext.Provider value={PREVIEW_MODERATION_OPTS}>
-      <Layout.Screen testID="storiesPreviewScreen">
-        <Layout.Content>
-          <View
-            style={[
-              a.w_full,
-              a.px_xl,
-              a.py_2xl,
-              a.gap_2xl,
-              {maxWidth: 1400, alignSelf: 'center'},
-            ]}>
-            <Section title="Article page (EUR-759)">
-              <ArticleBody
-                page={toArticlePage(
-                  {...previewArticleLookup(), postUri: PREVIEW_POSTS[0].uri},
-                  PREVIEW_STORY_PAGE.events[0],
-                )}
-                aside={
-                  <ConversationList
-                    posts={PREVIEW_POSTS}
-                    pinnedUri={PREVIEW_POSTS[0].uri}
-                  />
-                }
-              />
-            </Section>
-            <Section title="Article page: not placed in an event yet (header and publisher post only)">
-              <ArticleBody
-                page={toArticlePage(
-                  {
-                    ...previewArticleLookup(),
-                    event: null,
-                    pending: true,
-                    thread: null,
-                    postUri: PREVIEW_POSTS[0].uri,
-                  },
-                  undefined,
-                )}
-                aside={
-                  <ConversationList
-                    posts={PREVIEW_POSTS.slice(0, 1)}
-                    pinnedUri={PREVIEW_POSTS[0].uri}
-                  />
-                }
-              />
-            </Section>
-            <Section title="Article page: not in the archive">
-              <ArticleNotFound url="https://example.com/news/some-article" />
-            </Section>
-            <Section title="Story page (EUR-757)">
-              <StoryBody
-                story={PREVIEW_STORY_PAGE}
-                related={PREVIEW_MORE_STORIES.slice(0, 7)}
-                aside={
-                  <ConversationList
-                    posts={PREVIEW_POSTS}
-                    header={
-                      <ShareButton
-                        kind="story"
-                        href={storyHref(PREVIEW_STORY_PAGE.key)}
-                        title={PREVIEW_STORY_PAGE.headline ?? ''}
-                      />
-                    }
-                  />
-                }
-                video={<VideoRow posts={PREVIEW_POSTS.filter(hasVideo)} />}
-              />
-            </Section>
-            <Section title="Conversation: no posts yet, and loading">
-              <ConversationList posts={[]} />
-              <ConversationList posts={undefined} loading />
-            </Section>
-            <Section title="Story page: closed story (note only)">
-              <StoryBody
-                story={{
-                  ...PREVIEW_STORY_PAGE,
-                  state: 'closed',
-                  events: PREVIEW_STORY_PAGE.events.slice(4),
-                }}
-                related={[]}
-              />
-            </Section>
-            <Section title="Story page: archived story">
-              <ArchivedStoryBody story={PREVIEW_ARCHIVED_STORY} />
-            </Section>
-            <Section title="Story page: unknown story">
-              <StoryNotFound />
-            </Section>
-            <Section title="Stories tab (EUR-756): groups as the tab builds them">
-              {tabItems.map(item => (
-                <StoriesItem key={item.key} item={item} onRetry={() => {}} />
-              ))}
-            </Section>
-            <Section title="Stories tab: account server without news access (403)">
-              <StoriesError
-                error={new DutchApiError(403, 'preview')}
-                onRetry={() => {}}
-              />
-            </Section>
-            <Section title="Stories tab: other load failure">
-              <StoriesError
-                error={new DutchApiError(500, 'preview')}
-                onRetry={() => {}}
-              />
-            </Section>
-            <Section title="Story cards: hero, band of two, band of three, rows">
-              <HeroStoryCard card={cards[0]} />
-              <StoryBand cards={cards.slice(1, 3)} size="two" />
-              <StoryBand cards={cards.slice(3, 6)} size="three" />
-              <View>
-                {cards.slice(6).map(card => (
-                  <RowStoryCard key={card.key} card={card} />
+      <OutletAvatarsPreviewProvider value={PREVIEW_OUTLET_AVATARS}>
+        <Layout.Screen testID="storiesPreviewScreen">
+          <Layout.Content>
+            <View
+              style={[
+                a.w_full,
+                a.px_xl,
+                a.py_2xl,
+                a.gap_2xl,
+                {maxWidth: 1400, alignSelf: 'center'},
+              ]}>
+              <Section title="Article page (EUR-759)">
+                <ArticleBody
+                  page={toArticlePage(
+                    {...previewArticleLookup(), postUri: PREVIEW_POSTS[0].uri},
+                    PREVIEW_STORY_PAGE.events[0],
+                  )}
+                  aside={
+                    <ConversationList
+                      posts={PREVIEW_POSTS}
+                      pinnedUri={PREVIEW_POSTS[0].uri}
+                    />
+                  }
+                />
+              </Section>
+              <Section title="Article page: not placed in an event yet (header and publisher post only)">
+                <ArticleBody
+                  page={toArticlePage(
+                    {
+                      ...previewArticleLookup(),
+                      event: null,
+                      pending: true,
+                      thread: null,
+                      postUri: PREVIEW_POSTS[0].uri,
+                    },
+                    undefined,
+                  )}
+                  aside={
+                    <ConversationList
+                      posts={PREVIEW_POSTS.slice(0, 1)}
+                      pinnedUri={PREVIEW_POSTS[0].uri}
+                    />
+                  }
+                />
+              </Section>
+              <Section title="Article page: not in the archive">
+                <ArticleNotFound url="https://example.com/news/some-article" />
+              </Section>
+              <Section title="Story page (EUR-757)">
+                <StoryBody
+                  story={PREVIEW_STORY_PAGE}
+                  related={PREVIEW_MORE_STORIES.slice(0, 7)}
+                  aside={
+                    <ConversationList
+                      posts={PREVIEW_POSTS}
+                      publishers={publisherDids(
+                        PREVIEW_STORY_PAGE.events.flatMap(eventArticles),
+                      )}
+                      header={
+                        <ShareButton
+                          kind="story"
+                          href={storyHref(PREVIEW_STORY_PAGE.key)}
+                          title={PREVIEW_STORY_PAGE.headline ?? ''}
+                        />
+                      }
+                    />
+                  }
+                  video={<VideoRow posts={PREVIEW_POSTS.filter(hasVideo)} />}
+                />
+              </Section>
+              <Section title="Story figures: Outlets tab">
+                <StoryStats
+                  top={PREVIEW_TOP}
+                  timeline={storyTimeline(PREVIEW_STORY_PAGE.events)}
+                  articles={PREVIEW_ARTICLES}
+                  filter={null}
+                  onFilter={() => {}}
+                  initialTab="outlets"
+                />
+              </Section>
+              <Section title="Story figures: Countries tab, France chosen">
+                <StoryStats
+                  top={PREVIEW_TOP}
+                  timeline={storyTimeline(PREVIEW_STORY_PAGE.events)}
+                  articles={PREVIEW_ARTICLES}
+                  filter={{kind: 'country', code: 'fr'}}
+                  onFilter={() => {}}
+                  initialTab="countries"
+                />
+              </Section>
+              <Section title="Story figures: Languages tab">
+                <StoryStats
+                  top={PREVIEW_TOP}
+                  timeline={storyTimeline(PREVIEW_STORY_PAGE.events)}
+                  articles={PREVIEW_ARTICLES}
+                  filter={null}
+                  onFilter={() => {}}
+                  initialTab="languages"
+                />
+              </Section>
+              <Section title="Coverage filtered to France (one event)">
+                <EventCoverage
+                  event={PREVIEW_STORY_PAGE.events[0]}
+                  filter={{kind: 'country', code: 'fr'}}
+                />
+              </Section>
+              <Section title="Conversation: no posts yet, and loading">
+                <ConversationList posts={[]} />
+                <ConversationList posts={undefined} loading />
+              </Section>
+              <Section title="Story page: closed story (note only)">
+                <StoryBody
+                  story={{
+                    ...PREVIEW_STORY_PAGE,
+                    state: 'closed',
+                    events: PREVIEW_STORY_PAGE.events.slice(4),
+                  }}
+                  related={[]}
+                />
+              </Section>
+              <Section title="Story page: archived story">
+                <ArchivedStoryBody story={PREVIEW_ARCHIVED_STORY} />
+              </Section>
+              <Section title="Story page: unknown story">
+                <StoryNotFound />
+              </Section>
+              <Section title="Stories tab (EUR-756): groups as the tab builds them">
+                {tabItems.map(item => (
+                  <StoriesItem key={item.key} item={item} onRetry={() => {}} />
                 ))}
-              </View>
-            </Section>
-            <Section title="Without images">
-              <HeroStoryCard card={withoutImages[1]} />
-              <StoryBand cards={withoutImages.slice(2, 4)} size="two" />
-              <StoryBand cards={withoutImages.slice(4, 7)} size="three" />
-              <RowStoryCard card={withoutImages[7]} />
-            </Section>
-          </View>
-        </Layout.Content>
-      </Layout.Screen>
+              </Section>
+              <Section title="Stories tab: account server without news access (403)">
+                <StoriesError
+                  error={new DutchApiError(403, 'preview')}
+                  onRetry={() => {}}
+                />
+              </Section>
+              <Section title="Stories tab: other load failure">
+                <StoriesError
+                  error={new DutchApiError(500, 'preview')}
+                  onRetry={() => {}}
+                />
+              </Section>
+              <Section title="Story cards: hero, band of two, band of three, rows">
+                <HeroStoryCard card={cards[0]} />
+                <StoryBand cards={cards.slice(1, 3)} size="two" />
+                <StoryBand cards={cards.slice(3, 6)} size="three" />
+                <View>
+                  {cards.slice(6).map(card => (
+                    <RowStoryCard key={card.key} card={card} />
+                  ))}
+                </View>
+              </Section>
+              <Section title="Without images">
+                <HeroStoryCard card={withoutImages[1]} />
+                <StoryBand cards={withoutImages.slice(2, 4)} size="two" />
+                <StoryBand cards={withoutImages.slice(4, 7)} size="three" />
+                <RowStoryCard card={withoutImages[7]} />
+              </Section>
+            </View>
+          </Layout.Content>
+        </Layout.Screen>
+      </OutletAvatarsPreviewProvider>
     </moderationOptsOverrideContext.Provider>
   )
 }

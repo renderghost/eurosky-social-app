@@ -47,25 +47,41 @@ describe('toStoryTopLine', () => {
 })
 
 describe('storyTimeline', () => {
-  it('sums each day, keeps its biggest burst, and fills quiet days', () => {
+  const at = (uri: string, publishedAt: string) => article({uri, publishedAt})
+
+  it('counts articles by the day they were published, filling quiet days', () => {
     const timeline = storyTimeline([
-      event({day: '2026-12-09', size: 4, burst: 2}),
-      event({day: '2026-12-06', size: 3, burst: 1}),
-      event({day: '2026-12-09', size: 6, burst: 5}),
+      event({
+        day: '2026-12-06',
+        lead: at('https://a', '2026-12-06T11:00:00Z'),
+        articles: [
+          at('https://b', '2026-12-06T12:30:00Z'),
+          /* Published days after the event began: counts on its own day. */
+          at('https://c', '2026-12-09T11:30:00Z'),
+        ],
+      }),
+      event({
+        day: '2026-12-09',
+        lead: at('https://d', '2026-12-09T12:15:00Z'),
+        /* The same article in two events counts once. */
+        articles: [at('https://a', '2026-12-06T11:00:00Z')],
+      }),
     ])
     expect(timeline).toEqual([
-      {day: '2026-12-06', articles: 3, burst: 1},
-      {day: '2026-12-07', articles: 0, burst: 0},
-      {day: '2026-12-08', articles: 0, burst: 0},
-      {day: '2026-12-09', articles: 10, burst: 5},
+      {day: '2026-12-06', articles: 2},
+      {day: '2026-12-07', articles: 0},
+      {day: '2026-12-08', articles: 0},
+      {day: '2026-12-09', articles: 2},
     ])
   })
 
   it('keeps only the latest days', () => {
     const timeline = storyTimeline(
       [
-        event({day: '2026-10-01', size: 1}),
-        event({day: '2026-12-09', size: 1}),
+        event({
+          lead: at('https://a', '2026-10-01T12:00:00Z'),
+          articles: [at('https://b', '2026-12-09T12:00:00Z')],
+        }),
       ],
       5,
     )
@@ -78,15 +94,9 @@ describe('storyTimeline', () => {
     ])
   })
 
-  it('counts the articles it holds when an event has no size', () => {
-    const timeline = storyTimeline([
-      event({day: '2026-12-09', articles: [article({uri: 'https://b'})]}),
-    ])
-    expect(timeline[0].articles).toBe(2)
-  })
-
-  it('is empty without events', () => {
+  it('is empty without articles', () => {
     expect(storyTimeline([])).toEqual([])
+    expect(storyTimeline([event({lead: null, articles: []})])).toEqual([])
   })
 })
 

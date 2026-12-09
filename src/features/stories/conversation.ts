@@ -55,3 +55,48 @@ export function chunk<T>(items: readonly T[], size: number): T[][] {
   }
   return chunks
 }
+
+/** The conversation's tiers, in the order the page shows them. */
+export type ConversationTiers<T> = {
+  /** By people the reader follows. */
+  following: T[]
+  /** By everyone else on Bluesky. */
+  atmosphere: T[]
+  /** By the outlets covering the story. */
+  publishers: T[]
+}
+
+/**
+ * Splits looked-up posts into the conversation's tiers, keeping their order
+ * within each. Someone the reader follows counts as following even when they
+ * are also a publisher: the reader's own network comes first.
+ */
+export function tierPosts<
+  T extends {author: {did: string; viewer?: {following?: string}}},
+>(
+  posts: readonly T[],
+  publisherDids: ReadonlySet<string>,
+): ConversationTiers<T> {
+  const tiers: ConversationTiers<T> = {
+    following: [],
+    atmosphere: [],
+    publishers: [],
+  }
+  for (const post of posts) {
+    if (post.author.viewer?.following) tiers.following.push(post)
+    else if (publisherDids.has(post.author.did)) tiers.publishers.push(post)
+    else tiers.atmosphere.push(post)
+  }
+  return tiers
+}
+
+/** The Bluesky accounts of the outlets whose articles are given. */
+export function publisherDids(
+  articles: readonly {outlet?: {did?: string | null} | null}[],
+): Set<string> {
+  return new Set(
+    articles
+      .map(article => article.outlet?.did)
+      .filter((did): did is string => !!did),
+  )
+}

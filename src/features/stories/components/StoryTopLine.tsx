@@ -1,28 +1,24 @@
 import {View} from 'react-native'
 import {Image} from 'expo-image'
-import {plural} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react/macro'
 
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Text} from '#/components/Typography'
 import {useThemeName} from '#/features/news/dutch/queries'
-import {
-  type StoryTopLine as StoryTopLineModel,
-  type TimelineDay,
-} from '../storyPage'
-import {StoryTimeline} from './StoryTimeline'
+import {type StoryTopLine as StoryTopLineModel} from '../storyPage'
 
 /**
  * The top of the story page: headline, picture and summary, theme and time
- * span, who is covering it, and its days. Without a picture the text leads
+ * span, then its figures. Without a picture the text leads
  * on its own; no empty frame.
  */
 export function StoryTopLine({
   top,
-  timeline,
+  stats,
 }: {
   top: StoryTopLineModel
-  timeline: TimelineDay[]
+  /** The figures under the summary: `StoryStats`. */
+  stats?: React.ReactNode
 }) {
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
@@ -56,25 +52,6 @@ export function StoryTopLine({
         ]
       : []),
   ]
-  const figures = [
-    {
-      value: top.outlets,
-      label: l`${plural(top.outlets, {one: 'outlet', other: 'outlets'})}`,
-    },
-    {
-      value: top.articles,
-      label: l`${plural(top.articles, {one: 'article', other: 'articles'})}`,
-    },
-    {
-      value: top.countries,
-      label: l`${plural(top.countries, {one: 'country', other: 'countries'})}`,
-    },
-    {
-      value: top.languages,
-      label: l`${plural(top.languages, {one: 'language', other: 'languages'})}`,
-    },
-  ]
-
   return (
     <View testID="storyTopLine" style={[a.gap_lg]}>
       <Text
@@ -124,28 +101,7 @@ export function StoryTopLine({
           {top.summary}
         </Text>
       )}
-      <View
-        style={[
-          a.flex_row,
-          a.flex_wrap,
-          a.pt_md,
-          a.border_t,
-          t.atoms.border_contrast_low,
-          {columnGap: 32, rowGap: 12},
-        ]}>
-        {figures.map((figure, index) => (
-          <View key={index}>
-            <Text
-              style={[a.text_3xl, a.font_bold, a.leading_tight, t.atoms.text]}>
-              {i18n.number(figure.value)}
-            </Text>
-            <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
-              {figure.label}
-            </Text>
-          </View>
-        ))}
-      </View>
-      <StoryTimeline days={timeline} />
+      {stats}
     </View>
   )
 }

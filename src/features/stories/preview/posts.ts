@@ -62,6 +62,14 @@ function samplePost(
       handle,
       displayName,
       avatar: avatar(color),
+      /* Marta and Jan are people the reader follows. */
+      ...(index % PEOPLE.length === 1 || index % PEOPLE.length === 4
+        ? {
+            viewer: {
+              following: `at://did:plc:reader/app.bsky.graph.follow/${id}`,
+            },
+          }
+        : {}),
     },
     record: {$type: 'app.bsky.feed.post', text, createdAt},
     embed,
