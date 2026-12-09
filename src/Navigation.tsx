@@ -85,6 +85,7 @@ import {BottomBar} from '#/view/shell/bottom-bar/BottomBar'
 import {createNativeStackNavigatorWithAuth} from '#/view/shell/createNativeStackNavigatorWithAuth'
 import {DesktopLeftNav} from '#/view/shell/desktop/LeftNav'
 import {getNativeTabBarVisibility} from '#/view/shell/nativeTabBarVisibility'
+import {ArticleScreen} from '#/screens/Article'
 import {AtmosphereScreen} from '#/screens/Atmosphere'
 import {BookmarksScreen} from '#/screens/Bookmarks'
 import {CustomFeedScreen} from '#/screens/CustomFeed'
@@ -295,6 +296,19 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
             msg({
               message: 'Story',
               context: 'news app: the page of one news story',
+            }),
+          ),
+          requireAuth: true,
+        }}
+      />
+      <Stack.Screen
+        name="Article"
+        getComponent={() => ArticleScreen}
+        options={{
+          title: title(
+            msg({
+              message: 'Article',
+              context: 'news app: the page of one news article',
             }),
           ),
           requireAuth: true,

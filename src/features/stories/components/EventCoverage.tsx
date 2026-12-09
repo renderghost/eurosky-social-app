@@ -48,8 +48,8 @@ function ArticleMeta({article}: {article: DutchArticle}) {
   )
 }
 
-/** One article of an event: a link to its article page. */
-function ArticleRow({article}: {article: DutchArticle}) {
+/** One article: a link to its article page. */
+export function ArticleRow({article}: {article: DutchArticle}) {
   const t = useTheme()
   const title = article.title || article.uri
   return (

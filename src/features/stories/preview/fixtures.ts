@@ -5,6 +5,7 @@
  */
 import {
   type DutchArticle,
+  type DutchArticleLookup,
   type DutchEvent,
   type DutchThread,
 } from '#/features/news/dutch/types'
@@ -354,7 +355,9 @@ function pageEvent(
       hours + i,
       index === 0 && i === 0 ? IMAGES[1] : null,
     )
-    return index === 0 && outlet === 'reuters' ? {...a, summary: SUMMARY} : a
+    return index === 0 && outlet === 'reuters'
+      ? {...a, summary: SUMMARY, imageUrl: IMAGES[0]}
+      : a
   })
   /* The latest event has more articles than it shows at first. */
   const extra =
@@ -424,4 +427,31 @@ export const PREVIEW_ARCHIVED_STORY = {
       outlets: 25,
     },
   ],
+}
+
+/** The article lookup for the preview story's Reuters article. */
+export function previewArticleLookup(): DutchArticleLookup {
+  const event = PREVIEW_STORY_PAGE.events[0]
+  const reuters = [event.lead, ...event.articles].find(
+    a => a?.outlet?.slug === 'reuters',
+  )!
+  return {
+    uri: reuters.uri,
+    known: true,
+    title: reuters.title,
+    publishedAt: reuters.publishedAt,
+    lang: 'en',
+    postUri: null,
+    outlet: reuters.outlet,
+    pending: false,
+    event: {id: 1, key: event.key, day: event.day},
+    thread: {
+      id: 1,
+      key: PREVIEW_STORY_PAGE.key,
+      kind: 'story',
+      headline: PREVIEW_STORY_PAGE.headline,
+      theme: 'politics',
+    },
+    topics: ['energy'],
+  }
 }

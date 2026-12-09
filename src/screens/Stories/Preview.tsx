@@ -1,6 +1,7 @@
 import {View} from 'react-native'
 
 import {moderationOptsOverrideContext} from '#/state/preferences/moderation-opts'
+import {ArticleBody, ArticleNotFound} from '#/screens/Article/ArticleBody'
 import {
   ArchivedStoryBody,
   StoryBody,
@@ -10,6 +11,7 @@ import {atoms as a, useTheme} from '#/alf'
 import * as Layout from '#/components/Layout'
 import {Text} from '#/components/Typography'
 import {DutchApiError} from '#/features/news/dutch/errors'
+import {toArticlePage} from '#/features/stories/articlePage'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {
@@ -28,6 +30,7 @@ import {
   PREVIEW_MORE_STORIES,
   PREVIEW_STORIES,
   PREVIEW_STORY_PAGE,
+  previewArticleLookup,
 } from '#/features/stories/preview/fixtures'
 import {
   PREVIEW_MODERATION_OPTS,
@@ -70,6 +73,43 @@ export function StoriesPreviewScreen() {
               a.gap_2xl,
               {maxWidth: 1400, alignSelf: 'center'},
             ]}>
+            <Section title="Article page (EUR-759)">
+              <ArticleBody
+                page={toArticlePage(
+                  {...previewArticleLookup(), postUri: PREVIEW_POSTS[0].uri},
+                  PREVIEW_STORY_PAGE.events[0],
+                )}
+                aside={
+                  <ConversationList
+                    posts={PREVIEW_POSTS}
+                    pinnedUri={PREVIEW_POSTS[0].uri}
+                  />
+                }
+              />
+            </Section>
+            <Section title="Article page: not placed in an event yet (header and publisher post only)">
+              <ArticleBody
+                page={toArticlePage(
+                  {
+                    ...previewArticleLookup(),
+                    event: null,
+                    pending: true,
+                    thread: null,
+                    postUri: PREVIEW_POSTS[0].uri,
+                  },
+                  undefined,
+                )}
+                aside={
+                  <ConversationList
+                    posts={PREVIEW_POSTS.slice(0, 1)}
+                    pinnedUri={PREVIEW_POSTS[0].uri}
+                  />
+                }
+              />
+            </Section>
+            <Section title="Article page: not in the archive">
+              <ArticleNotFound url="https://example.com/news/some-article" />
+            </Section>
             <Section title="Story page (EUR-757)">
               <StoryBody
                 story={PREVIEW_STORY_PAGE}

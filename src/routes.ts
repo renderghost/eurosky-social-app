@@ -34,6 +34,7 @@ export const router = new Router<AllNavigatableRoutes>({
   Stories: '/stories',
   StoriesGroup: '/stories/more/:group',
   Story: '/stories/:key',
+  Article: '/article',
   StoriesPreview: '/dev/stories-preview',
   Publisher: '/publisher/:publisher',
   Shorts: '/shorts',

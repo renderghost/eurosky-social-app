@@ -43,6 +43,8 @@ export type CommonNavigatorParams = {
   /** One Stories group as a full list: `biggest`, `discussed` or a theme slug. */
   StoriesGroup: {group: string}
   Story: {key: string}
+  /** `url`: the article's address. */
+  Article: {url: string}
   /** Dev-only design preview of the Stories components. */
   StoriesPreview: undefined
   Publisher: {publisher: string}

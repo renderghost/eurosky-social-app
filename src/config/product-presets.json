@@ -135,6 +135,9 @@
         },
         "Story": {
           "contentWidth": "wide"
+        },
+        "Article": {
+          "contentWidth": "wide"
         }
       }
     },
