@@ -8,6 +8,7 @@ import {useSetTitle} from '#/lib/hooks/useSetTitle'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {atoms as a} from '#/alf'
 import * as Layout from '#/components/Layout'
+import {ShareButton} from '#/features/stories/components/ShareButton'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {StoriesWidth} from '#/features/stories/components/StoriesWidth'
 import {
@@ -16,6 +17,7 @@ import {
 } from '#/features/stories/components/StoryConversation'
 import {linkedPostUris} from '#/features/stories/conversation'
 import {isNewsNotFoundError} from '#/features/stories/errors'
+import {storyHref} from '#/features/stories/links'
 import {
   createStoryQueryKey,
   useStoriesFirstPageQueries,
@@ -90,7 +92,16 @@ export function StoryScreen({route, navigation}: Props) {
                 story={thread}
                 related={related?.data}
                 aside={
-                  <StoryConversation uris={linkedPostUris(thread.events)} />
+                  <StoryConversation
+                    uris={linkedPostUris(thread.events)}
+                    header={
+                      <ShareButton
+                        kind="story"
+                        href={storyHref(thread.key)}
+                        title={thread.headline ?? l`Story`}
+                      />
+                    }
+                  />
                 }
                 video={<StoryVideos uris={linkedPostUris(thread.events)} />}
               />

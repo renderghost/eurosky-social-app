@@ -9,11 +9,7 @@ import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {useThemeName} from '#/features/news/dutch/queries'
 import {type StoryCardModel} from '../card'
-
-/** The story page's address. */
-export function storyHref(key: string) {
-  return `/stories/${encodeURIComponent(key)}`
-}
+import {storyHref} from '../links'
 
 /**
  * The story's picture. Decorative: the link's label names the story. Cards

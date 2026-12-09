@@ -13,6 +13,7 @@ import {Text} from '#/components/Typography'
 import {DutchApiError} from '#/features/news/dutch/errors'
 import {toArticlePage} from '#/features/stories/articlePage'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
+import {ShareButton} from '#/features/stories/components/ShareButton'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {
   HeroStoryCard,
@@ -25,6 +26,7 @@ import {
 } from '#/features/stories/components/StoryConversation'
 import {hasVideo} from '#/features/stories/conversation'
 import {buildStoryGroups} from '#/features/stories/groups'
+import {storyHref} from '#/features/stories/links'
 import {
   PREVIEW_ARCHIVED_STORY,
   PREVIEW_MORE_STORIES,
@@ -114,7 +116,18 @@ export function StoriesPreviewScreen() {
               <StoryBody
                 story={PREVIEW_STORY_PAGE}
                 related={PREVIEW_MORE_STORIES.slice(0, 7)}
-                aside={<ConversationList posts={PREVIEW_POSTS} />}
+                aside={
+                  <ConversationList
+                    posts={PREVIEW_POSTS}
+                    header={
+                      <ShareButton
+                        kind="story"
+                        href={storyHref(PREVIEW_STORY_PAGE.key)}
+                        title={PREVIEW_STORY_PAGE.headline ?? ''}
+                      />
+                    }
+                  />
+                }
                 video={<VideoRow posts={PREVIEW_POSTS.filter(hasVideo)} />}
               />
             </Section>

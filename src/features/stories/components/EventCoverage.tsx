@@ -9,12 +9,8 @@ import {Button, ButtonText} from '#/components/Button'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {type DutchArticle, type DutchEvent} from '#/features/news/dutch/types'
+import {articleHref} from '../links'
 import {EVENT_ARTICLES_SHOWN, eventArticles} from '../storyPage'
-
-/** The in-app article page for an article address. */
-export function articleHref(uri: string) {
-  return `/article?url=${encodeURIComponent(uri)}`
-}
 
 /** "Reuters · GB · EN · 2h": who, where, in what language, when. */
 function ArticleMeta({article}: {article: DutchArticle}) {

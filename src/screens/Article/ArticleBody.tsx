@@ -10,8 +10,9 @@ import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {type ArticlePageModel} from '#/features/stories/articlePage'
 import {ArticleRow} from '#/features/stories/components/EventCoverage'
-import {storyHref} from '#/features/stories/components/StoryCards'
+import {ShareButton} from '#/features/stories/components/ShareButton'
 import {StoryGroupHeading} from '#/features/stories/components/StoryGroup'
+import {articleHref, storyHref} from '#/features/stories/links'
 
 /** Width of the conversation column beside the article on wide screens. */
 const ASIDE_WIDTH = 380
@@ -126,26 +127,33 @@ function ArticleHeader({page}: {page: ArticlePageModel}) {
           {page.summary}
         </Text>
       )}
-      <Button
-        testID="articleReadOn"
-        label={
-          outlet
-            ? l`Read the article on ${outlet}`
-            : l`Read the article on its site`
-        }
-        color="primary"
-        size="large"
-        style={[a.self_start]}
-        onPress={() => openLink(page.uri)}>
-        <ButtonText>
-          {outlet ? (
-            <Trans>Read on {outlet}</Trans>
-          ) : (
-            <Trans>Read the article</Trans>
-          )}
-        </ButtonText>
-        <ButtonIcon icon={ExternalIcon} />
-      </Button>
+      <View style={[a.flex_row, a.flex_wrap, a.align_center, a.gap_md]}>
+        <Button
+          testID="articleReadOn"
+          label={
+            outlet
+              ? l`Read the article on ${outlet}`
+              : l`Read the article on its site`
+          }
+          color="primary"
+          size="large"
+          style={[a.self_start]}
+          onPress={() => openLink(page.uri)}>
+          <ButtonText>
+            {outlet ? (
+              <Trans>Read on {outlet}</Trans>
+            ) : (
+              <Trans>Read the article</Trans>
+            )}
+          </ButtonText>
+          <ButtonIcon icon={ExternalIcon} />
+        </Button>
+        <ShareButton
+          kind="article"
+          href={articleHref(page.uri)}
+          title={page.title}
+        />
+      </View>
     </View>
   )
 }
