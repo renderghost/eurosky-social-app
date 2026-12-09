@@ -40,6 +40,10 @@ export type CommonNavigatorParams = {
   Following: undefined
   LatestNews: undefined
   Stories: undefined
+  /** One Stories group as a full list: `biggest`, `discussed` or a theme slug. */
+  StoriesGroup: {group: string}
+  /** Dev-only design preview of the Stories components. */
+  StoriesPreview: undefined
   Publisher: {publisher: string}
   Shorts: {initialPostUri?: string} | undefined
   NewsExplore: undefined

@@ -102,4 +102,17 @@ describe('pickReaderArticle', () => {
       null,
     )
   })
+
+  it('falls back to another outlet’s image when the picked and lead have none', () => {
+    const s = story({
+      lead: article({uri: 'https://lead', imageUrl: null, lang: 'nl'}),
+      events: [
+        event({
+          lead: article({uri: 'https://en', imageUrl: null, lang: 'en'}),
+          articles: [article({uri: 'https://other', imageUrl: 'other.jpg'})],
+        }),
+      ],
+    })
+    expect(pickReaderArticle(s, ['en'])?.imageUrl).toBe('other.jpg')
+  })
 })

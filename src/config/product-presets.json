@@ -126,6 +126,12 @@
         },
         "Stories": {
           "contentWidth": "wide"
+        },
+        "StoriesPreview": {
+          "contentWidth": "wide"
+        },
+        "StoriesGroup": {
+          "contentWidth": "wide"
         }
       }
     },

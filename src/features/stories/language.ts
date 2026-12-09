@@ -28,7 +28,7 @@ function candidates(story: Pick<DutchThread, 'lead' | 'events'>) {
 /**
  * The article a reader sees a story by: the first titled article in the first
  * of their content languages that has one, else the story's lead. Its image,
- * or the lead's when it has none.
+ * else the lead's, else the first image any other outlet has on the story.
  *
  * The service can pick this itself (`lang`, `leadIn`) but drops the stories
  * with no article in those languages, so the app picks instead.
@@ -51,6 +51,10 @@ export function pickReaderArticle(
   if (!article) return null
   return {
     article,
-    imageUrl: article.imageUrl || lead?.imageUrl || null,
+    imageUrl:
+      article.imageUrl ||
+      lead?.imageUrl ||
+      articles.find(other => !!other.imageUrl)?.imageUrl ||
+      null,
   }
 }

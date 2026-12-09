@@ -120,7 +120,7 @@ export function getNavigationDestinations(
         context: 'news app navigation: the big news stories',
       }),
       href: '/stories',
-      routes: ['Stories'],
+      routes: ['Stories', 'StoriesGroup'],
       /* Placeholder icon: a story is a stack of coverage. */
       icons: {inactive: Stories, active: Stories},
       metricItem: 'stories',

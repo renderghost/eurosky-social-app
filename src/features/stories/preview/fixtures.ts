@@ -264,3 +264,41 @@ export const PREVIEW_STORIES: DutchThread[] = [
     ],
   }),
 ]
+
+const MORE_HEADLINES: [keyof typeof OUTLETS, string, string | null][] = [
+  ['politico', 'Polish president vetoes media law', IMAGES[1]],
+  ['nos', 'Coalition talks stall over housing plan', IMAGES[0]],
+  ['lemonde', 'Paris mayor unveils car-free centre plan', null],
+  [
+    'guardian',
+    'Four-day week trial results published across three countries',
+    IMAGES[4],
+  ],
+  ['reuters', 'AI chatbot ban for under-16s proposed', IMAGES[5]],
+  ['kicker', 'Referee row after Bundesliga derby', IMAGES[2]],
+  ['marca', 'Record transfer bid rejected by Spanish club', IMAGES[3]],
+  ['rte', 'Six Nations fixtures confirmed for spring', null],
+  ['spiegel', 'Rail operator to cut night trains', IMAGES[0]],
+  ['irishtimes', 'Housing starts reach decade high', IMAGES[1]],
+  ['figaro', 'Wine harvest smallest since 1957', IMAGES[2]],
+  ['reuters', 'Central bank holds rates, signals cut', IMAGES[3]],
+  ['guardian', 'Museum returns looted bronzes', IMAGES[4]],
+  ['politico', 'Commission opens probe into steel subsidies', IMAGES[5]],
+]
+
+/** More sample stories, for the Stories tab's later groups. */
+export const PREVIEW_MORE_STORIES: DutchThread[] = MORE_HEADLINES.map(
+  ([outlet, title, image], index) =>
+    story({
+      key: `b0000000${String(index).padStart(4, '0')}`,
+      theme: index >= 11 ? 'sport' : index >= 8 ? 'politics' : null,
+      outlets: 40 - index * 2,
+      countries: (index % 6) + 1,
+      posts: 300 - index * 17,
+      hoursAgo: 2 + index,
+      articles: [
+        article(outlet, title, 2 + index, image),
+        article('reuters', `${title} (Reuters)`, 3 + index),
+      ],
+    }),
+)

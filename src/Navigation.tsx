@@ -156,6 +156,8 @@ import {
 } from '#/screens/StarterPack/StarterPackScreen'
 import {Wizard} from '#/screens/StarterPack/Wizard'
 import {StoriesScreen} from '#/screens/Stories'
+import {StoriesGroupScreen} from '#/screens/Stories/GroupList'
+import {StoriesPreviewScreen} from '#/screens/Stories/Preview'
 import TopicScreen from '#/screens/Topic'
 import {VideoFeed} from '#/screens/VideoFeed'
 import {type Theme, useBreakpoints, useTheme} from '#/alf'
@@ -270,6 +272,24 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
           ),
           requireAuth: true,
         }}
+      />
+      <Stack.Screen
+        name="StoriesGroup"
+        getComponent={() => StoriesGroupScreen}
+        options={{
+          title: title(
+            msg({
+              message: 'Stories',
+              context: 'news app navigation: the big news stories',
+            }),
+          ),
+          requireAuth: true,
+        }}
+      />
+      <Stack.Screen
+        name="StoriesPreview"
+        getComponent={() => (__DEV__ ? StoriesPreviewScreen : NotFoundScreen)}
+        options={{title: 'Stories preview'}}
       />
       <Stack.Screen
         name="Shorts"

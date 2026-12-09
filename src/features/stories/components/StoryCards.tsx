@@ -16,15 +16,15 @@ export function storyHref(key: string) {
 }
 
 /**
- * The story's picture, or a quiet panel of the same size when it has none,
- * so bands keep their rhythm. Decorative: the link's label names the story.
+ * The story's picture. Decorative: the link's label names the story. Cards
+ * without one lay out as text instead of showing an empty frame.
  */
 function StoryImage({
   uri,
   aspectRatio,
   width,
 }: {
-  uri: string | null
+  uri: string
   aspectRatio: number
   width?: number
 }) {
@@ -38,16 +38,14 @@ function StoryImage({
         width ? {width} : a.w_full,
         {aspectRatio},
       ]}>
-      {uri && (
-        <Image
-          source={{uri}}
-          style={[a.flex_1]}
-          contentFit="cover"
-          accessibilityIgnoresInvertColors
-          accessible={false}
-          aria-hidden
-        />
-      )}
+      <Image
+        source={{uri}}
+        style={[a.flex_1]}
+        contentFit="cover"
+        accessibilityIgnoresInvertColors
+        accessible={false}
+        aria-hidden
+      />
     </View>
   )
 }
@@ -160,18 +158,28 @@ function CardLink({
 /**
  * The most important story of a group, full width: big picture and headline,
  * coverage, outlet names, and two other outlets' headlines on the same story.
- * Picture beside the text from tablet width up, above it on phones.
+ * Picture beside the text from tablet width up, above it on phones. Without
+ * a picture the text takes the width, and the other outlets' headlines sit
+ * beside each other.
  */
 export function HeroStoryCard({card}: {card: StoryCardModel}) {
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
+  const textOnly = !card.imageUrl
   return (
     <CardLink card={card} testID={`storyHero-${card.key}`}>
       <View style={[gtMobile ? a.flex_row : a.flex_col, a.gap_xl, a.w_full]}>
-        <View style={[gtMobile && {flex: 5}]}>
-          <StoryImage uri={card.imageUrl} aspectRatio={16 / 9} />
-        </View>
-        <View style={[a.gap_sm, gtMobile && {flex: 4}]}>
+        {card.imageUrl && (
+          <View style={[gtMobile && {flex: 5}]}>
+            <StoryImage uri={card.imageUrl} aspectRatio={16 / 9} />
+          </View>
+        )}
+        <View
+          style={[
+            a.gap_sm,
+            gtMobile && (textOnly ? a.flex_1 : {flex: 4}),
+            textOnly && {maxWidth: 960},
+          ]}>
           <Text
             emoji
             style={[
@@ -188,11 +196,13 @@ export function HeroStoryCard({card}: {card: StoryCardModel}) {
             <OutletsLine card={card} />
           </View>
           {card.siblings.length > 0 && (
-            <View style={[a.pt_sm]}>
+            <View
+              style={[a.pt_sm, textOnly && gtMobile && [a.flex_row, a.gap_xl]]}>
               {card.siblings.map(sibling => (
                 <View
                   key={sibling.uri}
                   style={[
+                    textOnly && gtMobile && a.flex_1,
                     a.py_sm,
                     a.gap_2xs,
                     a.border_t,
@@ -226,7 +236,8 @@ export function HeroStoryCard({card}: {card: StoryCardModel}) {
 
 /**
  * The image cards of a band: `two` (larger, with outlet names) or `three`
- * (smaller). Lay them out with `StoryBand`.
+ * (smaller). Lay them out with `StoryBand`. Without a picture, a rule
+ * above the headline takes its place.
  */
 export function BandStoryCard({
   card,
@@ -239,11 +250,22 @@ export function BandStoryCard({
   const {gtMobile} = useBreakpoints()
   return (
     <CardLink card={card} testID={`storyBand-${size}-${card.key}`}>
-      <View style={[a.gap_sm]}>
-        <StoryImage
-          uri={card.imageUrl}
-          aspectRatio={gtMobile ? 11 / 4 : 16 / 9}
-        />
+      <View
+        style={[
+          a.gap_sm,
+          !card.imageUrl && [
+            a.pt_md,
+            a.border_t,
+            {borderTopWidth: 2},
+            t.atoms.border_contrast_high,
+          ],
+        ]}>
+        {card.imageUrl && (
+          <StoryImage
+            uri={card.imageUrl}
+            aspectRatio={gtMobile ? 11 / 4 : 16 / 9}
+          />
+        )}
         <View style={[a.gap_2xs]}>
           <Text
             emoji
@@ -296,7 +318,7 @@ export function StoryBand({
   )
 }
 
-/** A headline-led row with a small picture, for the rest of a group. */
+/** A headline-led row with a small picture if it has one, for the rest of a group. */
 export function RowStoryCard({card}: {card: StoryCardModel}) {
   const t = useTheme()
   return (
@@ -310,7 +332,9 @@ export function RowStoryCard({card}: {card: StoryCardModel}) {
           a.border_b,
           t.atoms.border_contrast_low,
         ]}>
-        <StoryImage uri={card.imageUrl} aspectRatio={3 / 2} width={96} />
+        {card.imageUrl && (
+          <StoryImage uri={card.imageUrl} aspectRatio={3 / 2} width={96} />
+        )}
         <View style={[a.flex_1, a.gap_2xs]}>
           <Text
             emoji

@@ -1,4 +1,4 @@
-import {useInfiniteQuery, useQuery} from '@tanstack/react-query'
+import {useInfiniteQuery, useQueries, useQuery} from '@tanstack/react-query'
 
 import {STALE} from '#/state/queries'
 import {createQueryKey} from '#/state/queries/util'
@@ -88,6 +88,49 @@ export function useStoriesQuery({
       )
     },
     getNextPageParam: nextStoriesOffset,
+  })
+}
+
+export const storiesFirstPageQueryKeyRoot = 'storiesFirstPage'
+export const createStoriesFirstPageQueryKey = (args: StoriesQueryParams) =>
+  createQueryKey(storiesFirstPageQueryKeyRoot, args)
+
+/**
+ * The first page of several story lists at once, in the order asked: the
+ * Stories tab's groups other than Biggest now. Each is undefined until it
+ * loads.
+ */
+export function useStoriesFirstPageQueries({
+  lists,
+  enabled = true,
+}: {
+  lists: StoriesQueryParams[]
+  enabled?: boolean
+}) {
+  const pdsClient = useMaybePdsClient()
+  return useQueries({
+    queries: lists.map(
+      ({sort, theme, topic, days, limit = STORIES_PAGE_SIZE}) => {
+        const params = {sort, theme, topic, days, limit}
+        return {
+          queryKey: createStoriesFirstPageQueryKey(params),
+          staleTime: STORIES_STALE_TIME,
+          retry: retryNewsRead,
+          enabled: enabled && IS_DUTCH_API_CONFIGURED && !!pdsClient,
+          async queryFn() {
+            const data = await fetchDutchApi<DutchThreadsResponse>(
+              pdsClient!,
+              buildDutchApiUrl('/api/threads', {
+                ...STORY_FILTERS,
+                ...params,
+                offset: 0,
+              }),
+            )
+            return data.threads
+          },
+        }
+      },
+    ),
   })
 }
 
