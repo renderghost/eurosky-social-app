@@ -130,6 +130,9 @@
         "StoriesPreview": {
           "contentWidth": "wide"
         },
+        "SectionsPreview": {
+          "contentWidth": "wide"
+        },
         "StoriesGroup": {
           "contentWidth": "wide"
         },
