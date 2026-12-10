@@ -12,6 +12,7 @@ import {
   SectionColumn,
   useNewsSurfaces,
 } from '#/components/news/section'
+import {useThemeName} from '#/features/news/dutch/queries'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {
   StoriesCaughtUp,
@@ -63,13 +64,14 @@ export function StoriesGroupScreen({route}: Props) {
   const title = useStoryGroupTitle()(id)
   useSetTitle(title)
   const surfaces = useNewsSurfaces()
+  const themeName = useThemeName()
   const {contentLanguages} = useLanguagePrefs()
   const stories = useStoriesQuery(query)
 
   const seen = new Set<string>()
   const cards = (stories.data?.pages.flatMap(page => page.threads) ?? [])
     .filter(story => !seen.has(story.key) && !!seen.add(story.key))
-    .map(story => toStoryCardModel(story, contentLanguages))
+    .map(story => toStoryCardModel(story, contentLanguages, themeName))
     .filter((card): card is StoryCardModel => !!card)
 
   const items: Item[] = []
@@ -125,7 +127,7 @@ export function StoriesGroupScreen({route}: Props) {
           }
         }}
         onEndReachedThreshold={2}
-        style={[surfaces.page]}
+        style={[{backgroundColor: surfaces.page}]}
         contentContainerStyle={[a.pt_xl, a.pb_5xl]}
         desktopFixedHeight
         sideBorders={false}

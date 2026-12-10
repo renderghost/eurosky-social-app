@@ -64,8 +64,6 @@ export const SPACING: Record<
 
 /** Below this, a small card is too narrow to read; rows become shelves. */
 export const MIN_SMALL_WIDTH = 170
-/** A large card puts its picture beside its text from this card width. */
-export const LARGE_SIDE_BY_SIDE = 720
 
 /** Cards visible at once in a shelf, the fraction showing the next one. */
 const SHELF_PER_VIEW: Record<'medium' | 'small', Record<WidthClass, number>> = {

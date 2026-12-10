@@ -7,7 +7,7 @@ import {List} from '#/view/com/util/List'
 import {atoms as a} from '#/alf'
 import * as Layout from '#/components/Layout'
 import {useNewsSurfaces} from '#/components/news/section'
-import {useDutchThemesQuery} from '#/features/news/dutch/queries'
+import {useDutchThemesQuery, useThemeName} from '#/features/news/dutch/queries'
 import {type DutchThread} from '#/features/news/dutch/types'
 import {buildStoryGroups} from '#/features/stories/groups'
 import {
@@ -36,6 +36,7 @@ export function StoriesScreen() {
   })
   useSetTitle(title)
   const surfaces = useNewsSurfaces()
+  const themeName = useThemeName()
   const {contentLanguages} = useLanguagePrefs()
 
   const biggest = useStoriesQuery({sort: 'burst'})
@@ -70,7 +71,11 @@ export function StoriesScreen() {
         })),
   })
 
-  const items: StoriesListItem[] = storyGroupItems(groups, contentLanguages)
+  const items: StoriesListItem[] = storyGroupItems(
+    groups,
+    contentLanguages,
+    themeName,
+  )
   if (biggest.isError && !biggest.data) {
     items.push({type: 'error', key: 'error', error: biggest.error})
   } else if (complete && !biggest.hasNextPage) {
@@ -110,7 +115,7 @@ export function StoriesScreen() {
         onRefresh={() => void biggest.refetch()}
         onEndReached={onEndReached}
         onEndReachedThreshold={2}
-        style={[surfaces.page]}
+        style={[{backgroundColor: surfaces.page}]}
         contentContainerStyle={[a.pt_xl, a.pb_5xl]}
         desktopFixedHeight
         sideBorders={false}

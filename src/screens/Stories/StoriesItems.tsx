@@ -35,13 +35,16 @@ export type StoriesListItem =
 export function storyGroupItems(
   groups: StoryGroup[],
   contentLanguages: readonly string[],
+  themeName?: (slug: string) => string,
 ): StoriesListItem[] {
   const items: StoriesListItem[] = []
   let moreShown = false
   let themeIndex = 0
   for (const [index, group] of groups.entries()) {
     const cards = group.stories
-      .map((story: DutchThread) => toStoryCardModel(story, contentLanguages))
+      .map((story: DutchThread) =>
+        toStoryCardModel(story, contentLanguages, themeName),
+      )
       .filter((card): card is StoryCardModel => !!card)
     if (cards.length === 0) continue
     const isMore = group.id.kind === 'more'

@@ -1,5 +1,7 @@
+import {type LinkCardData, type StoryCardData} from '#/components/news/types'
 import {type DutchArticle, type DutchThread} from '#/features/news/dutch/types'
 import {pickReaderArticle} from './language'
+import {articleHref, storyHref} from './links'
 
 /** Outlet names a card lists before "+N". */
 const OUTLET_NAMES_SHOWN = 3
@@ -7,26 +9,7 @@ const OUTLET_NAMES_SHOWN = 3
 const SIBLINGS_SHOWN = 2
 
 /** What a story card shows, whatever its size. */
-export type StoryCardModel = {
-  key: string
-  /** The reader's-language headline, else the story's. */
-  headline: string
-  imageUrl: string | null
-  /** The article the headline is from. */
-  article: DutchArticle | null
-  outlets: number
-  countries: number
-  /** The API's post count: posts matched by a link or by keywords. */
-  mentions: number
-  theme: string | null
-  lastSeen: string | null
-  /** A few outlets that covered it, the headline's first. */
-  outletNames: string[]
-  /** Outlets beyond `outletNames`. */
-  moreOutlets: number
-  /** Other outlets' headlines on the same story, for the hero. */
-  siblings: {outlet: string; title: string; uri: string}[]
-}
+export type StoryCardModel = StoryCardData
 
 /** Every article a list response carries for a story, lead first, once each. */
 function storyArticles(story: Pick<DutchThread, 'lead' | 'events'>) {
@@ -57,6 +40,9 @@ function outletKey(article: DutchArticle): string | undefined {
 export function toStoryCardModel(
   story: DutchThread,
   contentLanguages: readonly string[],
+  /** The theme's display name; the slug, capitalised, until themes load. */
+  themeName: (slug: string) => string = slug =>
+    slug.charAt(0).toUpperCase() + slug.slice(1),
 ): StoryCardModel | null {
   const picked = pickReaderArticle(story, contentLanguages)
   const headline = picked?.article.title || story.headline
@@ -88,7 +74,7 @@ export function toStoryCardModel(
     if (siblingOutlets.has(key)) continue
     siblingOutlets.add(key)
     siblings.push({
-      outlet: article.outlet.name,
+      outlet: article.outlet,
       title: article.title,
       uri: article.uri,
     })
@@ -97,16 +83,32 @@ export function toStoryCardModel(
 
   return {
     key: story.key,
+    href: storyHref(story.key),
     headline,
     imageUrl: picked?.imageUrl ?? null,
-    article: picked?.article ?? null,
+    outlet: picked?.article.outlet ?? story.lead?.outlet ?? null,
     outlets: story.counts.outlets,
     countries: story.countries.length,
     mentions: story.counts.posts,
-    theme: story.theme,
+    theme: story.theme ? themeName(story.theme) : null,
     lastSeen: story.lastSeen,
     outletNames: names,
     moreOutlets: Math.max(0, story.counts.outlets - names.length),
     siblings,
+  }
+}
+
+/** An article as a link card shows it. `null` for one with no title. */
+export function toLinkCardData(article: DutchArticle): LinkCardData | null {
+  if (!article.title) return null
+  return {
+    uri: article.uri,
+    href: articleHref(article.uri),
+    title: article.title,
+    summary: article.summary,
+    imageUrl: article.imageUrl,
+    outlet: article.outlet,
+    lang: article.lang,
+    publishedAt: article.publishedAt,
   }
 }

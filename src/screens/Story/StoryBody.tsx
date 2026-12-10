@@ -5,15 +5,17 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {useLanguagePrefs} from '#/state/preferences/languages'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
+import {OutletAvatarsProvider} from '#/components/news/OutletLogo'
 import {Section, SectionBand} from '#/components/news/section'
+import {StoryHeader} from '#/components/news/StoryHeader'
 import {Text} from '#/components/Typography'
+import {useThemeName} from '#/features/news/dutch/queries'
 import {
   type DutchArchivedThread,
   type DutchThread,
 } from '#/features/news/dutch/types'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {EventCoverage} from '#/features/stories/components/EventCoverage'
-import {OutletAvatarsProvider} from '#/features/stories/components/OutletLogo'
 import {
   renderStorySlot,
   StoryGroupHeading,
@@ -22,7 +24,6 @@ import {
   StoryStats,
   useFilterName,
 } from '#/features/stories/components/StoryStats'
-import {StoryTopLine} from '#/features/stories/components/StoryTopLine'
 import {type CoverageFilter, matchesFilter} from '#/features/stories/coverage'
 import {sortEventsNewestFirst} from '#/features/stories/events'
 import {
@@ -59,6 +60,7 @@ export function StoryBody({
 }) {
   const {gtTablet} = useBreakpoints()
   const {contentLanguages} = useLanguagePrefs()
+  const themeName = useThemeName()
   const top = toStoryTopLine(story, contentLanguages)
   const timeline = storyTimeline(story.events)
   const closed = story.state === 'closed'
@@ -68,8 +70,8 @@ export function StoryBody({
   const main = (
     <>
       {closed && <ClosedNote />}
-      <StoryTopLine
-        top={top}
+      <StoryHeader
+        story={{...top, theme: top.theme ? themeName(top.theme) : null}}
         stats={
           <StoryStats
             top={top}
@@ -205,8 +207,9 @@ function Coverage({
 function RelatedStories({stories}: {stories: DutchThread[]}) {
   const {t: l} = useLingui()
   const {contentLanguages} = useLanguagePrefs()
+  const themeName = useThemeName()
   const cards = stories
-    .map(story => toStoryCardModel(story, contentLanguages))
+    .map(story => toStoryCardModel(story, contentLanguages, themeName))
     .filter((card): card is StoryCardModel => !!card)
   if (cards.length === 0) return null
   return (

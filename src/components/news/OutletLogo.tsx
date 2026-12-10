@@ -8,8 +8,7 @@ import {
 } from '#/state/queries/profile'
 import {atoms as a, useTheme} from '#/alf'
 import {Text} from '#/components/Typography'
-import {type DutchArticle} from '#/features/news/dutch/types'
-import {chunk} from '../conversation'
+import {type NewsOutlet} from './types'
 
 /** Outlet DID -> its Bluesky avatar. */
 const OutletAvatarsContext = createContext<ReadonlyMap<string, string>>(
@@ -25,7 +24,7 @@ export function OutletAvatarsProvider({
   articles,
   children,
 }: {
-  articles: readonly Pick<DutchArticle, 'outlet'>[]
+  articles: readonly {outlet: NewsOutlet | null}[]
   children: React.ReactNode
 }) {
   const known = useContext(OutletAvatarsContext)
@@ -50,6 +49,15 @@ export function OutletAvatarsProvider({
   )
 }
 
+/** Up to `size` at a time: how many DIDs one `getProfiles` call takes. */
+function chunk<T>(items: readonly T[], size: number): T[][] {
+  const chunks: T[][] = []
+  for (let i = 0; i < items.length; i += size) {
+    chunks.push(items.slice(i, i + size))
+  }
+  return chunks
+}
+
 /** For the design preview: avatars given directly. */
 export const OutletAvatarsPreviewProvider = OutletAvatarsContext.Provider
 
@@ -61,7 +69,7 @@ export function OutletLogo({
   outlet,
   size = 20,
 }: {
-  outlet: DutchArticle['outlet']
+  outlet: NewsOutlet | null | undefined
   size?: number
 }) {
   const t = useTheme()

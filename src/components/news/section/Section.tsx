@@ -16,6 +16,7 @@ import {
 } from '#/components/icons/Chevron'
 import {Link, type LinkProps} from '#/components/Link'
 import {Text} from '#/components/Typography'
+import {useNewsSurfaces} from '../surfaces'
 import {
   type Block,
   planSection,
@@ -26,7 +27,6 @@ import {
   splitColumns,
   widthClassFor,
 } from './plan'
-import {useNewsSurfaces} from './surfaces'
 
 /** The page padding a shelf bleeds into, set by `SectionStack`. */
 const PagePadding = createContext(0)
@@ -53,7 +53,7 @@ export function SectionStack({
     <View
       testID={testID}
       onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)}
-      style={[a.flex_1, surfaces.page]}>
+      style={[a.flex_1, {backgroundColor: surfaces.page}]}>
       <PagePadding value={spacing.pagePadding}>
         <View
           style={[
@@ -133,7 +133,7 @@ export function SectionBand({
         a.w_full,
         a.overflow_hidden,
         {borderRadius: 20, padding, paddingTop: padding + 4},
-        surfaces.page,
+        {backgroundColor: surfaces.page},
       ]}>
       <PagePadding value={padding}>{children}</PagePadding>
     </View>
@@ -313,6 +313,11 @@ function BlockView({
               <ListPanel
                 indices={column}
                 keyFor={keyFor}
+                rankFor={
+                  block.ranked
+                    ? index => block.indices.indexOf(index) + 1
+                    : undefined
+                }
                 renderRow={index =>
                   renderRow(
                     index,
@@ -348,20 +353,29 @@ function splitRows(indices: number[], columns: number) {
   return rows
 }
 
-/** List rows in one white panel, with hairlines inset from the left. */
+/**
+ * List rows in one white panel, with hairlines inset from the left. Ranked
+ * lists put the rank before each row.
+ */
 function ListPanel({
   indices,
   keyFor,
   renderRow,
+  rankFor,
 }: {
   indices: number[]
   keyFor: (index: number) => string
   renderRow: (index: number) => React.ReactNode
+  rankFor?: (index: number) => number
 }) {
   const t = useTheme()
   const surfaces = useNewsSurfaces()
   return (
-    <View style={[a.overflow_hidden, {borderRadius: 14}, surfaces.card]}>
+    <View
+      style={[
+        a.overflow_hidden,
+        {borderRadius: 14, backgroundColor: surfaces.card},
+      ]}>
       {indices.map((index, position) => (
         <View key={keyFor(index)}>
           {position > 0 && (
@@ -372,7 +386,30 @@ function ListPanel({
               ]}
             />
           )}
-          {renderRow(index)}
+          {rankFor ? (
+            <View style={[a.flex_row, a.align_start]}>
+              <Text
+                aria-hidden
+                style={[
+                  {
+                    width: 40,
+                    marginLeft: 16,
+                    paddingTop: 12,
+                    fontSize: 28,
+                    lineHeight: 30,
+                    fontWeight: '800',
+                    letterSpacing: -1,
+                    fontVariant: ['tabular-nums'],
+                    color: t.palette.primary_500,
+                  },
+                ]}>
+                {rankFor(index)}
+              </Text>
+              <View style={[a.flex_1]}>{renderRow(index)}</View>
+            </View>
+          ) : (
+            renderRow(index)
+          )}
         </View>
       ))}
     </View>
@@ -463,7 +500,7 @@ function SectionActions({actions}: {actions: SectionAction[]}) {
             a.gap_xs,
             a.rounded_full,
             {minHeight: 40, paddingHorizontal: 16},
-            surfaces.card,
+            {backgroundColor: surfaces.card},
           ]}>
           {({hovered, pressed}) => (
             <>

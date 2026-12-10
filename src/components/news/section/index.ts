@@ -1,9 +1,5 @@
-export {
-  LARGE_SIDE_BY_SIDE,
-  type SectionLayout,
-  type Slot,
-  type SlotSize,
-} from './plan'
+export {useNewsSurfaces} from '../surfaces'
+export {type SectionLayout, type Slot, type SlotSize} from './plan'
 export {
   Section,
   type SectionAction,
@@ -14,4 +10,3 @@ export {
   type SectionTitleSize,
   useSectionPagePadding,
 } from './Section'
-export {useNewsSurfaces} from './surfaces'

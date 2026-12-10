@@ -6,6 +6,7 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {codeToLanguageName} from '#/locale/helpers'
 import {atoms as a, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
+import {OutletLogo} from '#/components/news/OutletLogo'
 import {Text} from '#/components/Typography'
 import {type DutchArticle} from '#/features/news/dutch/types'
 import {
@@ -15,7 +16,6 @@ import {
   outletsByArticles,
 } from '../coverage'
 import {type StoryTopLine, type TimelineDay} from '../storyPage'
-import {OutletLogo} from './OutletLogo'
 import {StoryTimeline} from './StoryTimeline'
 
 /** React Native Web adds `hovered` to a Pressable's state. */

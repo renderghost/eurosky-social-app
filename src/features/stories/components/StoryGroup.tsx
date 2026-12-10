@@ -8,11 +8,11 @@ import {
   type SectionTitleSize,
   type Slot,
 } from '#/components/news/section'
+import {StoryCard} from '#/components/news/StoryCard'
 import {Text} from '#/components/Typography'
 import {useThemeName} from '#/features/news/dutch/queries'
 import {type StoryCardModel} from '../card'
 import {type StoryGroupId} from '../groups'
-import {StorySlotCard} from './StorySlotCard'
 
 /** The address of a group's full list. */
 export function storyGroupHref(id: StoryGroupId) {
@@ -83,7 +83,7 @@ function groupLayout(
 
 /** A story in whatever slot its section gives it. */
 export function renderStorySlot(card: StoryCardModel, slot: Slot) {
-  return <StorySlotCard card={card} slot={slot} />
+  return <StoryCard story={card} size={slot.size} accent={slot.accent} />
 }
 
 /** One group of the Stories tab: title, its stories laid out, and "More". */
