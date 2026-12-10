@@ -6,7 +6,9 @@ import {useLanguagePrefs} from '#/state/preferences/languages'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {OutletAvatarsProvider} from '#/components/news/OutletLogo'
+import {StoryCard} from '#/components/news/StoryCard'
 import {StoryHeader} from '#/components/news/StoryHeader'
+import {useNewsSurfaces} from '#/components/news/surfaces'
 import {Text} from '#/components/Typography'
 import {useThemeName} from '#/features/news/dutch/queries'
 import {
@@ -15,8 +17,11 @@ import {
 } from '#/features/news/dutch/types'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {EventCoverage} from '#/features/stories/components/EventCoverage'
-import {RowStoryCard, StoryBand} from '#/features/stories/components/StoryCards'
-import {StoryGroupHeading} from '#/features/stories/components/StoryGroup'
+import {
+  CardGrid,
+  ListPanel,
+  SectionTitle,
+} from '#/features/stories/components/StorySection'
 import {
   StoryStats,
   useFilterName,
@@ -130,6 +135,7 @@ function Coverage({
   onClearFilter: () => void
 }) {
   const t = useTheme()
+  const surfaces = useNewsSurfaces()
   const {t: l} = useLingui()
   const filterName = useFilterName()
   const [showAll, setShowAll] = useState(false)
@@ -139,8 +145,8 @@ function Coverage({
   const shown = showAll ? events : events.slice(0, EVENTS_SHOWN)
   if (events.length === 0 && !filter) return null
   return (
-    <View testID="storyCoverage" style={[a.gap_2xl]}>
-      <StoryGroupHeading
+    <View testID="storyCoverage" style={[a.gap_3xl]}>
+      <SectionTitle
         title={l({
           message: 'Coverage by event',
           context: 'story page section: the articles, grouped by event',
@@ -155,8 +161,8 @@ function Coverage({
             a.gap_sm,
             a.px_md,
             a.py_sm,
-            a.rounded_sm,
-            t.atoms.bg_contrast_25,
+            a.rounded_md,
+            {backgroundColor: surfaces.card},
           ]}>
           <Text style={[a.flex_1, a.text_sm, t.atoms.text]}>
             <Trans>
@@ -198,40 +204,41 @@ function Coverage({
 }
 
 /**
- * Up to six stories on the same topic. Those with a picture in bands of
- * three, the rest as rows, so no card shows an empty frame.
+ * Up to six stories on the same topic: those with a picture as small cards,
+ * three across (two on phones), the rest as list cards in a panel, so no
+ * card shows an empty frame.
  */
 function RelatedStories({stories}: {stories: DutchThread[]}) {
   const {t: l} = useLingui()
+  const {gtMobile} = useBreakpoints()
   const {contentLanguages} = useLanguagePrefs()
+  const themeName = useThemeName()
   const cards = stories
-    .map(story => toStoryCardModel(story, contentLanguages))
+    .map(story => toStoryCardModel(story, contentLanguages, themeName))
     .filter((card): card is StoryCardModel => !!card)
   if (cards.length === 0) return null
   const pictured = cards.filter(card => !!card.imageUrl)
-  const bands: StoryCardModel[][] = []
-  for (let i = 0; i < pictured.length; i += 3) {
-    bands.push(pictured.slice(i, i + 3))
-  }
-  const rows = cards.filter(card => !card.imageUrl)
+  const rest = cards.filter(card => !card.imageUrl)
   return (
-    <View testID="storyRelated" style={[a.gap_xl]}>
-      <StoryGroupHeading
+    <View testID="storyRelated" style={[a.gap_lg]}>
+      <SectionTitle
         title={l({
           message: 'Related stories',
           context: 'story page section: other stories on the same topic',
         })}
       />
-      {bands.map(band => (
-        <StoryBand key={band[0].key} cards={band} size="three" />
-      ))}
-      {rows.length > 0 && (
-        <View>
-          {rows.map(card => (
-            <RowStoryCard key={card.key} card={card} />
+      {pictured.length > 0 && (
+        <CardGrid columns={gtMobile ? 3 : 2}>
+          {pictured.map(card => (
+            <StoryCard key={card.key} story={card} size="small" />
           ))}
-        </View>
+        </CardGrid>
       )}
+      <ListPanel>
+        {rest.map(card => (
+          <StoryCard key={card.key} story={card} size="list" />
+        ))}
+      </ListPanel>
     </View>
   )
 }

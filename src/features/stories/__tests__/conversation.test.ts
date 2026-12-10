@@ -6,6 +6,7 @@ import {
   linkedPostUris,
   publisherDids,
   tierPosts,
+  toVideoCardData,
 } from '../conversation'
 
 function post(uri: string, how: DutchEventPost['how']): DutchEventPost {
@@ -108,5 +109,61 @@ describe('publisherDids', () => {
         {outlet: {did: 'did:x'}},
       ]),
     ).toEqual(new Set(['did:x']))
+  })
+})
+
+describe('toVideoCardData', () => {
+  const author = {did: 'did:plc:a', handle: 'ann.test', avatar: 'av'}
+  function videoPost(
+    aspectRatio: {width: number; height: number} | undefined,
+    text = 'Flood footage',
+  ) {
+    return {
+      uri: 'at://did:plc:a/app.bsky.feed.post/3abc',
+      author,
+      record: {text},
+      indexedAt: '2026-12-10T09:00:00Z',
+      embed: {
+        $type: 'app.bsky.embed.video#view',
+        cid: 'c',
+        playlist: 'p',
+        thumbnail: 'thumb',
+        aspectRatio,
+      },
+    } as never
+  }
+
+  it('turns a video post into a card that leads to the post', () => {
+    expect(toVideoCardData(videoPost({width: 16, height: 9}))).toEqual({
+      key: 'at://did:plc:a/app.bsky.feed.post/3abc',
+      href: '/profile/ann.test/post/3abc',
+      kind: 'video',
+      title: 'Flood footage',
+      thumbnail: 'thumb',
+      channel: {name: 'ann.test', avatar: 'av'},
+      at: '2026-12-10T09:00:00Z',
+    })
+  })
+
+  it('makes taller-than-wide videos shorts', () => {
+    expect(toVideoCardData(videoPost({width: 9, height: 16}))?.kind).toBe(
+      'short',
+    )
+  })
+
+  it('titles an empty post by its author and cuts long text', () => {
+    expect(toVideoCardData(videoPost(undefined, ''))?.title).toBe('ann.test')
+    const title = toVideoCardData(videoPost(undefined, 'x'.repeat(300)))?.title
+    expect(title?.length).toBe(140)
+    expect(title?.endsWith('…')).toBe(true)
+  })
+
+  it('gives nothing for a post without a video', () => {
+    expect(
+      toVideoCardData({
+        ...(videoPost(undefined) as object),
+        embed: undefined,
+      } as never),
+    ).toBeNull()
   })
 })

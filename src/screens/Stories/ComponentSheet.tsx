@@ -9,11 +9,7 @@ import {OutletAvatarsPreviewProvider} from '#/components/news/OutletLogo'
 import {StoryCard} from '#/components/news/StoryCard'
 import {StoryHeader} from '#/components/news/StoryHeader'
 import {useNewsSurfaces} from '#/components/news/surfaces'
-import {
-  type LinkCardData,
-  type StoryCardData,
-  type VideoCardData,
-} from '#/components/news/types'
+import {type StoryCardData, type VideoCardData} from '#/components/news/types'
 import {VideoCard} from '#/components/news/VideoCard'
 import {Text} from '#/components/Typography'
 import {toLinkCardData, toStoryCardModel} from '#/features/stories/card'
@@ -49,7 +45,6 @@ const noPicture = (card: StoryCardData) => ({...card, imageUrl: null})
 const LINKS = PREVIEW_STORY_PAGE.events
   .flatMap(eventArticles)
   .map(toLinkCardData)
-  .filter((link): link is LinkCardData => !!link)
 const LINKS_PICTURED = LINKS.filter(link => !!link.imageUrl)
 const LINKS_BARE = LINKS.filter(link => !link.imageUrl)
 

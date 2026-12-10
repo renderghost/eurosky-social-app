@@ -6,13 +6,17 @@ import {useOpenLink} from '#/lib/hooks/useOpenLink'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {ArrowTopRight_Stroke2_Corner0_Rounded as ExternalIcon} from '#/components/icons/Arrow'
-import {Link} from '#/components/Link'
+import {LinkCard} from '#/components/news/LinkCard'
 import {OutletAvatarsProvider} from '#/components/news/OutletLogo'
+import {StoryCard} from '#/components/news/StoryCard'
 import {Text} from '#/components/Typography'
 import {type ArticlePageModel} from '#/features/stories/articlePage'
-import {ArticleRow} from '#/features/stories/components/EventCoverage'
+import {toLinkCardData} from '#/features/stories/card'
 import {ShareButton} from '#/features/stories/components/ShareButton'
-import {StoryGroupHeading} from '#/features/stories/components/StoryGroup'
+import {
+  ListPanel,
+  SectionTitle,
+} from '#/features/stories/components/StorySection'
 import {articleHref, storyHref} from '#/features/stories/links'
 
 /** Width of the conversation column beside the article on wide screens. */
@@ -167,40 +171,39 @@ function ArticleHeader({page}: {page: ArticlePageModel}) {
   )
 }
 
-/** "Part of: <story headline>", leading to the story page. */
+/** The story the article is part of, as a list card to its story page. */
 function PartOfStory({story}: {story: {key: string; headline: string}}) {
-  const t = useTheme()
   const {t: l} = useLingui()
   return (
-    <Link
-      testID="articleStory"
-      to={storyHref(story.key)}
-      label={l`Open the story: ${story.headline}`}
-      style={[a.flex_col, a.align_stretch, a.w_full, web({cursor: 'pointer'})]}>
-      <View
-        style={[
-          a.pt_md,
-          a.gap_2xs,
-          a.border_t,
-          t.atoms.border_contrast_high,
-          {borderTopWidth: 2},
-        ]}>
-        <Text
-          style={[
-            a.text_xs,
-            a.font_semi_bold,
-            {color: t.palette.primary_500, letterSpacing: 0.6},
-            {textTransform: 'uppercase'},
-          ]}>
-          <Trans context="the story a news article belongs to">Part of</Trans>
-        </Text>
-        <Text
-          emoji
-          style={[a.text_xl, a.font_bold, a.leading_snug, t.atoms.text]}>
-          {story.headline} →
-        </Text>
-      </View>
-    </Link>
+    <View testID="articleStory" style={[a.gap_md]}>
+      <SectionTitle
+        size="md"
+        title={l({
+          message: 'Part of the story',
+          context: 'the story a news article belongs to',
+        })}
+      />
+      <ListPanel>
+        <StoryCard
+          size="list"
+          story={{
+            key: story.key,
+            href: storyHref(story.key),
+            headline: story.headline,
+            imageUrl: null,
+            outlet: null,
+            outlets: 0,
+            countries: 0,
+            mentions: 0,
+            theme: null,
+            lastSeen: null,
+            outletNames: [],
+            moreOutlets: 0,
+            siblings: [],
+          }}
+        />
+      </ListPanel>
+    </View>
   )
 }
 
@@ -210,17 +213,21 @@ function OtherVersions({page}: {page: ArticlePageModel}) {
   if (page.otherVersions.length === 0) return null
   return (
     <View testID="articleOtherVersions" style={[a.gap_md]}>
-      <StoryGroupHeading
+      <SectionTitle
         title={l({
           message: 'Other outlets’ versions',
           context: 'article page: the same news by other outlets',
         })}
       />
-      <View>
+      <ListPanel>
         {page.otherVersions.map(article => (
-          <ArticleRow key={article.uri} article={article} />
+          <LinkCard
+            key={article.uri}
+            article={toLinkCardData(article)}
+            size="list"
+          />
         ))}
-      </View>
+      </ListPanel>
     </View>
   )
 }

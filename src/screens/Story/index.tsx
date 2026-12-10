@@ -8,6 +8,7 @@ import {useSetTitle} from '#/lib/hooks/useSetTitle'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {atoms as a} from '#/alf'
 import * as Layout from '#/components/Layout'
+import {useNewsSurfaces} from '#/components/news/surfaces'
 import {ShareButton} from '#/features/stories/components/ShareButton'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {StoriesWidth} from '#/features/stories/components/StoriesWidth'
@@ -61,8 +62,12 @@ export function StoryScreen({route, navigation}: Props) {
     navigation.setParams({key: successor})
   }, [data, successor, key, navigation, queryClient])
 
+  const surfaces = useNewsSurfaces()
   return (
-    <Layout.Screen testID="storyScreen">
+    <Layout.Screen
+      testID="storyScreen"
+      noCenterBorders
+      style={{backgroundColor: surfaces.page}}>
       <Layout.Header.Outer>
         <Layout.Header.BackButton />
         <Layout.Header.Content>
