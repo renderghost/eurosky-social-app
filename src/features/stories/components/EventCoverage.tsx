@@ -7,6 +7,7 @@ import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {LinkCard} from '#/components/news/LinkCard'
 import {LinkSource} from '#/components/news/LinkSource'
+import {SectionListPanel} from '#/components/news/section'
 import {Text} from '#/components/Typography'
 import {type DutchEvent} from '#/features/news/dutch/types'
 import {toLinkCardData} from '../card'
@@ -17,34 +18,40 @@ import {
   type OutletGroup,
 } from '../coverage'
 import {eventArticles} from '../storyPage'
-import {ListPanel} from './StorySection'
 
 /** Outlets an event lists before "Show more". */
 const OUTLETS_SHOWN = 8
 
 /**
- * An outlet that ran several pieces: its byline once, then each piece as its
- * own list card without the byline. One article: a plain list card.
+ * An outlet's rows in the coverage panel. One article: a plain list card.
+ * Several: the outlet's byline once, then each piece without it, with no
+ * lines between them so they read as one group.
  */
-function OutletGroupRows({group}: {group: OutletGroup}) {
+function outletGroupRows(group: OutletGroup) {
   if (group.articles.length === 1) {
-    return <LinkCard article={toLinkCardData(group.articles[0])} size="list" />
+    const article = group.articles[0]
+    return [
+      <LinkCard
+        key={article.uri}
+        article={toLinkCardData(article)}
+        size="list"
+      />,
+    ]
   }
-  return (
-    <View>
-      <View style={[a.px_lg, a.pt_md]}>
-        <LinkSource article={group.articles[0]} when={false} />
-      </View>
-      {group.articles.map(article => (
+  return [
+    <View key={`${group.key}-source`} style={[a.px_lg, a.pt_md]}>
+      <LinkSource article={group.articles[0]} when={false} />
+    </View>,
+    ...group.articles.map(article => (
+      <SectionListPanel.Plain key={article.uri}>
         <LinkCard
-          key={article.uri}
           article={toLinkCardData(article)}
           size="list"
           source={false}
         />
-      ))}
-    </View>
-  )
+      </SectionListPanel.Plain>
+    )),
+  ]
 }
 
 /**
@@ -107,11 +114,7 @@ export function EventCoverage({
         size={gtMobile ? 'large' : 'medium'}
       />
       {shown.length > 0 && (
-        <ListPanel>
-          {shown.map(group => (
-            <OutletGroupRows key={group.key} group={group} />
-          ))}
-        </ListPanel>
+        <SectionListPanel>{shown.flatMap(outletGroupRows)}</SectionListPanel>
       )}
       {!expanded && groups.length > OUTLETS_SHOWN && (
         <Button

@@ -315,7 +315,16 @@ function BlockView({
     case 'split':
       return (
         <View style={[a.flex_row, a.align_start, {gap}]}>
-          <View style={{flex: 2}}>{cell(block.lead, 'large')}</View>
+          <View style={[{flex: 2, gap}]}>
+            {cell(block.lead, 'large')}
+            {splitRows(block.under, 2).map(row => (
+              <View
+                key={keyFor(row[0])}
+                style={[a.flex_row, a.align_stretch, {gap}]}>
+                {row.map(index => cell(index, 'medium'))}
+              </View>
+            ))}
+          </View>
           <View style={{flex: 1}}>
             <ListPanel
               indices={block.rows}
@@ -437,6 +446,36 @@ function ListPanel({
           )}
         </View>
       ))}
+    </View>
+  )
+}
+
+/**
+ * A section's title and description on their own, for blocks that are not a
+ * card layout, such as a story's coverage by event. Matches `Section`'s
+ * header; `trailing` sits at its end.
+ */
+export function SectionHeading({
+  title,
+  titleSize = 'section',
+  description,
+  trailing = null,
+}: {
+  title?: string
+  titleSize?: SectionTitleSize
+  description?: string
+  trailing?: React.ReactNode
+}) {
+  const {width, onLayout} = useMeasuredWidth(0)
+  return (
+    <View onLayout={onLayout} style={[a.w_full]}>
+      <SectionHeader
+        title={title}
+        titleSize={titleSize}
+        description={description}
+        widthClass={widthClassFor(width)}
+        trailing={trailing}
+      />
     </View>
   )
 }

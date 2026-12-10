@@ -6,7 +6,7 @@ import {useLanguagePrefs} from '#/state/preferences/languages'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {OutletAvatarsProvider} from '#/components/news/OutletLogo'
-import {Section} from '#/components/news/section'
+import {Section, SectionHeading} from '#/components/news/section'
 import {StoryHeader} from '#/components/news/StoryHeader'
 import {useNewsSurfaces} from '#/components/news/surfaces'
 import {Text} from '#/components/Typography'
@@ -18,7 +18,6 @@ import {
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {EventCoverage} from '#/features/stories/components/EventCoverage'
 import {renderStorySlot} from '#/features/stories/components/StoryGroup'
-import {SectionTitle} from '#/features/stories/components/StorySection'
 import {
   StoryStats,
   useFilterName,
@@ -143,7 +142,7 @@ function Coverage({
   if (events.length === 0 && !filter) return null
   return (
     <View testID="storyCoverage" style={[a.gap_3xl]}>
-      <SectionTitle
+      <SectionHeading
         title={l({
           message: 'Coverage by event',
           context: 'story page section: the articles, grouped by event',

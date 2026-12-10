@@ -65,6 +65,13 @@ export function SectionsPreviewScreen() {
       actions: true,
     },
     {
+      note: 'Lead and a long list: medium cards fill the space under the lead',
+      layout: 'leadList',
+      title: 'Sport',
+      items: mixed(2, 10),
+      actions: true,
+    },
+    {
       note: 'Ranked list',
       layout: 'ranked',
       title: 'Most discussed',
