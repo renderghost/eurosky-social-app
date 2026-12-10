@@ -27,6 +27,13 @@ export type TodayListParams = {
   theme?: string
   /** ISO 3166-1 alpha-2: stories its outlets covered. */
   country?: string
+  /** The reader's news languages, comma separated, for each story's lead. */
+  lang?: string
+  /**
+   * Outlet slugs the reader follows, comma separated and sorted: the service
+   * marks stories they covered as `boosted`.
+   */
+  boost?: string
   days?: number
   limit?: number
 }
@@ -43,26 +50,28 @@ export const createTodayStoriesQueryKey = (args: TodayListParams) =>
 export function useTodayStoryLists(lists: TodayListParams[]) {
   const pdsClient = useMaybePdsClient()
   const results = useQueries({
-    queries: lists.map(({sort, theme, country, days, limit = 20}) => {
-      const params = {sort, theme, country, days, limit}
-      return {
-        queryKey: createTodayStoriesQueryKey(params),
-        staleTime: STALE.MINUTES.FIVE,
-        retry: retryNewsRead,
-        enabled: IS_DUTCH_API_CONFIGURED && !!pdsClient,
-        async queryFn() {
-          const data = await fetchDutchApi<DutchThreadsResponse>(
-            pdsClient!,
-            buildDutchApiUrl('/api/threads', {
-              ...STORY_FILTERS,
-              ...params,
-              offset: 0,
-            }),
-          )
-          return data.threads
-        },
-      }
-    }),
+    queries: lists.map(
+      ({sort, theme, country, lang, boost, days, limit = 20}) => {
+        const params = {sort, theme, country, lang, boost, days, limit}
+        return {
+          queryKey: createTodayStoriesQueryKey(params),
+          staleTime: STALE.MINUTES.FIVE,
+          retry: retryNewsRead,
+          enabled: IS_DUTCH_API_CONFIGURED && !!pdsClient,
+          async queryFn() {
+            const data = await fetchDutchApi<DutchThreadsResponse>(
+              pdsClient!,
+              buildDutchApiUrl('/api/threads', {
+                ...STORY_FILTERS,
+                ...params,
+                offset: 0,
+              }),
+            )
+            return data.threads
+          },
+        }
+      },
+    ),
   })
   return {
     /** False when the news service can't be read: no account signed in. */

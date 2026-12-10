@@ -1,6 +1,7 @@
 import {moderateProfile, type ModerationOpts} from '@bsky/sdk/moderation'
 import {useLingui} from '@lingui/react/macro'
 
+import {useProfileShadows} from '#/state/cache/profile-shadow'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useProfilesBatchQueries} from '#/state/queries/profile'
 import {useTheme} from '#/alf'
@@ -52,8 +53,10 @@ export function usePublicationProfiles(
         : [],
     ),
   )
-  const followed = new Set(
-    profiles.flatMap(profile =>
+  /* Through the shadow, so a follow made on the page counts at once. */
+  const shadowed = useProfileShadows(profiles)
+  const followed = new Set<string>(
+    shadowed.flatMap(profile =>
       profile.viewer?.following ? [profile.did] : [],
     ),
   )
@@ -66,11 +69,14 @@ export function PublisherCover({
   size,
   profile,
   opts,
+  linked = true,
 }: {
   publisher: Publisher
   size: CoverSize
   profile?: Profile
   opts?: ModerationOpts
+  /** Off in setup, where following is the only thing to do with a cover. */
+  linked?: boolean
 }) {
   const pictures =
     profile && opts && !moderateProfile(profile, opts).ui('avatar').blur
@@ -78,6 +84,7 @@ export function PublisherCover({
     <PublicationCard
       testID="publisherCard"
       size={size}
+      linked={linked}
       publication={{
         key: publisher.id,
         href: `/publisher/${encodeURIComponent(publisher.id)}`,

@@ -21,6 +21,7 @@ import {
   buildDutchApiUrl,
   DUTCH_API_LXM,
   DUTCH_API_SERVICE_DID,
+  DUTCH_API_URL,
   DUTCH_WORLD_SCOPE,
   IS_DUTCH_API_CONFIGURED,
 } from './config'
@@ -80,10 +81,14 @@ export const createDutchOutletArticlesQueryKey = (args: {
   limit: number
 }) => createQueryKey('dutchOutletArticles', args)
 
+/*
+ * Persisted: themes are curated and rarely change, so the last list is a
+ * good stand-in while the service is slow, and setup never waits on it twice.
+ */
 export const createDutchThemesQueryKey = (args: {
   scope: string
   category?: string
-}) => createQueryKey('dutchThemes', args)
+}) => createQueryKey('dutchThemes', args, {persistedVersion: 1})
 
 export const createDutchCategoriesQueryKey = (args: {
   scope: string
@@ -253,6 +258,8 @@ export function useDutchThemesQuery({
      * pipeline releases, not of news.
      */
     staleTime: STALE.HOURS.ONE,
+    /* One retry, so a failure shows within seconds rather than a minute. */
+    retry: 1,
     enabled: enabled && IS_DUTCH_API_CONFIGURED && !!pdsClient,
     async queryFn() {
       const data = await fetchDutchApi<DutchThemesResponse>(
@@ -266,6 +273,9 @@ export function useDutchThemesQuery({
   return {
     themes: localizeThemes(query.data ?? [], i18n.locale),
     isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
   }
 }
 
@@ -537,7 +547,13 @@ function bearer(client: Client): Promise<string> {
   const cached = cachedTokens.get(client)
   if (cached && Date.now() < cached.reuseUntil) return cached.token
 
-  const entry = {token: mintBearer(client), reuseUntil: Infinity}
+  const entry = {
+    token: withTimeout(
+      mintBearer(client),
+      'Minting a token for the news service',
+    ),
+    reuseUntil: Infinity,
+  }
   cachedTokens.set(client, entry)
   entry.token.then(
     token => {
@@ -625,12 +641,42 @@ export async function fetchDutchApi<T>(
   return (await res.json()) as T
 }
 
-async function requestDutchApi(client: Client, url: string): Promise<Response> {
-  return fetch(url, {
-    headers: {
-      accept: 'application/json',
-      authorization: await bearer(client),
-    },
-    redirect: 'manual',
+/**
+ * How long one step of a request may take. Without a limit, a request that
+ * never answers leaves its page loading for ever, with nothing to retry.
+ */
+const REQUEST_TIMEOUT_MS = 10_000
+
+/** Rejects, naming the step, if `promise` takes longer than the limit. */
+function withTimeout<T>(promise: Promise<T>, step: string): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(
+      () =>
+        reject(
+          new Error(`${step} took longer than ${REQUEST_TIMEOUT_MS / 1000}s`),
+        ),
+      REQUEST_TIMEOUT_MS,
+    )
+    promise.then(
+      value => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (error: unknown) => {
+        clearTimeout(timer)
+        reject(error instanceof Error ? error : new Error(String(error)))
+      },
+    )
   })
+}
+
+async function requestDutchApi(client: Client, url: string): Promise<Response> {
+  const authorization = await bearer(client)
+  return withTimeout(
+    fetch(url, {
+      headers: {accept: 'application/json', authorization},
+      redirect: 'manual',
+    }),
+    `Fetching ${url.replace(DUTCH_API_URL, '')}`,
+  )
 }

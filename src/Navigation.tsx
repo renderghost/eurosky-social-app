@@ -163,6 +163,8 @@ import {StoriesGroupScreen} from '#/screens/Stories/GroupList'
 import {StoriesPreviewScreen} from '#/screens/Stories/Preview'
 import {SectionsPreviewScreen} from '#/screens/Stories/SectionsPreview'
 import {StoryScreen} from '#/screens/Story'
+import {TodaySettingsScreen} from '#/screens/TodaySettings'
+import {TodaySetupScreen} from '#/screens/TodaySetup'
 import TopicScreen from '#/screens/Topic'
 import {VideoFeed} from '#/screens/VideoFeed'
 import {type Theme, useBreakpoints, useTheme} from '#/alf'
@@ -240,6 +242,16 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
           NEWS_V2_ENABLED ? NewsSettingsScreen : NotFoundScreen
         }
         options={{title: title(msg`News preferences`), requireAuth: true}}
+      />
+      <Stack.Screen
+        name="TodaySetup"
+        getComponent={() => TodaySetupScreen}
+        options={{title: title(msg`Set up Today`), requireAuth: true}}
+      />
+      <Stack.Screen
+        name="TodaySettings"
+        getComponent={() => TodaySettingsScreen}
+        options={{title: title(msg`What’s in your Today`), requireAuth: true}}
       />
       <Stack.Screen
         name="PublisherDirectory"

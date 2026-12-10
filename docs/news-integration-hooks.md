@@ -26,15 +26,17 @@ Sample data on Today only shows in development builds (`SHOW_TODAY_SAMPLES` in
 
 ### `onboarding` – the reader's choices (epic EUR-778, saved by EUR-787, editable in EUR-786)
 
-| Choice | Ticket | Stand-in today | Files |
+The first run (`src/screens/TodaySetup`) now asks for these, and Today uses
+them. See `src/features/newsPreferences/README.md`.
+
+| Choice | Ticket | What is still standing in | Files |
 | --- | --- | --- | --- |
-| Name for the greeting | EUR-780 | First word of the Bluesky display name | `src/screens/TodayScreen/index.tsx` |
-| Place (country, city) | EUR-777 | Germany / Berlin, a local country pill that is not saved, a fixed country list | `src/screens/TodayScreen/index.tsx`, `src/features/today/components/PlaceMenu.tsx`, `src/features/today/sample.ts` |
-| News languages | EUR-781 | Bluesky's content-language setting | `src/screens/TodayScreen/index.tsx`, `src/screens/Stories/index.tsx`, `src/features/stories/language.ts` (used by every story card, story and article page) |
-| Topics | EUR-782 | The themes with the most stories today | `src/screens/TodayScreen/index.tsx`, `src/features/today/plan.ts`, `src/screens/Stories/index.tsx` |
-| Trusted outlets | EUR-783 | Not applied anywhere | `src/screens/TodayScreen/index.tsx` (and the Stories theme groups) |
+| Where preferences are kept | EUR-787 | On this device only, in account storage. They do not follow the reader to another device | `src/features/newsPreferences/index.ts`, `src/storage/schema.ts` |
+| Place (country, city) | EUR-777 | No city yet, so weather stays Berlin. Germany until the reader says. Global and continents add no section; the EU section is filtered on the device | `src/screens/TodayScreen/index.tsx`, `src/features/newsPreferences/today.ts`, `src/features/newsPreferences/places.ts` |
+| News languages | EUR-781 | Bluesky's content languages until the first run, and still on Stories, story and article pages | `src/screens/TodayScreen/index.tsx`, `src/features/stories/language.ts` |
+| Publications by the reader's choices | EUR-790, EUR-802 | Device country, Bluesky content languages, the busiest themes | `src/screens/Publisher/Directory.tsx` |
 | Followed stories | EUR-784, EUR-763 | A slice of Top stories, dev builds only | `src/screens/TodayScreen/index.tsx` |
-| Publications by the reader's choices | EUR-790, EUR-802 | Device country, Bluesky content languages, the themes with the most stories today | `src/screens/Publisher/Directory.tsx` |
+| Temporary first-run link in the sidebar | EUR-778 | Remove before release | `src/features/newsPreferences/components/StartOnboardingLink.tsx`, `src/view/shell/desktop/LeftNav.tsx` |
 
 ### `social` – Bluesky signals from the reader's network (EUR-762, EUR-758)
 

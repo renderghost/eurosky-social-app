@@ -124,6 +124,12 @@
         "PublicationsAll": {
           "contentWidth": "wide"
         },
+        "TodaySetup": {
+          "contentWidth": "wide"
+        },
+        "TodaySettings": {
+          "contentWidth": "wide"
+        },
         "PostThread": {
           "contentWidth": "wide"
         },

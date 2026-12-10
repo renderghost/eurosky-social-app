@@ -126,6 +126,41 @@ describe('planTodayEdition', () => {
       ['different', ['a1']],
     ])
   })
+  it('gives each other place its own section, after Your place', () => {
+    const plan = planTodayEdition({
+      top: [story('t1')],
+      place: [story('nl1', {countries: ['nl']})],
+      country: 'nl',
+      places: [
+        {country: 'ie', stories: [story('ie1', {countries: ['ie']})]},
+        {
+          country: 'eu',
+          stories: [
+            story('us1', {countries: ['us']}),
+            story('be1', {countries: ['be']}),
+          ],
+        },
+      ],
+      topics: [],
+      discussed: [],
+      sport: [],
+      different: [],
+      now: NOW,
+    })
+    expect(
+      plan.sections
+        .filter(s => s.id.kind === 'place')
+        .map(s => [
+          s.id.kind === 'place' && s.id.country,
+          s.stories.map(x => x.key),
+        ]),
+    ).toEqual([
+      ['nl', ['nl1']],
+      ['ie', ['ie1']],
+      ['eu', ['be1']],
+    ])
+  })
+
   it('pins a breaking lead above Top stories', () => {
     const plan = planTodayEdition({
       top: [story('news', {outlets: 15, firstAgeHours: 1}), story('t1')],

@@ -40,11 +40,14 @@ export function PublicationCard({
   publication,
   size,
   follow,
+  linked = true,
   testID,
 }: {
   publication: PublicationCardData
   size: CoverSize
   follow?: React.ReactNode
+  /** Off where leaving the page would lose the reader's place, as in setup. */
+  linked?: boolean
   testID?: string
 }) {
   const t = useTheme()
@@ -73,7 +76,7 @@ export function PublicationCard({
   return (
     <View testID={testID} style={[a.flex_1, a.gap_sm]}>
       <CardSurface
-        href={publication.href}
+        href={linked ? publication.href : undefined}
         label={label}
         surface="none"
         testID={`publicationCard-${size}-${publication.key}`}>

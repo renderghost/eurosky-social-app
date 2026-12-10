@@ -7,12 +7,20 @@ import {Link} from '#/components/Link'
 import {useNewsSurfaces} from '#/components/news/section'
 import {Text} from '#/components/Typography'
 import {type Edition} from '../edition'
+import {ChangeTodayButton} from './ChangeTodayButton'
 
 /**
  * The end of an edition: you're up to date, when the next one arrives, and
  * where to go deeper.
  */
-export function TodayEnd({edition}: {edition: Edition}) {
+export function TodayEnd({
+  edition,
+  onChangeToday,
+}: {
+  edition: Edition
+  /** Opens the reader's news preferences. */
+  onChangeToday?: () => void
+}) {
   const t = useTheme()
   const {t: l, i18n} = useLingui()
   const {gtMobile} = useBreakpoints()
@@ -56,6 +64,7 @@ export function TodayEnd({edition}: {edition: Edition}) {
         ]}>
         {next}
       </Text>
+      {onChangeToday && <ChangeTodayButton onPress={onChangeToday} />}
       <View
         style={[a.flex_row, a.flex_wrap, a.justify_center, a.gap_sm, a.pt_lg]}>
         <EndLink
@@ -64,9 +73,9 @@ export function TodayEnd({edition}: {edition: Edition}) {
           text={l({message: 'All stories', context: 'Today end link'})}
         />
         <EndLink
-          to="/publishers"
-          label={l`Go to Explore`}
-          text={l({message: 'Explore outlets', context: 'Today end link'})}
+          to="/publications"
+          label={l`Go to Publications`}
+          text={l({message: 'Publications', context: 'Today end link'})}
         />
       </View>
     </View>

@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 import {
   ActivityIndicator,
   type LayoutChangeEvent,
@@ -6,6 +6,7 @@ import {
   View,
 } from 'react-native'
 import {useLingui} from '@lingui/react/macro'
+import {useFocusEffect} from '@react-navigation/native'
 
 import {useSetTitle} from '#/lib/hooks/useSetTitle'
 import {useLanguagePrefs} from '#/state/preferences/languages'
@@ -13,7 +14,9 @@ import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {usePostFeedQuery} from '#/state/queries/post-feed'
 import {useProfileQuery} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
+import {usePublicationProfiles} from '#/screens/Publisher/components/covers'
 import {atoms as a, useTheme, web} from '#/alf'
+import {useDialogControl} from '#/components/Dialog'
 import * as Layout from '#/components/Layout'
 import {
   Section,
@@ -27,8 +30,14 @@ import {VideoCard} from '#/components/news/VideoCard'
 import {Text} from '#/components/Typography'
 import {articleModeration} from '#/features/articles/moderation'
 import {useDutchThemesQuery, useThemeName} from '#/features/news/dutch/queries'
+import {useNewsPreferences} from '#/features/newsPreferences'
+import {PreferencesSheet} from '#/features/newsPreferences/components/PreferencesSheet'
+import {usePlaceNames} from '#/features/newsPreferences/names'
+import {placeSections} from '#/features/newsPreferences/today'
 import {articlesFromPublisherFeed} from '#/features/publishers/articles'
 import {publisherFeedDescriptor} from '#/features/publishers/feedDescriptor'
+import {publisherProfileBatches} from '#/features/publishers/profiles'
+import {usePublisherRegistry} from '#/features/publishers/registry'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {regionName} from '#/features/stories/components/StoryStats'
@@ -37,6 +46,7 @@ import {AudioCard} from '#/features/today/components/AudioCard'
 import {PlaceMenu} from '#/features/today/components/PlaceMenu'
 import {SportResults} from '#/features/today/components/SportResults'
 import {TodayEnd} from '#/features/today/components/TodayEnd'
+import {TodayReveal} from '#/features/today/components/TodayReveal'
 import {TodayStorySlot} from '#/features/today/components/TodayStorySlot'
 import {TodayWelcome} from '#/features/today/components/TodayWelcome'
 import {WeatherCard} from '#/features/today/components/WeatherCard'
@@ -60,13 +70,12 @@ import {
 } from '#/features/today/sample'
 
 /*
- * HOOK(onboarding, EUR-777): hardcoded place. Replace with the reader's saved
- * country (and city, for weather) from onboarding and account preferences
- * (EUR-786, saved to the account by EUR-787). PlaceMenu below should then edit
- * that preference rather than local state.
+ * HOOK(onboarding, EUR-777): the reader's country comes from onboarding; this
+ * is only for readers who have not said. Weather still needs a city.
  */
-/** The reader's country until onboarding asks (EUR-777): Germany, for Berlin. */
+/** The reader's country until they say: Germany, for the Berlin weather. */
 const DEFAULT_COUNTRY = 'de'
+
 /** From this page width up, the weather sits in a sidebar. */
 const SIDEBAR_MIN_WIDTH = 1080
 const SIDEBAR_WIDTH = 320
@@ -97,34 +106,70 @@ export function TodayScreen() {
   const surfaces = useNewsSurfaces()
   const window = useWindowDimensions()
   const [pageWidth, setPageWidth] = useState(window.width)
-  const [country, setCountry] = useState(DEFAULT_COUNTRY)
+  const {preferences, update} = useNewsPreferences()
+  const onboarded = !!preferences.onboarded
+  const country = preferences.home ?? DEFAULT_COUNTRY
+  const setCountry = (home: string) => update({home})
   const [now] = useState(() => new Date())
   const edition = editionAt(now)
   /*
-   * HOOK(onboarding, EUR-781): news languages come from Bluesky's content-
-   * language setting. Switch to the news languages chosen in onboarding once
-   * they are stored.
+   * News languages are the reader's own once they have chosen some in
+   * onboarding; until then, Bluesky's content-language setting.
    */
-  const {contentLanguages} = useLanguagePrefs()
+  const {contentLanguages: blueskyLanguages} = useLanguagePrefs()
+  const ownLanguages = onboarded && preferences.languages.length > 0
+  const contentLanguages = ownLanguages
+    ? preferences.languages
+    : blueskyLanguages
   const themeName = useThemeName()
+  const {placeName} = usePlaceNames()
+  const preferencesControl = useDialogControl()
+  const openPreferences = () => preferencesControl.open()
+
+  /*
+   * The welcome shows on the first visit after onboarding and goes once the
+   * reader leaves Today.
+   */
+  const firstVisit = onboarded && preferences.welcomed === false
+  const leave = useRef<() => void>(() => {})
+  useEffect(() => {
+    leave.current = () => {
+      if (firstVisit) update({welcomed: true})
+    }
+  })
+  useFocusEffect(
+    useCallback(() => {
+      return () => leave.current()
+    }, []),
+  )
+
+  /* Publications the reader follows lead in every section. */
+  const registry = usePublisherRegistry()
+  const {followed} = usePublicationProfiles(
+    registry.publishers,
+    registry.pending ? [] : publisherProfileBatches(registry),
+  )
+  const followedSlugs = registry.publishers
+    .filter(p => followed.has(p.did))
+    .map(p => p.id)
+    .sort()
+  const boost = followedSlugs.length ? followedSlugs.join(',') : undefined
+  const lang = ownLanguages ? preferences.languages.join(',') : undefined
 
   const {currentAccount} = useSession()
   const profile = useProfileQuery({did: currentAccount?.did})
   /*
-   * HOOK(onboarding, EUR-780): the greeting uses the first word of the Bluesky
-   * display name. Replace with the name given in "What should we call you?".
+   * The name from “What should we call you?”, or the first word of the
+   * Bluesky display name until the reader gives one. Empty means no name.
    */
-  const name = firstName(profile.data?.displayName)
+  const name =
+    preferences.name !== undefined
+      ? preferences.name.trim() || undefined
+      : firstName(profile.data?.displayName)
 
   /*
-   * HOOK(onboarding, EUR-782): topic sections are the themes with the most
-   * stories today, not the reader's. Replace topicSlugs with the topics chosen
-   * in onboarding and preferences (EUR-782, EUR-786).
-   */
-  /*
-   * HOOK(onboarding, EUR-783): trusted outlets are not applied anywhere yet.
-   * When they exist, narrow or boost these lists by them (`outlet=` on
-   * /api/threads, see features/today/queries.ts).
+   * Topic sections are the reader's topics, all of them, or the themes with
+   * the most stories today until they choose.
    */
   const themesQuery = useDutchThemesQuery()
   const themes = themesQuery.themes
@@ -132,7 +177,12 @@ export function TodayScreen() {
     .sort((x, y) => (y.counts.stories ?? 0) - (x.counts.stories ?? 0))
   const sportSlug = themes.find(theme => theme.slug.includes('sport'))?.slug
   const others = themes.filter(theme => theme.slug !== sportSlug)
-  const topicSlugs = others.slice(0, TODAY_TOPIC_COUNT).map(theme => theme.slug)
+  const ownTopics = preferences.topics.filter(slug => slug !== sportSlug)
+  const topicSlugs = ownTopics.length
+    ? ownTopics
+    : others.slice(0, TODAY_TOPIC_COUNT).map(theme => theme.slug)
+  /* The other places the reader follows, each with its own section. */
+  const otherPlaces = placeSections(preferences).filter(p => p !== country)
   /* Least covered first: the themes furthest from what usually leads. */
   const differentSlugs = others
     .slice(TODAY_TOPIC_COUNT)
@@ -143,6 +193,16 @@ export function TodayScreen() {
   const lists: TodayListParams[] = [
     {sort: 'burst', days: 1, limit: 40},
     {sort: 'burst', country, days: 2, limit: 20},
+    /*
+     * HOOK(onboarding, EUR-777): the news service filters by one country, so
+     * the EU section reads the day's stories and keeps those EU outlets
+     * covered (see isLocal). Ask for a region filter instead when it exists.
+     */
+    ...otherPlaces.map(place =>
+      place === 'eu'
+        ? {sort: 'burst' as const, days: 2, limit: 40}
+        : {sort: 'burst' as const, country: place, days: 2, limit: 20},
+    ),
     /*
      * HOOK(social, EUR-762): Most discussed uses the news service's `discussed`
      * sort (posts it matched to the story's articles across Bluesky), not the
@@ -166,8 +226,12 @@ export function TodayScreen() {
       limit: 5,
     })),
   ]
-  const stories = useTodayStoryLists(lists)
-  const [top, place, discussed, ...rest] = stories.lists
+  const stories = useTodayStoryLists(
+    lists.map(list => ({...list, lang, boost})),
+  )
+  const [top, place, ...afterPlace] = stories.lists
+  const placeLists = afterPlace.slice(0, otherPlaces.length)
+  const [discussed, ...rest] = afterPlace.slice(otherPlaces.length)
   const sport = sportSlug ? rest.shift() : []
   const topicLists = rest.slice(0, topicSlugs.length)
   const differentLists = rest.slice(topicSlugs.length)
@@ -193,6 +257,11 @@ export function TodayScreen() {
         top,
         place: place ?? [],
         country,
+        places: otherPlaces.map((other, i) => ({
+          country: other,
+          stories: placeLists[i] ?? [],
+        })),
+        topicCount: ownTopics.length || TODAY_TOPIC_COUNT,
         topics: topicSlugs.map((slug, i) => ({
           slug,
           stories: topicLists[i] ?? [],
@@ -252,7 +321,9 @@ export function TodayScreen() {
       case 'top':
         return l({message: 'Top stories', context: 'Today section'})
       case 'place':
-        return regionName(id.country, i18n.locale)
+        return id.country === 'eu'
+          ? placeName('eu')
+          : regionName(id.country, i18n.locale)
       case 'topic':
         return themeName(id.slug)
       case 'followed':
@@ -325,13 +396,21 @@ export function TodayScreen() {
         break
       case 'place':
         blocks.push({
-          key: 'place',
+          key: `place-${id.country}`,
           node: (
             <View>
               <SectionHeading
                 title={title(id)}
-                description={l`News from where you live`}
-                trailing={<PlaceMenu country={country} onChange={setCountry} />}
+                description={
+                  id.country === country
+                    ? l`News from where you live`
+                    : l`A place you follow`
+                }
+                trailing={
+                  id.country === country ? (
+                    <PlaceMenu country={country} onChange={setCountry} />
+                  ) : undefined
+                }
               />
               {storySection(id, section.stories, 'leadList', {heading: false})}
             </View>
@@ -438,6 +517,8 @@ export function TodayScreen() {
         name={name}
         edition={edition}
         now={now}
+        welcome={firstVisit ? welcomeLine() : undefined}
+        onChangeToday={stories.available ? openPreferences : undefined}
         aside={
           !withSidebar && weather ? (
             <WeatherCard weather={weather} now={now} compact />
@@ -470,7 +551,7 @@ export function TodayScreen() {
             .map(block => (
               <View key={block.key}>{block.node}</View>
             ))}
-          <TodayEnd edition={edition} />
+          <TodayEnd edition={edition} onChangeToday={openPreferences} />
         </>
       )}
     </View>
@@ -517,6 +598,13 @@ export function TodayScreen() {
           </SectionColumn>
         </View>
       </Layout.Content>
+      <PreferencesSheet control={preferencesControl} />
+      {firstVisit && <TodayReveal name={name} />}
     </Layout.Screen>
   )
+
+  /** The first Today's welcome line: simple, the same for everyone. */
+  function welcomeLine() {
+    return l`Here’s what’s going on in your world today.`
+  }
 }

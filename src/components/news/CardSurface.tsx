@@ -29,7 +29,8 @@ export function CardSurface({
   testID,
   children,
 }: {
-  href: string
+  /** Where the card leads. Without one it is a plain, still surface. */
+  href?: string
   /** What the card is called by assistive technology: usually its headline. */
   label: string
   accent?: boolean
@@ -45,6 +46,22 @@ export function CardSurface({
   const t = useTheme()
   const s = useNewsSurfaces()
   const [width, setWidth] = useState(0)
+  if (href === undefined) {
+    return (
+      <View
+        testID={testID}
+        onLayout={event => setWidth(event.nativeEvent.layout.width)}
+        style={[
+          a.flex_grow,
+          a.w_full,
+          a.rounded_md,
+          surface !== 'none' && a.overflow_hidden,
+          surface === 'card' && {backgroundColor: s.card},
+        ]}>
+        {children({width, hovered: false, pressed: false})}
+      </View>
+    )
+  }
   return (
     <Link
       testID={testID}

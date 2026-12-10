@@ -36,6 +36,7 @@ import {LoggedOut} from '#/view/com/auth/LoggedOut'
 import {NotFoundScreen} from '#/view/screens/NotFound'
 import {Onboarding} from '#/screens/Onboarding'
 import {SignupQueued} from '#/screens/SignupQueued'
+import {TodaySetupFlow} from '#/screens/TodaySetup'
 import {atoms as a, useLayoutBreakpoints} from '#/alf'
 import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
 import {IS_NATIVE, IS_WEB} from '#/env'
@@ -143,6 +144,17 @@ function NativeStackNavigator({
   }
   if (onboardingState.isActive) {
     return <Onboarding />
+  }
+  /*
+   * Setting up Today takes over the whole window, like onboarding: no
+   * navigation, nothing else to look at.
+   */
+  if (hasSession && activeRoute.name === 'TodaySetup') {
+    return (
+      <NavigationContent>
+        <TodaySetupFlow />
+      </NavigationContent>
+    )
   }
   // On web, limit how many screens stay mounted to prevent memory growth.
   // Home is always pinned, the focused screen is always mounted, and the

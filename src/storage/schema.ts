@@ -4,6 +4,7 @@ import {type AppViewPreference} from '#/features/appView/types'
 import {type AppViewTransferCheckpoint} from '#/features/appViewTransfer/types'
 import {type Gif} from '#/features/gifPicker/types'
 import {type InviteThemeKey} from '#/features/inviteFriends/themes'
+import {type NewsPreferences} from '#/features/newsPreferences/types'
 import {type Geolocation} from '#/geolocation/types'
 
 /**
@@ -125,4 +126,12 @@ export type Account = {
    * labeler headers.
    */
   labelers?: string[]
+
+  /**
+   * HOOK(onboarding, EUR-787): the reader's news preferences from onboarding
+   * and "Change what's in Today", kept on this device only. Move them to
+   * private account storage so they follow the reader to every device; see
+   * `src/features/newsPreferences/README.md`.
+   */
+  newsPreferences?: NewsPreferences
 }
