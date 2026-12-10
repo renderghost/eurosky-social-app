@@ -70,6 +70,8 @@ const DEFAULT_COUNTRY = 'de'
 /** From this page width up, the weather sits in a sidebar. */
 const SIDEBAR_MIN_WIDTH = 1080
 const SIDEBAR_WIDTH = 320
+/** Listen (podcasts) is hidden until there is real podcast data. */
+const SHOW_LISTEN = false
 /** Today reads narrower than Stories, for calm. */
 const TODAY_MAX_WIDTH = 1180
 /** Videos in Watch. */
@@ -232,9 +234,10 @@ export function TodayScreen() {
   const watch = videos.slice(0, WATCH_SIZE)
   /*
    * HOOK(podcasts, EUR-776): sample episodes. Replace with episodes from a
-   * podcast/audio source for the reader's languages and topics.
+   * podcast/audio source for the reader's languages and topics. Listen is
+   * hidden until then: set SHOW_LISTEN to bring the section back.
    */
-  const episodes = SHOW_TODAY_SAMPLES ? SAMPLE_EPISODES : []
+  const episodes = SHOW_LISTEN && SHOW_TODAY_SAMPLES ? SAMPLE_EPISODES : []
 
   const withSidebar = pageWidth >= SIDEBAR_MIN_WIDTH
   const sectionGap = pageWidth < 600 ? 56 : pageWidth < 960 ? 80 : 96

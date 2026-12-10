@@ -61,7 +61,8 @@ Sample results above the Sport section:
 
 ### `podcasts` – EUR-776
 
-Sample episodes in Listen:
+Sample episodes in Listen. The section is hidden for now (`SHOW_LISTEN = false`
+in the Today screen); turn it on when real episodes arrive:
 `src/features/today/sample.ts`, `src/features/today/components/AudioCard.tsx`,
 `src/screens/TodayScreen/index.tsx`.
 
