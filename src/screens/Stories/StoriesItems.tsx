@@ -1,6 +1,7 @@
 import {ActivityIndicator, View} from 'react-native'
 
 import {atoms as a, useTheme} from '#/alf'
+import {SectionColumn} from '#/components/news/section'
 import {type DutchThread} from '#/features/news/dutch/types'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {
@@ -19,6 +20,8 @@ export type StoriesListItem =
       id: StoryGroupId
       cards: StoryCardModel[]
       showHeading: boolean
+      /** Position among the theme groups, for alternating layouts. */
+      themeIndex: number
     }
   | {type: 'loading'; key: string}
   | {type: 'caughtUp'; key: string}
@@ -32,12 +35,16 @@ export type StoriesListItem =
 export function storyGroupItems(
   groups: StoryGroup[],
   contentLanguages: readonly string[],
+  themeName?: (slug: string) => string,
 ): StoriesListItem[] {
   const items: StoriesListItem[] = []
   let moreShown = false
+  let themeIndex = 0
   for (const [index, group] of groups.entries()) {
     const cards = group.stories
-      .map((story: DutchThread) => toStoryCardModel(story, contentLanguages))
+      .map((story: DutchThread) =>
+        toStoryCardModel(story, contentLanguages, themeName),
+      )
       .filter((card): card is StoryCardModel => !!card)
     if (cards.length === 0) continue
     const isMore = group.id.kind === 'more'
@@ -47,8 +54,10 @@ export function storyGroupItems(
       id: group.id,
       cards,
       showHeading: !isMore || !moreShown,
+      themeIndex,
     })
     if (isMore) moreShown = true
+    if (group.id.kind === 'theme') themeIndex++
   }
   return items
 }
@@ -64,14 +73,15 @@ export function StoriesItem({
   switch (item.type) {
     case 'group':
       return (
-        <View style={[a.pb_3xl]}>
+        <SectionColumn spaced>
           <StoryGroupSection
             id={item.id}
             cards={item.cards}
+            themeIndex={item.themeIndex}
             showHeading={item.showHeading}
             showMore={item.id.kind !== 'more'}
           />
-        </View>
+        </SectionColumn>
       )
     case 'loading':
       return (
@@ -80,10 +90,22 @@ export function StoriesItem({
         </View>
       )
     case 'caughtUp':
-      return <StoriesCaughtUp />
+      return (
+        <SectionColumn>
+          <StoriesCaughtUp />
+        </SectionColumn>
+      )
     case 'empty':
-      return <StoriesEmpty />
+      return (
+        <SectionColumn>
+          <StoriesEmpty />
+        </SectionColumn>
+      )
     case 'error':
-      return <StoriesError error={item.error} onRetry={onRetry} />
+      return (
+        <SectionColumn>
+          <StoriesError error={item.error} onRetry={onRetry} />
+        </SectionColumn>
+      )
   }
 }

@@ -6,15 +6,18 @@ import {useSetTitle} from '#/lib/hooks/useSetTitle'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {atoms as a} from '#/alf'
 import * as Layout from '#/components/Layout'
+import {useNewsSurfaces} from '#/components/news/surfaces'
 import {toArticlePage} from '#/features/stories/articlePage'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {StoriesWidth} from '#/features/stories/components/StoriesWidth'
 import {StoryConversation} from '#/features/stories/components/StoryConversation'
+import {publisherDids} from '#/features/stories/conversation'
 import {
   useArticleLookupQuery,
   useStoryEventQuery,
 } from '#/features/stories/queries'
 import {isArchivedEvent} from '#/features/stories/story'
+import {eventArticles} from '#/features/stories/storyPage'
 import {ArticleBody, ArticleNotFound} from './ArticleBody'
 
 type Props = NativeStackScreenProps<CommonNavigatorParams, 'Article'>
@@ -38,8 +41,12 @@ export function ArticleScreen({route}: Props) {
   const waiting = lookup.isLoading || (!!found?.event && eventQuery.isLoading)
   useSetTitle(page?.title ?? l`Article`)
 
+  const surfaces = useNewsSurfaces()
   return (
-    <Layout.Screen testID="articleScreen">
+    <Layout.Screen
+      testID="articleScreen"
+      noCenterBorders
+      style={{backgroundColor: surfaces.page}}>
       <Layout.Header.Outer>
         <Layout.Header.BackButton />
         <Layout.Header.Content>
@@ -69,6 +76,9 @@ export function ArticleScreen({route}: Props) {
                 aside={
                   <StoryConversation
                     uris={page.postUris}
+                    publishers={publisherDids(
+                      event ? eventArticles(event) : [],
+                    )}
                     pinnedUri={page.publisherPostUri}
                   />
                 }

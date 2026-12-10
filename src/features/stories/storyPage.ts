@@ -7,8 +7,6 @@ import {pickReaderArticle} from './language'
 
 /** Days the timeline shows at most, the latest ones. */
 export const TIMELINE_MAX_DAYS = 60
-/** Articles an event shows before "Show more". */
-export const EVENT_ARTICLES_SHOWN = 10
 /** Related stories shown at most. */
 export const RELATED_STORIES_SHOWN = 6
 
@@ -45,8 +43,16 @@ export function toStoryTopLine(
   }
 }
 
-/** One day of the timeline. `articles` is 0 on a day with no event. */
-export type TimelineDay = {day: string; articles: number; burst: number}
+/** One day of the timeline. `articles` is 0 on a day with none. */
+export type TimelineDay = {day: string; articles: number}
+
+/** A date's day in the reader's own time zone, `YYYY-MM-DD`. */
+export function localDay(date: Date) {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
 
 function addDays(day: string, days: number) {
   const date = new Date(`${day}T00:00:00Z`)
@@ -55,26 +61,29 @@ function addDays(day: string, days: number) {
 }
 
 /**
- * The story's events day by day, oldest first, with quiet days in between
- * filled in so gaps read as gaps. A day sums its events' sizes and keeps the
- * biggest burst. Only the latest `maxDays` days.
+ * The story's articles by the day they were published, in the reader's time
+ * zone, oldest first, with quiet days in between filled in so gaps read as
+ * gaps. Each article counts once, whichever event holds it. Only the latest
+ * `maxDays` days.
+ *
+ * Publication dates, not the events' `day`: an event's day is the day of its
+ * first article, so every later article of a big event would pile onto it.
  */
 export function storyTimeline(
-  events: readonly Pick<DutchEvent, 'day' | 'size' | 'burst' | 'articles'>[],
+  events: readonly Pick<DutchEvent, 'lead' | 'articles'>[],
   maxDays = TIMELINE_MAX_DAYS,
 ): TimelineDay[] {
-  const byDay = new Map<string, TimelineDay>()
+  const seen = new Set<string>()
+  const byDay = new Map<string, number>()
   for (const event of events) {
-    if (!event.day) continue
-    const articles = event.size ?? event.articles.length + 1
-    const entry = byDay.get(event.day) ?? {
-      day: event.day,
-      articles: 0,
-      burst: 0,
+    for (const article of eventArticles(event)) {
+      if (seen.has(article.uri)) continue
+      seen.add(article.uri)
+      const published = new Date(article.publishedAt)
+      if (Number.isNaN(published.getTime())) continue
+      const day = localDay(published)
+      byDay.set(day, (byDay.get(day) ?? 0) + 1)
     }
-    entry.articles += articles
-    entry.burst = Math.max(entry.burst, event.burst ?? 0)
-    byDay.set(event.day, entry)
   }
   const days = [...byDay.keys()].sort()
   if (days.length === 0) return []
@@ -84,7 +93,7 @@ export function storyTimeline(
   if (day < earliest) day = earliest
   const timeline: TimelineDay[] = []
   while (day <= last) {
-    timeline.push(byDay.get(day) ?? {day, articles: 0, burst: 0})
+    timeline.push({day, articles: byDay.get(day) ?? 0})
     day = addDays(day, 1)
   }
   return timeline

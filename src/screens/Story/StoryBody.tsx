@@ -5,18 +5,28 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {useLanguagePrefs} from '#/state/preferences/languages'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
+import {OutletAvatarsProvider} from '#/components/news/OutletLogo'
+import {Section} from '#/components/news/section'
+import {StoryHeader} from '#/components/news/StoryHeader'
+import {useNewsSurfaces} from '#/components/news/surfaces'
 import {Text} from '#/components/Typography'
+import {useThemeName} from '#/features/news/dutch/queries'
 import {
   type DutchArchivedThread,
   type DutchThread,
 } from '#/features/news/dutch/types'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {EventCoverage} from '#/features/stories/components/EventCoverage'
-import {RowStoryCard, StoryBand} from '#/features/stories/components/StoryCards'
-import {StoryGroupHeading} from '#/features/stories/components/StoryGroup'
-import {StoryTopLine} from '#/features/stories/components/StoryTopLine'
+import {renderStorySlot} from '#/features/stories/components/StoryGroup'
+import {SectionTitle} from '#/features/stories/components/StorySection'
+import {
+  StoryStats,
+  useFilterName,
+} from '#/features/stories/components/StoryStats'
+import {type CoverageFilter, matchesFilter} from '#/features/stories/coverage'
 import {sortEventsNewestFirst} from '#/features/stories/events'
 import {
+  eventArticles,
   relatedStories,
   storyTimeline,
   toStoryTopLine,
@@ -49,58 +59,130 @@ export function StoryBody({
 }) {
   const {gtTablet} = useBreakpoints()
   const {contentLanguages} = useLanguagePrefs()
+  const themeName = useThemeName()
   const top = toStoryTopLine(story, contentLanguages)
   const timeline = storyTimeline(story.events)
   const closed = story.state === 'closed'
+  const articles = story.events.flatMap(eventArticles)
+  const [filter, setFilter] = useState<CoverageFilter | null>(null)
 
   const main = (
     <>
       {closed && <ClosedNote />}
-      <StoryTopLine top={top} timeline={timeline} />
+      <StoryHeader
+        story={{...top, theme: top.theme ? themeName(top.theme) : null}}
+        stats={
+          <StoryStats
+            top={top}
+            timeline={timeline}
+            articles={articles}
+            filter={filter}
+            onFilter={setFilter}
+          />
+        }
+      />
       {!gtTablet && aside}
       {video}
-      <Coverage story={story} />
+      <Coverage
+        story={story}
+        filter={filter}
+        onClearFilter={() => setFilter(null)}
+      />
       <RelatedStories
         stories={related ? relatedStories(related, story.key) : []}
       />
     </>
   )
 
-  if (!gtTablet) {
-    return <View style={[a.gap_3xl]}>{main}</View>
-  }
   return (
-    <View style={[a.flex_row, a.align_start, a.gap_3xl]}>
-      <View style={[a.flex_1, a.gap_3xl, {maxWidth: MAIN_MAX_WIDTH}]}>
-        {main}
-      </View>
-      {aside && (
-        <View
-          style={[{width: ASIDE_WIDTH}, web({position: 'sticky', top: 16})]}>
-          {aside}
+    <OutletAvatarsProvider articles={articles}>
+      {gtTablet ? (
+        <View style={[a.flex_row, a.align_start, a.gap_3xl]}>
+          <View style={[a.flex_1, a.gap_3xl, {maxWidth: MAIN_MAX_WIDTH}]}>
+            {main}
+          </View>
+          {aside && (
+            <View
+              style={[
+                {width: ASIDE_WIDTH},
+                web({position: 'sticky', top: 16}),
+              ]}>
+              {aside}
+            </View>
+          )}
         </View>
+      ) : (
+        <View style={[a.gap_3xl]}>{main}</View>
       )}
-    </View>
+    </OutletAvatarsProvider>
   )
 }
 
-/** Coverage by event, newest first. */
-function Coverage({story}: {story: DutchThread}) {
+/**
+ * Coverage by event, newest first. With a filter, only the events with a
+ * matching article, and a chip that says so and clears it.
+ */
+function Coverage({
+  story,
+  filter,
+  onClearFilter,
+}: {
+  story: DutchThread
+  filter: CoverageFilter | null
+  onClearFilter: () => void
+}) {
+  const t = useTheme()
+  const surfaces = useNewsSurfaces()
   const {t: l} = useLingui()
+  const filterName = useFilterName()
   const [showAll, setShowAll] = useState(false)
-  const events = sortEventsNewestFirst(story.events)
+  const events = sortEventsNewestFirst(story.events).filter(event =>
+    eventArticles(event).some(article => matchesFilter(article, filter)),
+  )
   const shown = showAll ? events : events.slice(0, EVENTS_SHOWN)
-  if (events.length === 0) return null
+  if (events.length === 0 && !filter) return null
   return (
-    <View testID="storyCoverage" style={[a.gap_2xl]}>
-      <StoryGroupHeading
+    <View testID="storyCoverage" style={[a.gap_3xl]}>
+      <SectionTitle
         title={l({
           message: 'Coverage by event',
           context: 'story page section: the articles, grouped by event',
         })}
       />
+      {filter && (
+        <View
+          style={[
+            a.flex_row,
+            a.align_center,
+            a.flex_wrap,
+            a.gap_sm,
+            a.px_md,
+            a.py_sm,
+            a.rounded_md,
+            {backgroundColor: surfaces.card},
+          ]}>
+          <Text style={[a.flex_1, a.text_sm, t.atoms.text]}>
+            <Trans>
+              Showing coverage from{' '}
+              <Text style={[a.text_sm, a.font_bold, t.atoms.text]}>
+                {filterName(filter)}
+              </Text>
+            </Trans>
+          </Text>
+          <Button
+            testID="storyCoverageClearFilter"
+            label={l`Show all coverage`}
+            color="secondary"
+            size="tiny"
+            onPress={onClearFilter}>
+            <ButtonText>
+              <Trans>Show all</Trans>
+            </ButtonText>
+          </Button>
+        </View>
+      )}
       {shown.map(event => (
-        <EventCoverage key={event.key} event={event} />
+        <EventCoverage key={event.key} event={event} filter={filter} />
       ))}
       {!showAll && events.length > EVENTS_SHOWN && (
         <Button
@@ -119,41 +201,31 @@ function Coverage({story}: {story: DutchThread}) {
 }
 
 /**
- * Up to six stories on the same topic. Those with a picture in bands of
- * three, the rest as rows, so no card shows an empty frame.
+ * Up to six stories on the same topic as a medium row: pictured stories as
+ * cards (a shelf when narrow), the rest as list rows.
  */
 function RelatedStories({stories}: {stories: DutchThread[]}) {
   const {t: l} = useLingui()
   const {contentLanguages} = useLanguagePrefs()
+  const themeName = useThemeName()
   const cards = stories
-    .map(story => toStoryCardModel(story, contentLanguages))
+    .map(story => toStoryCardModel(story, contentLanguages, themeName))
     .filter((card): card is StoryCardModel => !!card)
   if (cards.length === 0) return null
-  const pictured = cards.filter(card => !!card.imageUrl)
-  const bands: StoryCardModel[][] = []
-  for (let i = 0; i < pictured.length; i += 3) {
-    bands.push(pictured.slice(i, i + 3))
-  }
-  const rows = cards.filter(card => !card.imageUrl)
   return (
-    <View testID="storyRelated" style={[a.gap_xl]}>
-      <StoryGroupHeading
-        title={l({
-          message: 'Related stories',
-          context: 'story page section: other stories on the same topic',
-        })}
-      />
-      {bands.map(band => (
-        <StoryBand key={band[0].key} cards={band} size="three" />
-      ))}
-      {rows.length > 0 && (
-        <View>
-          {rows.map(card => (
-            <RowStoryCard key={card.key} card={card} />
-          ))}
-        </View>
-      )}
-    </View>
+    <Section
+      testID="storyRelated"
+      title={l({
+        message: 'Related stories',
+        context: 'story page section: other stories on the same topic',
+      })}
+      titleSize="label"
+      layout="mediumRow"
+      items={cards}
+      keyExtractor={card => card.key}
+      hasPicture={card => !!card.imageUrl}
+      renderItem={renderStorySlot}
+    />
   )
 }
 

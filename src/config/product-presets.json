@@ -130,6 +130,12 @@
         "StoriesPreview": {
           "contentWidth": "wide"
         },
+        "SectionsPreview": {
+          "contentWidth": "wide"
+        },
+        "NewsComponentsPreview": {
+          "contentWidth": "wide"
+        },
         "StoriesGroup": {
           "contentWidth": "wide"
         },

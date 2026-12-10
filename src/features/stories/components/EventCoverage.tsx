@@ -3,93 +3,88 @@ import {View} from 'react-native'
 import {plural} from '@lingui/core/macro'
 import {Trans, useLingui} from '@lingui/react/macro'
 
-import {useGetTimeAgo} from '#/lib/hooks/useTimeAgo'
-import {atoms as a, useTheme, web} from '#/alf'
+import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
-import {Link} from '#/components/Link'
+import {LinkCard} from '#/components/news/LinkCard'
+import {LinkSource} from '#/components/news/LinkSource'
 import {Text} from '#/components/Typography'
-import {type DutchArticle, type DutchEvent} from '#/features/news/dutch/types'
-import {articleHref} from '../links'
-import {EVENT_ARTICLES_SHOWN, eventArticles} from '../storyPage'
+import {type DutchEvent} from '#/features/news/dutch/types'
+import {toLinkCardData} from '../card'
+import {
+  type CoverageFilter,
+  groupByOutlet,
+  matchesFilter,
+  type OutletGroup,
+} from '../coverage'
+import {eventArticles} from '../storyPage'
+import {ListPanel} from './StorySection'
 
-/** "Reuters · GB · EN · 2h": who, where, in what language, when. */
-function ArticleMeta({article}: {article: DutchArticle}) {
-  const t = useTheme()
-  const timeAgo = useGetTimeAgo()
-  const parts = [
-    article.outlet?.country?.toUpperCase(),
-    article.lang?.toUpperCase(),
-    timeAgo(article.publishedAt, Date.now()),
-  ].filter(Boolean)
-  return (
-    <Text
-      emoji
-      numberOfLines={1}
-      style={[a.text_xs, a.leading_snug, t.atoms.text_contrast_medium]}>
-      {article.outlet?.name && (
-        <Text
-          emoji
-          style={[
-            a.text_xs,
-            a.font_semi_bold,
-            t.atoms.text_contrast_high,
-            {letterSpacing: 0.6, textTransform: 'uppercase'},
-          ]}>
-          {article.outlet.name}
-        </Text>
-      )}
-      {article.outlet?.name ? ' · ' : ''}
-      {parts.join(' · ')}
-    </Text>
-  )
-}
+/** Outlets an event lists before "Show more". */
+const OUTLETS_SHOWN = 8
 
-/** One article: a link to its article page. */
-export function ArticleRow({article}: {article: DutchArticle}) {
-  const t = useTheme()
-  const title = article.title || article.uri
+/**
+ * An outlet that ran several pieces: its byline once, then each piece as its
+ * own list card without the byline. One article: a plain list card.
+ */
+function OutletGroupRows({group}: {group: OutletGroup}) {
+  if (group.articles.length === 1) {
+    return <LinkCard article={toLinkCardData(group.articles[0])} size="list" />
+  }
   return (
-    <Link
-      testID={`storyArticle-${article.uri}`}
-      to={articleHref(article.uri)}
-      label={title}
-      style={[a.flex_col, a.align_stretch, a.w_full, web({cursor: 'pointer'})]}>
-      <View
-        style={[a.py_md, a.gap_2xs, a.border_t, t.atoms.border_contrast_low]}>
-        <ArticleMeta article={article} />
-        <Text
-          emoji
-          numberOfLines={3}
-          style={[a.text_md, a.font_semi_bold, a.leading_snug, t.atoms.text]}>
-          {title}
-        </Text>
+    <View>
+      <View style={[a.px_lg, a.pt_md]}>
+        <LinkSource article={group.articles[0]} when={false} />
       </View>
-    </Link>
+      {group.articles.map(article => (
+        <LinkCard
+          key={article.uri}
+          article={toLinkCardData(article)}
+          size="list"
+          source={false}
+        />
+      ))}
+    </View>
   )
 }
 
 /**
- * One event of a story: its headline, day and counts, then its articles,
- * the first ten until "Show more".
+ * One event of a story: its day and counts, its main article as a large
+ * link card (medium on phones), then the other outlets in a list panel,
+ * each once, the first eight until "Show more". With a filter, only the matching articles; nothing
+ * when none match.
  */
-export function EventCoverage({event}: {event: DutchEvent}) {
+export function EventCoverage({
+  event,
+  filter = null,
+}: {
+  event: DutchEvent
+  filter?: CoverageFilter | null
+}) {
   const t = useTheme()
   const {t: l, i18n} = useLingui()
+  const {gtMobile} = useBreakpoints()
   const [expanded, setExpanded] = useState(false)
-  const articles = eventArticles(event)
-  const shown = expanded ? articles : articles.slice(0, EVENT_ARTICLES_SHOWN)
-  const headline = event.headline || event.lead?.title
-  const articleCount = event.counts?.articles ?? articles.length
-  const outletCount =
-    event.counts?.outlets ??
-    new Set(articles.map(article => article.outlet?.slug)).size
+  const articles = eventArticles(event).filter(article =>
+    matchesFilter(article, filter),
+  )
+  if (articles.length === 0) return null
+  const [lead, ...rest] = articles
+  const groups = groupByOutlet(rest)
+  const shown = expanded ? groups : groups.slice(0, OUTLETS_SHOWN)
+  const articleCount = filter
+    ? articles.length
+    : (event.counts?.articles ?? articles.length)
+  const outletCount = filter
+    ? groupByOutlet(articles).length
+    : (event.counts?.outlets ?? groupByOutlet(articles).length)
   const day = i18n.date(new Date(`${event.day}T12:00:00Z`), {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
   })
+  const headline = event.headline || lead.title
   return (
-    <View testID={`storyEvent-${event.key}`} style={[a.gap_sm]}>
+    <View testID={`storyEvent-${event.key}`} style={[a.gap_md]}>
       <View style={[a.gap_2xs]}>
         <Text
           style={[a.text_sm, a.font_semi_bold, t.atoms.text_contrast_medium]}>
@@ -99,22 +94,28 @@ export function EventCoverage({event}: {event: DutchEvent}) {
           {' · '}
           {l`${plural(outletCount, {one: '# outlet', other: '# outlets'})}`}
         </Text>
-        {headline && (
+        {headline && headline !== lead.title && (
           <Text
             emoji
-            style={[a.text_xl, a.font_bold, a.leading_snug, t.atoms.text]}>
+            style={[a.text_lg, a.font_bold, a.leading_snug, t.atoms.text]}>
             {headline}
           </Text>
         )}
       </View>
-      <View>
-        {shown.map(article => (
-          <ArticleRow key={article.uri} article={article} />
-        ))}
-      </View>
-      {!expanded && articles.length > EVENT_ARTICLES_SHOWN && (
+      <LinkCard
+        article={toLinkCardData(lead)}
+        size={gtMobile ? 'large' : 'medium'}
+      />
+      {shown.length > 0 && (
+        <ListPanel>
+          {shown.map(group => (
+            <OutletGroupRows key={group.key} group={group} />
+          ))}
+        </ListPanel>
+      )}
+      {!expanded && groups.length > OUTLETS_SHOWN && (
         <Button
-          label={l`Show all ${articles.length} articles`}
+          label={l`Show all ${groups.length} outlets`}
           color="secondary"
           size="small"
           style={[a.self_start]}

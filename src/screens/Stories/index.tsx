@@ -6,9 +6,9 @@ import {useLanguagePrefs} from '#/state/preferences/languages'
 import {List} from '#/view/com/util/List'
 import {atoms as a} from '#/alf'
 import * as Layout from '#/components/Layout'
-import {useDutchThemesQuery} from '#/features/news/dutch/queries'
+import {useNewsSurfaces} from '#/components/news/section'
+import {useDutchThemesQuery, useThemeName} from '#/features/news/dutch/queries'
 import {type DutchThread} from '#/features/news/dutch/types'
-import {StoriesWidth} from '#/features/stories/components/StoriesWidth'
 import {buildStoryGroups} from '#/features/stories/groups'
 import {
   useStoriesFirstPageQueries,
@@ -35,6 +35,8 @@ export function StoriesScreen() {
     context: 'news app navigation: the big news stories',
   })
   useSetTitle(title)
+  const surfaces = useNewsSurfaces()
+  const themeName = useThemeName()
   const {contentLanguages} = useLanguagePrefs()
 
   const biggest = useStoriesQuery({sort: 'burst'})
@@ -69,7 +71,11 @@ export function StoriesScreen() {
         })),
   })
 
-  const items: StoriesListItem[] = storyGroupItems(groups, contentLanguages)
+  const items: StoriesListItem[] = storyGroupItems(
+    groups,
+    contentLanguages,
+    themeName,
+  )
   if (biggest.isError && !biggest.data) {
     items.push({type: 'error', key: 'error', error: biggest.error})
   } else if (complete && !biggest.hasNextPage) {
@@ -103,15 +109,14 @@ export function StoriesScreen() {
         data={items}
         keyExtractor={(item: StoriesListItem) => item.key}
         renderItem={({item}: {item: StoriesListItem}) => (
-          <StoriesWidth>
-            <StoriesItem item={item} onRetry={() => void biggest.refetch()} />
-          </StoriesWidth>
+          <StoriesItem item={item} onRetry={() => void biggest.refetch()} />
         )}
         refreshing={biggest.isRefetching && !biggest.isFetchingNextPage}
         onRefresh={() => void biggest.refetch()}
         onEndReached={onEndReached}
         onEndReachedThreshold={2}
-        contentContainerStyle={[a.pt_lg, a.pb_5xl]}
+        style={[{backgroundColor: surfaces.page}]}
+        contentContainerStyle={[a.pt_xl, a.pb_5xl]}
         desktopFixedHeight
         sideBorders={false}
       />

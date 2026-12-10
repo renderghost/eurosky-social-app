@@ -12,7 +12,14 @@ import {
 
 const HOUR = 60 * 60 * 1000
 
-function gradient(from: string, to: string) {
+/** The preview outlets' Bluesky accounts; Reuters matches its sample posts. */
+export function previewOutletDid(slug: string) {
+  return slug === 'reuters'
+    ? 'did:plc:dddddddddddddddddddddddd'
+    : `did:plc:preview${slug}`
+}
+
+export function gradient(from: string, to: string) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/></svg>`
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
@@ -53,7 +60,12 @@ function article(
     summary: null,
     imageUrl,
     publishedAt: new Date(Date.now() - hoursAgo * HOUR).toISOString(),
-    outlet: {slug: outlet, did: null, name: o.name, country: o.country},
+    outlet: {
+      slug: outlet,
+      did: previewOutletDid(outlet),
+      name: o.name,
+      country: o.country,
+    },
     siteUrl: null,
     province: null,
     lang: o.lang,
@@ -307,6 +319,30 @@ export const PREVIEW_MORE_STORIES: DutchThread[] = MORE_HEADLINES.map(
 const SUMMARY =
   'EU energy ministers agreed a joint gas purchasing scheme and a cap on wholesale prices after talks ran through the night, ending weeks of deadlock between northern and southern member states.'
 
+const EVENT_SUMMARY =
+  'Officials briefed reporters as the talks moved on, with ministers signalling where they could give ground and where they would hold firm.'
+
+/** Placeholder avatars for some outlets' Bluesky accounts; the rest show their initial. */
+export const PREVIEW_OUTLET_AVATARS: ReadonlyMap<string, string> = new Map(
+  (
+    [
+      ['reuters', '#e06c00'],
+      ['guardian', '#052962'],
+      ['lemonde', '#111111'],
+      ['spiegel', '#c4122f'],
+      ['nos', '#e5352b'],
+      ['politico', '#b31b1b'],
+    ] as const
+  ).map(([slug, colour]) => {
+    const letter = OUTLETS[slug].name.replace(/^(The|Le) /, '').charAt(0)
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="${colour}"/><text x="32" y="44" font-family="Georgia,serif" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">${letter}</text></svg>`
+    return [
+      previewOutletDid(slug),
+      `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`,
+    ]
+  }),
+)
+
 const EVENT_DAYS: [number, string, (keyof typeof OUTLETS)[], number][] = [
   [
     0,
@@ -347,17 +383,21 @@ function pageEvent(
 ): DutchEvent {
   const hours = daysAgo * 24 + 3
   const articles = outlets.map((outlet, i) => {
+    /* Some articles carry a picture, as real ones do; most do not. */
+    const picture =
+      i === 0 || i % 3 === 2 ? IMAGES[(index + i) % IMAGES.length] : null
     const a = article(
       outlet,
       i === 0 || outlet === 'reuters'
         ? headline
         : `${headline} (${OUTLETS[outlet].name})`,
       hours + i,
-      index === 0 && i === 0 ? IMAGES[1] : null,
+      picture,
     )
-    return index === 0 && outlet === 'reuters'
-      ? {...a, summary: SUMMARY, imageUrl: IMAGES[0]}
-      : a
+    if (index === 0 && outlet === 'reuters') {
+      return {...a, summary: SUMMARY, imageUrl: IMAGES[0]}
+    }
+    return i === 0 ? {...a, summary: EVENT_SUMMARY} : a
   })
   /* The latest event has more articles than it shows at first. */
   const extra =

@@ -1,15 +1,18 @@
 import {View} from 'react-native'
-import {Trans, useLingui} from '@lingui/react/macro'
+import {useLingui} from '@lingui/react/macro'
 
 import {atoms as a, useTheme} from '#/alf'
-import {ArrowRight_Stroke2_Corner0_Rounded as ArrowRight} from '#/components/icons/Arrow'
-import {Link} from '#/components/Link'
+import {
+  Section,
+  type SectionLayout,
+  type SectionTitleSize,
+  type Slot,
+} from '#/components/news/section'
+import {StoryCard} from '#/components/news/StoryCard'
 import {Text} from '#/components/Typography'
 import {useThemeName} from '#/features/news/dutch/queries'
-import {arrangeStoryBands} from '../bands'
 import {type StoryCardModel} from '../card'
 import {type StoryGroupId} from '../groups'
-import {HeroStoryCard, RowStoryCard, StoryBand} from './StoryCards'
 
 /** The address of a group's full list. */
 export function storyGroupHref(id: StoryGroupId) {
@@ -35,7 +38,10 @@ export function useStoryGroupTitle() {
           : themeName(id.slug)
 }
 
-/** A group's heading: a heavy rule, then its name. */
+/**
+ * A heading on a story or article page. No rule above it: space and
+ * alignment set sections apart.
+ */
 export function StoryGroupHeading({
   title,
   testID,
@@ -45,14 +51,7 @@ export function StoryGroupHeading({
 }) {
   const t = useTheme()
   return (
-    <View
-      testID={testID}
-      style={[
-        a.pt_md,
-        a.border_t,
-        t.atoms.border_contrast_high,
-        {borderTopWidth: 2},
-      ]}>
+    <View testID={testID} style={[a.pt_sm]}>
       <Text
         accessibilityRole="header"
         style={[a.text_xl, a.font_bold, a.leading_snug, t.atoms.text]}>
@@ -62,69 +61,75 @@ export function StoryGroupHeading({
   )
 }
 
-/**
- * The stories of a group: a hero, a band of two, a band of three, then rows,
- * placed by `arrangeStoryBands`. Any of them may be short.
- */
-export function StoryBands({cards}: {cards: StoryCardModel[]}) {
-  const {hero, two, three, rows} = arrangeStoryBands(cards)
-  if (!hero) return null
-  return (
-    <View style={[a.gap_2xl]}>
-      <HeroStoryCard card={hero} />
-      <StoryBand cards={two} size="two" />
-      <StoryBand cards={three} size="three" />
-      {rows.length > 0 && (
-        <View>
-          {rows.map(card => (
-            <RowStoryCard key={card.key} card={card} />
-          ))}
-        </View>
-      )}
-    </View>
-  )
+/** Where each group sits in the section system. */
+function groupLayout(
+  id: StoryGroupId,
+  themeIndex: number,
+): {layout: SectionLayout; titleSize: SectionTitleSize} {
+  switch (id.kind) {
+    case 'biggest':
+      return {layout: 'priority', titleSize: 'display'}
+    case 'discussed':
+      return {layout: 'ranked', titleSize: 'section'}
+    case 'theme':
+      return {
+        layout: themeIndex % 2 === 0 ? 'leadList' : 'priority',
+        titleSize: 'section',
+      }
+    case 'more':
+      return {layout: 'list', titleSize: 'section'}
+  }
 }
 
-/** One group of the Stories tab: heading, bands, and "More →". */
+/** A story in whatever slot its section gives it. */
+export function renderStorySlot(card: StoryCardModel, slot: Slot) {
+  return <StoryCard story={card} size={slot.size} accent={slot.accent} />
+}
+
+/** One group of the Stories tab: title, its stories laid out, and "More". */
 export function StoryGroupSection({
   id,
   cards,
+  themeIndex = 0,
   showHeading = true,
   showMore = true,
 }: {
   id: StoryGroupId
   cards: StoryCardModel[]
+  /** Theme groups alternate between two layouts down the page. */
+  themeIndex?: number
   /** More stories shows its heading once, above its first block. */
   showHeading?: boolean
   showMore?: boolean
 }) {
-  const t = useTheme()
   const {t: l} = useLingui()
   const title = useStoryGroupTitle()(id)
   const groupKey = id.kind === 'theme' ? `theme-${id.slug}` : id.kind
+  const {layout, titleSize} = groupLayout(id, themeIndex)
   return (
-    <View testID={`storyGroup-${groupKey}`} style={[a.gap_xl]}>
-      {showHeading && <StoryGroupHeading title={title} />}
-      <StoryBands cards={cards} />
-      {showMore && (
-        <Link
-          testID={`storyGroupMore-${groupKey}`}
-          to={storyGroupHref(id)}
-          label={l`More stories: ${title}`}
-          style={[a.self_start, a.flex_row, a.align_center, a.gap_xs]}>
-          <Text
-            style={[
-              a.text_sm,
-              a.font_semi_bold,
-              {color: t.palette.primary_500},
-            ]}>
-            <Trans context="link to a full list of a group of stories">
-              More
-            </Trans>
-          </Text>
-          <ArrowRight size="xs" style={{color: t.palette.primary_500}} />
-        </Link>
-      )}
-    </View>
+    <Section
+      testID={`storyGroup-${groupKey}`}
+      title={showHeading ? title : undefined}
+      titleSize={titleSize}
+      layout={layout}
+      items={cards}
+      keyExtractor={card => card.key}
+      hasPicture={card => !!card.imageUrl}
+      renderItem={renderStorySlot}
+      actions={
+        showMore
+          ? [
+              {
+                label: l`More stories: ${title}`,
+                text: l({
+                  message: 'More',
+                  context: 'button to a full list of a group of stories',
+                }),
+                to: storyGroupHref(id),
+              },
+            ]
+          : []
+      }
+    />
   )
 }

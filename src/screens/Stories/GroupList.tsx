@@ -7,17 +7,20 @@ import {useLanguagePrefs} from '#/state/preferences/languages'
 import {List} from '#/view/com/util/List'
 import {atoms as a, useTheme} from '#/alf'
 import * as Layout from '#/components/Layout'
+import {
+  Section,
+  SectionColumn,
+  useNewsSurfaces,
+} from '#/components/news/section'
+import {useThemeName} from '#/features/news/dutch/queries'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {
   StoriesCaughtUp,
   StoriesEmpty,
   StoriesError,
 } from '#/features/stories/components/StoriesMessage'
-import {StoriesWidth} from '#/features/stories/components/StoriesWidth'
-import {RowStoryCard} from '#/features/stories/components/StoryCards'
 import {
-  StoryBands,
-  StoryGroupHeading,
+  renderStorySlot,
   useStoryGroupTitle,
 } from '#/features/stories/components/StoryGroup'
 import {GROUP_SIZE, type StoryGroupId} from '#/features/stories/groups'
@@ -44,9 +47,8 @@ function groupFromParam(group: string): {
 }
 
 type Item =
-  | {type: 'heading'; key: string}
-  | {type: 'bands'; key: string; cards: StoryCardModel[]}
-  | {type: 'row'; key: string; card: StoryCardModel}
+  | {type: 'lead'; key: string; cards: StoryCardModel[]}
+  | {type: 'rows'; key: string; cards: StoryCardModel[]}
   | {type: 'loading'; key: string}
   | {type: 'caughtUp'; key: string}
   | {type: 'empty'; key: string}
@@ -61,20 +63,27 @@ export function StoriesGroupScreen({route}: Props) {
   const {id, query} = groupFromParam(route.params.group)
   const title = useStoryGroupTitle()(id)
   useSetTitle(title)
+  const surfaces = useNewsSurfaces()
+  const themeName = useThemeName()
   const {contentLanguages} = useLanguagePrefs()
   const stories = useStoriesQuery(query)
 
   const seen = new Set<string>()
   const cards = (stories.data?.pages.flatMap(page => page.threads) ?? [])
     .filter(story => !seen.has(story.key) && !!seen.add(story.key))
-    .map(story => toStoryCardModel(story, contentLanguages))
+    .map(story => toStoryCardModel(story, contentLanguages, themeName))
     .filter((card): card is StoryCardModel => !!card)
 
-  const items: Item[] = [{type: 'heading', key: 'heading'}]
+  const items: Item[] = []
   if (cards.length > 0) {
-    items.push({type: 'bands', key: 'bands', cards: cards.slice(0, GROUP_SIZE)})
-    for (const card of cards.slice(GROUP_SIZE)) {
-      items.push({type: 'row', key: card.key, card})
+    items.push({type: 'lead', key: 'lead', cards: cards.slice(0, GROUP_SIZE)})
+    /* Later stories as list rows, a panel per batch so loading more never reflows earlier ones. */
+    for (let i = GROUP_SIZE; i < cards.length; i += GROUP_SIZE) {
+      items.push({
+        type: 'rows',
+        key: cards[i].key,
+        cards: cards.slice(i, i + GROUP_SIZE),
+      })
     }
   }
   if (stories.isError && !stories.data) {
@@ -102,13 +111,13 @@ export function StoriesGroupScreen({route}: Props) {
         data={items}
         keyExtractor={(item: Item) => item.key}
         renderItem={({item}: {item: Item}) => (
-          <StoriesWidth>
+          <SectionColumn spaced={item.type === 'lead'}>
             <GroupListItem
               item={item}
               title={title}
               onRetry={() => void stories.refetch()}
             />
-          </StoriesWidth>
+          </SectionColumn>
         )}
         refreshing={stories.isRefetching && !stories.isFetchingNextPage}
         onRefresh={() => void stories.refetch()}
@@ -118,7 +127,8 @@ export function StoriesGroupScreen({route}: Props) {
           }
         }}
         onEndReachedThreshold={2}
-        contentContainerStyle={[a.pt_lg, a.pb_5xl]}
+        style={[{backgroundColor: surfaces.page}]}
+        contentContainerStyle={[a.pt_xl, a.pb_5xl]}
         desktopFixedHeight
         sideBorders={false}
       />
@@ -137,20 +147,30 @@ function GroupListItem({
 }) {
   const t = useTheme()
   switch (item.type) {
-    case 'heading':
+    case 'lead':
       return (
-        <View style={[a.pb_xl]}>
-          <StoryGroupHeading title={title} />
+        <Section
+          title={title}
+          titleSize="display"
+          layout="priority"
+          items={item.cards}
+          keyExtractor={card => card.key}
+          hasPicture={card => !!card.imageUrl}
+          renderItem={renderStorySlot}
+        />
+      )
+    case 'rows':
+      return (
+        <View style={[a.pb_lg]}>
+          <Section
+            layout="list"
+            items={item.cards}
+            keyExtractor={card => card.key}
+            hasPicture={card => !!card.imageUrl}
+            renderItem={renderStorySlot}
+          />
         </View>
       )
-    case 'bands':
-      return (
-        <View style={[a.pb_2xl]}>
-          <StoryBands cards={item.cards} />
-        </View>
-      )
-    case 'row':
-      return <RowStoryCard card={item.card} />
     case 'loading':
       return (
         <View style={[a.py_2xl, a.align_center]}>

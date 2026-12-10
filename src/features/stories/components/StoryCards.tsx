@@ -212,7 +212,7 @@ export function HeroStoryCard({card}: {card: StoryCardModel}) {
                       t.atoms.text_contrast_medium,
                       {letterSpacing: 0.6, textTransform: 'uppercase'},
                     ]}>
-                    {sibling.outlet}
+                    {sibling.outlet?.name}
                   </Text>
                   <Text
                     emoji

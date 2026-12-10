@@ -8,6 +8,7 @@ import {useSetTitle} from '#/lib/hooks/useSetTitle'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {atoms as a} from '#/alf'
 import * as Layout from '#/components/Layout'
+import {useNewsSurfaces} from '#/components/news/surfaces'
 import {ShareButton} from '#/features/stories/components/ShareButton'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {StoriesWidth} from '#/features/stories/components/StoriesWidth'
@@ -15,7 +16,7 @@ import {
   StoryConversation,
   StoryVideos,
 } from '#/features/stories/components/StoryConversation'
-import {linkedPostUris} from '#/features/stories/conversation'
+import {linkedPostUris, publisherDids} from '#/features/stories/conversation'
 import {isNewsNotFoundError} from '#/features/stories/errors'
 import {storyHref} from '#/features/stories/links'
 import {
@@ -24,6 +25,7 @@ import {
   useStoryQuery,
 } from '#/features/stories/queries'
 import {isArchivedStory} from '#/features/stories/story'
+import {eventArticles} from '#/features/stories/storyPage'
 import {ArchivedStoryBody, StoryBody, StoryNotFound} from './StoryBody'
 
 type Props = NativeStackScreenProps<CommonNavigatorParams, 'Story'>
@@ -60,8 +62,12 @@ export function StoryScreen({route, navigation}: Props) {
     navigation.setParams({key: successor})
   }, [data, successor, key, navigation, queryClient])
 
+  const surfaces = useNewsSurfaces()
   return (
-    <Layout.Screen testID="storyScreen">
+    <Layout.Screen
+      testID="storyScreen"
+      noCenterBorders
+      style={{backgroundColor: surfaces.page}}>
       <Layout.Header.Outer>
         <Layout.Header.BackButton />
         <Layout.Header.Content>
@@ -94,6 +100,9 @@ export function StoryScreen({route, navigation}: Props) {
                 aside={
                   <StoryConversation
                     uris={linkedPostUris(thread.events)}
+                    publishers={publisherDids(
+                      thread.events.flatMap(eventArticles),
+                    )}
                     header={
                       <ShareButton
                         kind="story"
