@@ -47,6 +47,7 @@ export type CommonNavigatorParams = {
   Article: {url: string}
   /** Dev-only design preview of the Stories components. */
   StoriesPreview: undefined
+  SectionsPreview: undefined
   Publisher: {publisher: string}
   Shorts: {initialPostUri?: string} | undefined
   NewsExplore: undefined

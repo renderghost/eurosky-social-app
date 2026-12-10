@@ -159,6 +159,7 @@ import {Wizard} from '#/screens/StarterPack/Wizard'
 import {StoriesScreen} from '#/screens/Stories'
 import {StoriesGroupScreen} from '#/screens/Stories/GroupList'
 import {StoriesPreviewScreen} from '#/screens/Stories/Preview'
+import {SectionsPreviewScreen} from '#/screens/Stories/SectionsPreview'
 import {StoryScreen} from '#/screens/Story'
 import TopicScreen from '#/screens/Topic'
 import {VideoFeed} from '#/screens/VideoFeed'
@@ -318,6 +319,11 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
         name="StoriesPreview"
         getComponent={() => (__DEV__ ? StoriesPreviewScreen : NotFoundScreen)}
         options={{title: 'Stories preview'}}
+      />
+      <Stack.Screen
+        name="SectionsPreview"
+        getComponent={() => (__DEV__ ? SectionsPreviewScreen : NotFoundScreen)}
+        options={{title: 'Sections preview'}}
       />
       <Stack.Screen
         name="Shorts"

@@ -5,6 +5,7 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {useLanguagePrefs} from '#/state/preferences/languages'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
+import {Section, SectionBand} from '#/components/news/section'
 import {Text} from '#/components/Typography'
 import {
   type DutchArchivedThread,
@@ -13,8 +14,10 @@ import {
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {EventCoverage} from '#/features/stories/components/EventCoverage'
 import {OutletAvatarsProvider} from '#/features/stories/components/OutletLogo'
-import {RowStoryCard, StoryBand} from '#/features/stories/components/StoryCards'
-import {StoryGroupHeading} from '#/features/stories/components/StoryGroup'
+import {
+  renderStorySlot,
+  StoryGroupHeading,
+} from '#/features/stories/components/StoryGroup'
 import {
   StoryStats,
   useFilterName,
@@ -206,31 +209,21 @@ function RelatedStories({stories}: {stories: DutchThread[]}) {
     .map(story => toStoryCardModel(story, contentLanguages))
     .filter((card): card is StoryCardModel => !!card)
   if (cards.length === 0) return null
-  const pictured = cards.filter(card => !!card.imageUrl)
-  const bands: StoryCardModel[][] = []
-  for (let i = 0; i < pictured.length; i += 3) {
-    bands.push(pictured.slice(i, i + 3))
-  }
-  const rows = cards.filter(card => !card.imageUrl)
   return (
-    <View testID="storyRelated" style={[a.gap_xl]}>
-      <StoryGroupHeading
+    <SectionBand testID="storyRelated">
+      <Section
         title={l({
           message: 'Related stories',
           context: 'story page section: other stories on the same topic',
         })}
+        titleSize="label"
+        layout="mediumRow"
+        items={cards}
+        keyExtractor={card => card.key}
+        hasPicture={card => !!card.imageUrl}
+        renderItem={renderStorySlot}
       />
-      {bands.map(band => (
-        <StoryBand key={band[0].key} cards={band} size="three" />
-      ))}
-      {rows.length > 0 && (
-        <View>
-          {rows.map(card => (
-            <RowStoryCard key={card.key} card={card} />
-          ))}
-        </View>
-      )}
-    </View>
+    </SectionBand>
   )
 }
 
