@@ -13,6 +13,18 @@ export type Publisher = {
   did: string
   /** ISO 639-1, where the registry knows it. */
   language?: string
+  /** ISO 3166-1 alpha-2, lower case (`gb` for the UK), where known. */
+  country?: string
+  /**
+   * What kind of outlet it is, as the news service describes it in free text:
+   * public broadcaster, national daily, regional, specialist...
+   */
+  kind?: string
+  /**
+   * What it covers now: theme slug to the number of current stories it ran
+   * an article in. Themes it covered none of are absent.
+   */
+  themes?: Readonly<Record<string, number>>
 }
 
 export type PublisherRegistry = {

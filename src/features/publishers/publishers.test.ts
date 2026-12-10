@@ -67,8 +67,19 @@ it('keeps only outlets with an account, as their own account alone', () => {
       domain: 'liberation.fr',
       did: 'did:plc:liberation',
       language: 'fr',
+      country: 'fr',
     },
   ])
+})
+it('carries the kind of outlet and what it covers, when the service has them', () => {
+  const [publisher] = publishersFromOutlets([
+    {...outlet, kind: '  national daily ', themes: {climate: 3}},
+  ])
+  expect(publisher.kind).toBe('national daily')
+  expect(publisher.themes).toEqual({climate: 3})
+  expect(
+    publishersFromOutlets([{...outlet, kind: ' '}])[0].kind,
+  ).toBeUndefined()
 })
 it('skips a slug listed twice and a malformed DID', () => {
   expect(

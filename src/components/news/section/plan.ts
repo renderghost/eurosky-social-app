@@ -12,6 +12,9 @@
 /** The sizes a card is asked to render at. */
 export type SlotSize = 'large' | 'medium' | 'small' | 'list'
 
+/** The sizes of a cover card, such as a publication's, one size a section. */
+export type CoverSize = 'small' | 'medium' | 'large'
+
 /** What a card is told about the slot it fills. */
 export type Slot = {
   size: SlotSize
@@ -40,6 +43,13 @@ export type SectionLayout =
   | 'single'
   /** One small card, then list rows: a column of a topic grid. */
   | 'column'
+  /**
+   * Cover cards of one size in a row of up to five; a sideways shelf when
+   * there are more than fit at a readable width.
+   */
+  | 'coverRow'
+  /** Cover cards of one size in rows of up to five; every item shown. */
+  | 'coverGrid'
 
 /** The section's own width class, not the screen's. */
 export type WidthClass = 'phone' | 'tablet' | 'desktop' | 'wide'
@@ -62,6 +72,19 @@ export const SPACING: Record<
   wide: {pagePadding: 32, gap: 20, sectionGap: 64},
 }
 
+/** The narrowest a cover card of each size gets in a row or grid. */
+export const COVER_MIN_WIDTH: Record<CoverSize, number> = {
+  small: 112,
+  medium: 160,
+  large: 260,
+}
+
+/** No more than this many covers sit side by side, however wide the page. */
+export const MAX_COVER_COLUMNS = 5
+
+/** How much of the next cover peeks into a shelf of covers. */
+const COVER_PEEK = 0.3
+
 /** Below this, a small card is too narrow to read; rows become shelves. */
 export const MIN_SMALL_WIDTH = 170
 
@@ -76,9 +99,14 @@ export type Block =
   | {type: 'large'; index: number}
   | {
       type: 'grid'
-      size: 'medium' | 'small'
+      size: 'medium' | 'small' | 'large'
       columns: number
       indices: number[]
+      /**
+       * A short last row keeps its cards at the width of a full one rather
+       * than stretching them.
+       */
+      fill?: boolean
     }
   | {
       /**
@@ -93,10 +121,12 @@ export type Block =
   | {type: 'rows'; columns: number; indices: number[]; ranked: boolean}
   | {
       type: 'shelf'
-      size: 'medium' | 'small'
+      size: 'medium' | 'small' | 'large'
       /** Cards visible at once, including the peeking fraction. */
       perView: number
       indices: number[]
+      /** Every card's width, where the layout sets it rather than `perView`. */
+      itemWidth?: number
     }
 
 type PlanInput = {
@@ -105,6 +135,8 @@ type PlanInput = {
   width: number
   /** One entry per item, in importance order. */
   hasPicture: readonly boolean[]
+  /** The card size of a cover layout. Medium unless given. */
+  coverSize?: CoverSize
 }
 
 const range = (from: number, to: number) =>
@@ -140,7 +172,12 @@ function listColumns(widthClass: WidthClass) {
 }
 
 /** Plans a section's blocks for its width. Every item appears exactly once. */
-export function planSection({layout, width, hasPicture}: PlanInput): Block[] {
+export function planSection({
+  layout,
+  width,
+  hasPicture,
+  coverSize = 'medium',
+}: PlanInput): Block[] {
   const count = hasPicture.length
   if (count === 0) return []
   const widthClass = widthClassFor(width)
@@ -264,6 +301,36 @@ export function planSection({layout, width, hasPicture}: PlanInput): Block[] {
         widthClass === 'wide' ? 3 : widthClass === 'desktop' ? 2 : 1,
       )
 
+    case 'coverRow': {
+      const columns = coverColumns(width, gap, coverSize)
+      if (count <= columns) {
+        return [
+          {type: 'grid', size: coverSize, columns, indices: all, fill: true},
+        ]
+      }
+      const perView = columns + COVER_PEEK
+      return [
+        {
+          type: 'shelf',
+          size: coverSize,
+          perView,
+          indices: all,
+          itemWidth: (width - gap * columns) / perView,
+        },
+      ]
+    }
+
+    case 'coverGrid':
+      return [
+        {
+          type: 'grid',
+          size: coverSize,
+          columns: coverColumns(width, gap, coverSize),
+          indices: all,
+          fill: true,
+        },
+      ]
+
     case 'column': {
       const first = all.find(i => hasPicture[i])
       if (first === undefined) return rows(all, 1)
@@ -276,6 +343,15 @@ export function planSection({layout, width, hasPicture}: PlanInput): Block[] {
       ]
     }
   }
+}
+
+/**
+ * How many covers of a size fit side by side at their minimum width, from one
+ * up to five.
+ */
+export function coverColumns(width: number, gap: number, size: CoverSize) {
+  const fit = Math.floor((width + gap) / (COVER_MIN_WIDTH[size] + gap))
+  return Math.max(1, Math.min(MAX_COVER_COLUMNS, fit))
 }
 
 /**

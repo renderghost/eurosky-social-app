@@ -1,5 +1,10 @@
 export {useNewsSurfaces} from '../surfaces'
-export {type SectionLayout, type Slot, type SlotSize} from './plan'
+export {
+  type CoverSize,
+  type SectionLayout,
+  type Slot,
+  type SlotSize,
+} from './plan'
 export {
   Section,
   type SectionAction,

@@ -27,6 +27,7 @@ import {Text} from '#/components/Typography'
 import {useNewsSurfaces} from '../surfaces'
 import {
   type Block,
+  type CoverSize,
   planSection,
   type SectionLayout,
   shelfItemWidth,
@@ -195,6 +196,7 @@ export function Section<T>({
   accentIndex,
   actions = [],
   shelfWidthScale,
+  coverSize,
   testID,
 }: {
   title?: string
@@ -214,6 +216,8 @@ export function Section<T>({
    * vertical short beside 16:9 videos. Defaults to 1.
    */
   shelfWidthScale?: (item: T) => number
+  /** The one card size of a cover layout (`coverRow`, `coverGrid`). */
+  coverSize?: CoverSize
   testID?: string
 }) {
   const window = useWindowDimensions()
@@ -224,7 +228,12 @@ export function Section<T>({
   if (items.length === 0) return null
   const widthClass = widthClassFor(width)
   const {gap} = SPACING[widthClass]
-  const blocks = planSection({layout, width, hasPicture: items.map(hasPicture)})
+  const blocks = planSection({
+    layout,
+    width,
+    hasPicture: items.map(hasPicture),
+    coverSize,
+  })
   const hasShelf = blocks.some(block => block.type === 'shelf')
   const wideEnough = widthClass === 'desktop' || widthClass === 'wide'
   const slotFor = (index: number, size: Slot['size'], rank?: number): Slot => ({
@@ -292,7 +301,10 @@ function BlockView({
   gap: number
   cell: (index: number, size: Slot['size']) => React.ReactNode
   renderRow: (index: number, rank?: number) => React.ReactNode
-  renderShelfItem: (index: number, size: 'medium' | 'small') => React.ReactNode
+  renderShelfItem: (
+    index: number,
+    size: 'medium' | 'small' | 'large',
+  ) => React.ReactNode
   keyFor: (index: number) => string
   shelfRef: React.RefObject<ShelfHandle | null>
   shelfScale: (index: number) => number
@@ -308,6 +320,10 @@ function BlockView({
               key={keyFor(row[0])}
               style={[a.flex_row, a.align_stretch, {gap}]}>
               {row.map(index => cell(index, block.size))}
+              {block.fill &&
+                Array.from({length: block.columns - row.length}, (_, i) => (
+                  <View key={`space-${i}`} style={[a.flex_1]} />
+                ))}
             </View>
           ))}
         </View>
@@ -363,10 +379,12 @@ function BlockView({
         <Shelf
           ref={shelfRef}
           widths={block.indices.map(index =>
-            Math.max(
-              MIN_SCALED_SHELF_WIDTH,
-              shelfItemWidth(width, block.perView, gap) * shelfScale(index),
-            ),
+            block.itemWidth !== undefined
+              ? block.itemWidth
+              : Math.max(
+                  MIN_SCALED_SHELF_WIDTH,
+                  shelfItemWidth(width, block.perView, gap) * shelfScale(index),
+                ),
           )}
           gap={gap}>
           {block.indices.map(index => (

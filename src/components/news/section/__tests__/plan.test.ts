@@ -255,3 +255,42 @@ describe('shelfItemWidth', () => {
     expect(shelfItemWidth(300, 6, 12)).toBe(160)
   })
 })
+
+describe('cover layouts', () => {
+  const run = (
+    layout: 'coverRow' | 'coverGrid',
+    n: number,
+    width: number,
+    coverSize: 'small' | 'medium' | 'large',
+  ) =>
+    planSection({
+      layout,
+      width,
+      hasPicture: pics(n),
+      coverSize,
+    })
+
+  it('keeps one size and never more than five in a row', () => {
+    for (const size of ['small', 'medium', 'large'] as const) {
+      const blocks = run('coverGrid', 12, WIDE, size)
+      expect(blocks).toHaveLength(1)
+      const [block] = blocks
+      expect(block.type).toBe('grid')
+      if (block.type !== 'grid') return
+      expect(block.size).toBe(size)
+      expect(block.columns).toBeLessThanOrEqual(5)
+      expect(block.fill).toBe(true)
+      expect(placed(blocks)).toHaveLength(12)
+    }
+  })
+
+  it('shows a row when everyone fits, and a shelf that peeks when not', () => {
+    expect(run('coverRow', 3, DESKTOP, 'medium')[0].type).toBe('grid')
+    const [shelf] = run('coverRow', 12, PHONE, 'medium')
+    expect(shelf.type).toBe('shelf')
+    if (shelf.type !== 'shelf') return
+    expect(shelf.size).toBe('medium')
+    expect(shelf.perView % 1).toBeCloseTo(0.3)
+    expect(shelf.itemWidth).toBeGreaterThan(0)
+  })
+})
