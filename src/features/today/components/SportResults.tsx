@@ -3,6 +3,7 @@ import {View} from 'react-native'
 import {atoms as a, useTheme} from '#/alf'
 import {SectionListPanel, useNewsSurfaces} from '#/components/news/section'
 import {Text} from '#/components/Typography'
+// HOOK(sport, EUR-775): swap the sample type for the sport-results type.
 import {type SampleResult} from '../sample'
 
 /**

@@ -59,6 +59,12 @@ import {
   SHOW_TODAY_SAMPLES,
 } from '#/features/today/sample'
 
+/*
+ * HOOK(onboarding, EUR-777): hardcoded place. Replace with the reader's saved
+ * country (and city, for weather) from onboarding and account preferences
+ * (EUR-786, saved to the account by EUR-787). PlaceMenu below should then edit
+ * that preference rather than local state.
+ */
 /** The reader's country until onboarding asks (EUR-777): Germany, for Berlin. */
 const DEFAULT_COUNTRY = 'de'
 /** From this page width up, the weather sits in a sidebar. */
@@ -68,6 +74,12 @@ const SIDEBAR_WIDTH = 320
 const TODAY_MAX_WIDTH = 1180
 /** Videos in Watch. */
 const WATCH_SIZE = 8
+/*
+ * HOOK(onboarding, EUR-784): fake "Stories you follow" (a slice of Top stories,
+ * dev builds only). Replace with updates to the stories the reader follows
+ * (picked in onboarding EUR-784, managed in Following EUR-763), then drop this
+ * constant and the `followed:` slice passed to planTodayEdition.
+ */
 /** Stories past this point in Top stories stand in for followed ones. */
 const SAMPLE_FOLLOWED_FROM = 30
 
@@ -86,13 +98,32 @@ export function TodayScreen() {
   const [country, setCountry] = useState(DEFAULT_COUNTRY)
   const [now] = useState(() => new Date())
   const edition = editionAt(now)
+  /*
+   * HOOK(onboarding, EUR-781): news languages come from Bluesky's content-
+   * language setting. Switch to the news languages chosen in onboarding once
+   * they are stored.
+   */
   const {contentLanguages} = useLanguagePrefs()
   const themeName = useThemeName()
 
   const {currentAccount} = useSession()
   const profile = useProfileQuery({did: currentAccount?.did})
+  /*
+   * HOOK(onboarding, EUR-780): the greeting uses the first word of the Bluesky
+   * display name. Replace with the name given in "What should we call you?".
+   */
   const name = firstName(profile.data?.displayName)
 
+  /*
+   * HOOK(onboarding, EUR-782): topic sections are the themes with the most
+   * stories today, not the reader's. Replace topicSlugs with the topics chosen
+   * in onboarding and preferences (EUR-782, EUR-786).
+   */
+  /*
+   * HOOK(onboarding, EUR-783): trusted outlets are not applied anywhere yet.
+   * When they exist, narrow or boost these lists by them (`outlet=` on
+   * /api/threads, see features/today/queries.ts).
+   */
   const themesQuery = useDutchThemesQuery()
   const themes = themesQuery.themes
     .filter(theme => (theme.counts.stories ?? 0) > 0)
@@ -110,6 +141,12 @@ export function TodayScreen() {
   const lists: TodayListParams[] = [
     {sort: 'burst', days: 1, limit: 40},
     {sort: 'burst', country, days: 2, limit: 20},
+    /*
+     * HOOK(social, EUR-762): Most discussed uses the news service's `discussed`
+     * sort (posts it matched to the story's articles across Bluesky), not the
+     * reader's network. A version weighted by people the reader follows needs a
+     * social-signal source.
+     */
     {sort: 'discussed', days: 1, limit: 20},
     ...(sportSlug
       ? [{sort: 'burst' as const, theme: sportSlug, days: 2, limit: 12}]
@@ -134,6 +171,12 @@ export function TodayScreen() {
   const differentLists = rest.slice(topicSlugs.length)
 
   const opts = useModerationOpts()
+  /*
+   * HOOK(video, EUR-580): Watch reads video posts from publishers' Bluesky
+   * accounts because the news API does not mark articles as video. Source it
+   * from the API once it flags video (EUR-580 video feeds); playback is
+   * EUR-766.
+   */
   const videoFeed = usePostFeedQuery(publisherFeedDescriptor('videos'))
   const videos = articlesFromPublisherFeed(
     videoFeed.data?.pages.flatMap(page => page.slices) ?? [],
@@ -164,6 +207,14 @@ export function TodayScreen() {
 
   const card = (story: Parameters<typeof toStoryCardModel>[0]) =>
     toStoryCardModel(story, contentLanguages, themeName)
+  /*
+   * HOOK(social, EUR-762): fake "Anna and Jonas are discussing this" on fixed
+   * card positions. Replace with the people the reader follows who posted about
+   * each story: the story's linked posts (linkedPostUris) looked up with
+   * getPosts, keeping authors with viewer.following, as tierPosts does in
+   * features/stories/conversation.ts, or a service endpoint that returns this
+   * per story.
+   */
   /* Sample "discussing" lines on a few cards, counted down the page. */
   let position = 0
   const discussingFor = () => {
@@ -179,10 +230,18 @@ export function TodayScreen() {
       .map(c => ({card: c, discussing: discussingFor()}))
 
   const watch = videos.slice(0, WATCH_SIZE)
+  /*
+   * HOOK(podcasts, EUR-776): sample episodes. Replace with episodes from a
+   * podcast/audio source for the reader's languages and topics.
+   */
   const episodes = SHOW_TODAY_SAMPLES ? SAMPLE_EPISODES : []
 
   const withSidebar = pageWidth >= SIDEBAR_MIN_WIDTH
   const sectionGap = pageWidth < 600 ? 56 : pageWidth < 960 ? 80 : 96
+  /*
+   * HOOK(weather, EUR-774): sample Berlin weather. Replace with a forecast
+   * query for the reader's place (EUR-777); null hides the card.
+   */
   const weather = SHOW_TODAY_SAMPLES ? SAMPLE_WEATHER : null
 
   const title = (id: TodaySectionId) => {
@@ -308,6 +367,10 @@ export function TodayScreen() {
           node: (
             <View style={[{gap: 24}]}>
               <SectionHeading title={title(id)} />
+              {/*
+               * HOOK(sport, EUR-775): sample results. Replace with results for
+               * the reader's country and big international competitions.
+               */}
               {SHOW_TODAY_SAMPLES && (
                 <SportResults
                   groups={SAMPLE_RESULTS}

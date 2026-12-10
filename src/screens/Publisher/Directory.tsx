@@ -81,6 +81,10 @@ export function PublisherDirectoryScreen() {
   /* Native: a page was added and the list has not reported its new height. */
   const [adding, setAdding] = useState(false)
 
+  /*
+   * HOOK(outlets, EUR-797): every publisher profile is loaded just to read
+   * follower counts for ranking. Replace with counts from the news service.
+   */
   const {profiles, isError, refetch} = useProfilesBatchQueries({
     batches: registry.pending ? [] : publisherProfileBatches(registry),
   })
@@ -130,6 +134,11 @@ export function PublisherDirectoryScreen() {
     : exploreSections({
         publishers: matching,
         followers,
+        /*
+         * HOOK(onboarding, EUR-790): country and language come from the device.
+         * Use the reader's chosen countries, languages and topics (EUR-777,
+         * EUR-781, EUR-782).
+         */
         country: deviceLocales[0]?.regionCode ?? undefined,
         language: i18n.locale.split('-')[0],
         filtered: {
@@ -179,6 +188,10 @@ export function PublisherDirectoryScreen() {
           comment: 'Explore section: publishers writing in this language',
         })
       }
+      /*
+       * HOOK(outlets, EUR-798): the outlet type is shown as the API's raw
+       * English word. Replace with translated names from a fixed list.
+       */
       case 'kind':
         return group.kind.charAt(0).toLocaleUpperCase() + group.kind.slice(1)
       case 'theme': {

@@ -19,6 +19,10 @@ export function TodayStorySlot({
 }: {
   story: StoryCardData
   slot: Slot
+  /*
+   * HOOK(social, EUR-762): fed with sample names today; see the discussing HOOK
+   * in screens/TodayScreen.
+   */
   /** First names of people you follow who are discussing it. */
   discussing?: readonly string[]
 }) {

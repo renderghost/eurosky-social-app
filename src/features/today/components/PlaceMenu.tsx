@@ -9,6 +9,11 @@ import {useNewsSurfaces} from '#/components/news/section'
 import {Text} from '#/components/Typography'
 import {regionName} from '#/features/stories/components/StoryStats'
 
+/*
+ * HOOK(onboarding, EUR-777): fixed list, and the pick is not saved. Replace
+ * with the countries the news service covers (for example from /api/outlets)
+ * and save the choice to account preferences (EUR-786, EUR-787).
+ */
 /** Countries the reader can pick until onboarding asks (EUR-777). */
 export const TODAY_COUNTRIES = [
   'at',

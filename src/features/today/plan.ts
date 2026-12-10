@@ -14,6 +14,10 @@ export const TODAY_SECTION_SIZES = {
   different: 1,
 } as const
 
+/*
+ * HOOK(onboarding, EUR-782): when the reader has chosen topics, show those
+ * instead of this many busiest themes.
+ */
 /** Topic sections an edition shows until the reader chooses their own. */
 export const TODAY_TOPIC_COUNT = 3
 

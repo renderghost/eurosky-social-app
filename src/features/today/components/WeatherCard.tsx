@@ -5,6 +5,7 @@ import {useLingui} from '@lingui/react/macro'
 import {atoms as a, useTheme} from '#/alf'
 import {useNewsSurfaces} from '#/components/news/section'
 import {Text} from '#/components/Typography'
+// HOOK(weather, EUR-774): swap the sample type for the weather client's type.
 import {type SampleWeather, type WeatherCondition} from '../sample'
 
 /**

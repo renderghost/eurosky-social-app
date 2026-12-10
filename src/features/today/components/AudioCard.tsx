@@ -6,6 +6,10 @@ import {MusicNote_Stroke2_Corner0_Rounded as AudioIcon} from '#/components/icons
 import {Play_Filled_Corner2_Rounded as PlayIcon} from '#/components/icons/Play'
 import {CardSurface} from '#/components/news/CardSurface'
 import {Text} from '#/components/Typography'
+/*
+ * HOOK(podcasts, EUR-776): swap the sample type for the episode type; a press
+ * should open the episode or a player, not a search.
+ */
 import {type SampleEpisode} from '../sample'
 
 /**

@@ -70,6 +70,12 @@ export type ConversationTiers<T> = {
   publishers: T[]
 }
 
+/*
+ * HOOK(social, EUR-758): the People you follow tier only sees posts the news
+ * service linked to the coverage. Catching every post by people the reader
+ * follows needs a search of their posts for the articles' links, or a service
+ * endpoint.
+ */
 /**
  * Splits looked-up posts into the conversation's tiers, keeping their order
  * within each. Someone the reader follows counts as following even when they
@@ -118,6 +124,11 @@ function videoOf(post: Pick<app.bsky.feed.defs.PostView, 'embed'>) {
 /** Longest a video card's title runs before it is cut, in characters. */
 const VIDEO_TITLE_MAX = 140
 
+/*
+ * HOOK(video, EUR-766): never sets durationSeconds (Bluesky does not report it)
+ * and never yields kind 'live'. Fill both when a video source provides them;
+ * full-screen playback is EUR-766.
+ */
 /**
  * A post with a video as a video card: the post's text as its title, the
  * author as its channel, and taller-than-wide videos as shorts. Leads to the

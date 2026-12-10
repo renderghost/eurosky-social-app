@@ -37,9 +37,18 @@ export function StoriesScreen() {
   useSetTitle(title)
   const surfaces = useNewsSurfaces()
   const themeName = useThemeName()
+  /*
+   * HOOK(onboarding, EUR-781): Bluesky content languages stand in for the
+   * reader's news languages.
+   */
   const {contentLanguages} = useLanguagePrefs()
 
   const biggest = useStoriesQuery({sort: 'burst'})
+  /*
+   * HOOK(onboarding, EUR-782): theme groups are ordered by story count. Put the
+   * reader's chosen topics first once they exist; trusted outlets (EUR-783) are
+   * not applied yet.
+   */
   const themesQuery = useDutchThemesQuery()
   const themes = themesQuery.themes
     .filter(theme => (theme.counts.stories ?? 0) > 0)
@@ -47,6 +56,10 @@ export function StoriesScreen() {
   const [themesWanted, setThemesWanted] = useState(THEMES_PER_STEP)
   const [discussed, ...themePages] = useStoriesFirstPageQueries({
     lists: [
+      /*
+       * HOOK(social, EUR-762): the service's `discussed` sort, not the reader's
+       * network; see the HOOK in screens/TodayScreen.
+       */
       {sort: 'discussed', days: 2},
       ...themes
         .slice(0, themesWanted)

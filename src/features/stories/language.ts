@@ -25,6 +25,10 @@ function candidates(story: Pick<DutchThread, 'lead' | 'events'>) {
   return articles
 }
 
+/*
+ * HOOK(onboarding, EUR-781): every caller passes Bluesky's content languages.
+ * Pass the news languages chosen in onboarding once stored.
+ */
 /**
  * The article a reader sees a story by: the first titled article in the first
  * of their content languages that has one, else the story's lead. Its image,

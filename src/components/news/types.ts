@@ -56,6 +56,11 @@ export type LinkCardData = {
   publishedAt?: string | null
 }
 
+/*
+ * HOOK(live): nothing produces kind 'live' or `viewers` yet; VideoCard draws
+ * them only in the dev component sheet. Needs a live-stream or live-coverage
+ * source.
+ */
 /** A video, a short (vertical) video or a live stream. */
 export type VideoCardData = {
   key: string
