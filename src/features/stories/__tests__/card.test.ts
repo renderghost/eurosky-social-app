@@ -1,4 +1,4 @@
-import {toStoryCardModel} from '../card'
+import {toLinkCardData, toStoryCardModel} from '../card'
 import {article, event, story} from './fixtures'
 
 const outlet = (slug: string, name = slug.toUpperCase()) => ({
@@ -60,6 +60,20 @@ describe('toStoryCardModel', () => {
     expect(card.moreOutlets).toBe(9)
   })
 
+  it('links to the story page and carries the headline outlet', () => {
+    const card = toStoryCardModel(s, ['en'])!
+    expect(card.href).toBe('/stories/k')
+    expect(card.outlet?.name).toBe('Reuters')
+  })
+
+  it('names the theme through the given lookup', () => {
+    const themed = story({...s, theme: 'crime-law-and-justice'})
+    expect(toStoryCardModel(themed, ['en'], () => 'Crime')!.theme).toBe('Crime')
+    expect(toStoryCardModel(themed, ['en'])!.theme).toBe(
+      'Crime-law-and-justice',
+    )
+  })
+
   it('counts outlets, countries and mentions from the story', () => {
     const card = toStoryCardModel(s, ['en'])!
     expect(card).toMatchObject({outlets: 12, countries: 3, mentions: 30})
@@ -67,8 +81,16 @@ describe('toStoryCardModel', () => {
 
   it('offers two other outlets’ headlines, one per outlet', () => {
     expect(toStoryCardModel(s, ['en'])!.siblings).toEqual([
-      {outlet: 'Le Figaro', title: 'Le titre', uri: 'https://lefigaro/1'},
-      {outlet: 'SPIEGEL', title: 'Der Titel', uri: 'https://spiegel/1'},
+      {
+        outlet: outlet('figaro', 'Le Figaro'),
+        title: 'Le titre',
+        uri: 'https://lefigaro/1',
+      },
+      {
+        outlet: outlet('spiegel', 'SPIEGEL'),
+        title: 'Der Titel',
+        uri: 'https://spiegel/1',
+      },
     ])
   })
 
@@ -84,5 +106,19 @@ describe('toStoryCardModel', () => {
     expect(
       toStoryCardModel(story({headline: null, lead: null, events: []}), ['en']),
     ).toBeNull()
+  })
+})
+
+describe('toLinkCardData', () => {
+  it('maps an article to the in-app article page', () => {
+    const link = toLinkCardData(
+      article({uri: 'https://x/1', title: 'T', outlet: outlet('x', 'X')}),
+    )!
+    expect(link.href).toBe('/article?url=https%3A%2F%2Fx%2F1')
+    expect(link.outlet?.name).toBe('X')
+  })
+
+  it('leaves out an untitled article', () => {
+    expect(toLinkCardData(article({title: null}))).toBeNull()
   })
 })

@@ -9,12 +9,12 @@ import {
 } from '#/screens/Story/StoryBody'
 import {atoms as a, useTheme} from '#/alf'
 import * as Layout from '#/components/Layout'
+import {OutletAvatarsPreviewProvider} from '#/components/news/OutletLogo'
 import {Text} from '#/components/Typography'
 import {DutchApiError} from '#/features/news/dutch/errors'
 import {toArticlePage} from '#/features/stories/articlePage'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {EventCoverage} from '#/features/stories/components/EventCoverage'
-import {OutletAvatarsPreviewProvider} from '#/features/stories/components/OutletLogo'
 import {ShareButton} from '#/features/stories/components/ShareButton'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {

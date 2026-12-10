@@ -4,26 +4,25 @@ import {useLingui} from '@lingui/react/macro'
 
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Text} from '#/components/Typography'
-import {useThemeName} from '#/features/news/dutch/queries'
-import {type StoryTopLine as StoryTopLineModel} from '../storyPage'
+import {type StoryHeaderData} from './types'
 
 /**
- * The top of the story page: headline, picture and summary, theme and time
- * span, then its figures. Without a picture the text leads
- * on its own; no empty frame.
+ * The top of the story page: headline, theme and time span, picture,
+ * summary, then its figures. A page title rather than a card: the headline
+ * leads and the picture follows. Without a picture the text leads on its
+ * own; no empty frame.
  */
-export function StoryTopLine({
-  top,
+export function StoryHeader({
+  story,
   stats,
 }: {
-  top: StoryTopLineModel
+  story: StoryHeaderData
   /** The figures under the summary: `StoryStats`. */
   stats?: React.ReactNode
 }) {
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
   const {t: l, i18n} = useLingui()
-  const themeName = useThemeName()
   const date = (iso: string) =>
     i18n.date(new Date(iso), {day: 'numeric', month: 'short'})
   const time = (iso: string) =>
@@ -34,26 +33,26 @@ export function StoryTopLine({
       minute: '2-digit',
     })
   const meta = [
-    ...(top.theme ? [themeName(top.theme)] : []),
-    ...(top.firstSeen
+    ...(story.theme ? [story.theme] : []),
+    ...(story.firstSeen
       ? [
           l({
-            message: `began ${date(top.firstSeen)}`,
+            message: `began ${date(story.firstSeen)}`,
             comment: 'When a news story began, e.g. began 3 Dec',
           }),
         ]
       : []),
-    ...(top.lastSeen
+    ...(story.lastSeen
       ? [
           l({
-            message: `updated ${time(top.lastSeen)}`,
+            message: `updated ${time(story.lastSeen)}`,
             comment: 'When a news story last had a new article',
           }),
         ]
       : []),
   ]
   return (
-    <View testID="storyTopLine" style={[a.gap_lg]}>
+    <View testID="storyHeader" style={[a.gap_lg]}>
       <Text
         emoji
         accessibilityRole="header"
@@ -63,24 +62,24 @@ export function StoryTopLine({
           a.leading_tight,
           t.atoms.text,
         ]}>
-        {top.headline}
+        {story.headline}
       </Text>
       {meta.length > 0 && (
         <Text style={[a.text_md, a.leading_snug, t.atoms.text_contrast_medium]}>
           {meta.join(' · ')}
         </Text>
       )}
-      {top.imageUrl && (
+      {story.imageUrl && (
         <View
           style={[
             a.w_full,
-            a.rounded_sm,
+            a.rounded_md,
             a.overflow_hidden,
             t.atoms.bg_contrast_50,
             {aspectRatio: 16 / 9},
           ]}>
           <Image
-            source={{uri: top.imageUrl}}
+            source={{uri: story.imageUrl}}
             style={[a.flex_1]}
             contentFit="cover"
             accessibilityIgnoresInvertColors
@@ -89,7 +88,7 @@ export function StoryTopLine({
           />
         </View>
       )}
-      {top.summary && (
+      {story.summary && (
         <Text
           emoji
           style={[
@@ -98,7 +97,7 @@ export function StoryTopLine({
             t.atoms.text,
             {maxWidth: 760},
           ]}>
-          {top.summary}
+          {story.summary}
         </Text>
       )}
       {stats}

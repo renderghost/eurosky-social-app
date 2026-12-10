@@ -8,6 +8,7 @@ import {useGetTimeAgo} from '#/lib/hooks/useTimeAgo'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {Link} from '#/components/Link'
+import {OutletLogo} from '#/components/news/OutletLogo'
 import {Text} from '#/components/Typography'
 import {type DutchArticle, type DutchEvent} from '#/features/news/dutch/types'
 import {
@@ -18,7 +19,6 @@ import {
 } from '../coverage'
 import {articleHref} from '../links'
 import {eventArticles} from '../storyPage'
-import {OutletLogo} from './OutletLogo'
 
 /** Outlets an event lists before "Show more". */
 const OUTLETS_SHOWN = 8
