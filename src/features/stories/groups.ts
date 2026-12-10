@@ -34,9 +34,9 @@ export function takeGroup(
 }
 
 /**
- * The Stories tab, top to bottom: Biggest now, Most discussed, one group per
+ * The Stories tab, top to bottom: Top stories, Most discussed, one group per
  * theme (themes with the most stories first, as given), then More stories,
- * the rest of Biggest now in pages of ten. A story appears once; a theme
+ * the rest of Top stories in pages of ten. A story appears once; a theme
  * group left with fewer than three is skipped. Groups whose source has not
  * loaded yet are `undefined` in the input and end the list there, so groups
  * never reorder as later ones arrive.
@@ -47,7 +47,7 @@ export function buildStoryGroups({
   themes,
   now = Date.now(),
 }: {
-  /** Every page of Biggest now loaded so far, in order. */
+  /** Every page of Top stories loaded so far, in order. */
   biggest: readonly DutchThread[] | undefined
   discussed: readonly DutchThread[] | undefined
   /**
