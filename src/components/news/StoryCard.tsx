@@ -2,7 +2,7 @@ import {View} from 'react-native'
 
 import {atoms as a} from '#/alf'
 import {Text} from '#/components/Typography'
-import {CardMedia} from './CardMedia'
+import {CardMedia, SideMedia} from './CardMedia'
 import {CardSurface} from './CardSurface'
 import {ListThumbnail} from './ListThumbnail'
 import {OutletLogo} from './OutletLogo'
@@ -96,12 +96,13 @@ function LargeStory({
   const picture = story.imageUrl
   const textOnly = !picture
   return (
-    <View style={[wide && !textOnly ? a.flex_row : a.flex_col]}>
-      {picture && (
-        <View style={[wide && {flex: 5}]}>
+    <View style={[a.flex_grow, wide && !textOnly ? a.flex_row : a.flex_col]}>
+      {picture &&
+        (wide ? (
+          <SideMedia uri={picture} cardWidth={width} hovered={hovered} />
+        ) : (
           <CardMedia uri={picture} ratio={16 / 9} hovered={hovered} />
-        </View>
-      )}
+        ))}
       <View
         style={[
           a.gap_sm,
@@ -189,11 +190,16 @@ function GridStory({
 }) {
   const medium = size === 'medium'
   return (
-    <View>
+    <View style={[a.flex_grow]}>
       {story.imageUrl && (
         <CardMedia uri={story.imageUrl} ratio={16 / 9} hovered={hovered} />
       )}
-      <View style={[medium ? [a.p_lg, a.gap_sm] : [a.p_md, a.gap_xs]]}>
+      <View
+        style={[
+          a.flex_grow,
+          a.justify_between,
+          medium ? [a.p_lg, a.gap_sm] : [a.p_md, a.gap_xs],
+        ]}>
         <Headline
           accent={accent}
           lines={medium ? 4 : 3}

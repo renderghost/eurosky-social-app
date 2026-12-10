@@ -98,13 +98,12 @@ export function toStoryCardModel(
   }
 }
 
-/** An article as a link card shows it. `null` for one with no title. */
-export function toLinkCardData(article: DutchArticle): LinkCardData | null {
-  if (!article.title) return null
+/** An article as a link card shows it; untitled, by its address. */
+export function toLinkCardData(article: DutchArticle): LinkCardData {
   return {
     uri: article.uri,
     href: articleHref(article.uri),
-    title: article.title,
+    title: article.title || article.uri,
     summary: article.summary,
     imageUrl: article.imageUrl,
     outlet: article.outlet,

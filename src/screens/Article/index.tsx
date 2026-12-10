@@ -6,6 +6,7 @@ import {useSetTitle} from '#/lib/hooks/useSetTitle'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {atoms as a} from '#/alf'
 import * as Layout from '#/components/Layout'
+import {useNewsSurfaces} from '#/components/news/surfaces'
 import {toArticlePage} from '#/features/stories/articlePage'
 import {StoriesError} from '#/features/stories/components/StoriesMessage'
 import {StoriesWidth} from '#/features/stories/components/StoriesWidth'
@@ -40,8 +41,12 @@ export function ArticleScreen({route}: Props) {
   const waiting = lookup.isLoading || (!!found?.event && eventQuery.isLoading)
   useSetTitle(page?.title ?? l`Article`)
 
+  const surfaces = useNewsSurfaces()
   return (
-    <Layout.Screen testID="articleScreen">
+    <Layout.Screen
+      testID="articleScreen"
+      noCenterBorders
+      style={{backgroundColor: surfaces.page}}>
       <Layout.Header.Outer>
         <Layout.Header.BackButton />
         <Layout.Header.Content>

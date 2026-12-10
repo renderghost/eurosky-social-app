@@ -1,3 +1,7 @@
+import {AtUri} from '@atproto/syntax'
+
+import {makeProfileLink} from '#/lib/routes/links'
+import {type VideoCardData} from '#/components/news/types'
 import {type DutchEvent} from '#/features/news/dutch/types'
 import {type app} from '#/lexicons'
 import {parseEmbed} from '#/types/bsky/post'
@@ -99,4 +103,47 @@ export function publisherDids(
       .map(article => article.outlet?.did)
       .filter((did): did is string => !!did),
   )
+}
+
+/** A video post's video, if it carries one. */
+function videoOf(post: Pick<app.bsky.feed.defs.PostView, 'embed'>) {
+  const embed = parseEmbed(post.embed)
+  if (embed.type === 'video') return embed.view
+  if (embed.type === 'post_with_media' && embed.media.type === 'video') {
+    return embed.media.view
+  }
+  return undefined
+}
+
+/** Longest a video card's title runs before it is cut, in characters. */
+const VIDEO_TITLE_MAX = 140
+
+/**
+ * A post with a video as a video card: the post's text as its title, the
+ * author as its channel, and taller-than-wide videos as shorts. Leads to the
+ * post. `null` for a post without a video.
+ */
+export function toVideoCardData(
+  post: Pick<
+    app.bsky.feed.defs.PostView,
+    'uri' | 'author' | 'record' | 'embed' | 'indexedAt'
+  >,
+): VideoCardData | null {
+  const video = videoOf(post)
+  if (!video) return null
+  const ratio = video.aspectRatio
+  const text = (post.record as {text?: string}).text?.trim() ?? ''
+  const name = post.author.displayName?.trim() || post.author.handle
+  return {
+    key: post.uri,
+    href: makeProfileLink(post.author, 'post', new AtUri(post.uri).rkey),
+    kind: ratio && ratio.height > ratio.width ? 'short' : 'video',
+    title:
+      text.length > VIDEO_TITLE_MAX
+        ? `${text.slice(0, VIDEO_TITLE_MAX - 1).trimEnd()}…`
+        : text || name,
+    thumbnail: video.thumbnail ?? null,
+    channel: {name, avatar: post.author.avatar ?? null},
+    at: post.indexedAt,
+  }
 }

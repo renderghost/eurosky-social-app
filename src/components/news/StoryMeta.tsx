@@ -78,6 +78,7 @@ function MetaLine({
     }
     case 'coverage':
     case 'coverageShort': {
+      if (story.outlets === 0 && story.mentions === 0) return null
       const counts = [
         l`${plural(story.outlets, {one: '# outlet', other: '# outlets'})}`,
         ...(part === 'coverage' && story.countries > 0

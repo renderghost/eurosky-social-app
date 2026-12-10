@@ -6,8 +6,9 @@ import {useLanguagePrefs} from '#/state/preferences/languages'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {OutletAvatarsProvider} from '#/components/news/OutletLogo'
-import {Section, SectionBand} from '#/components/news/section'
+import {Section} from '#/components/news/section'
 import {StoryHeader} from '#/components/news/StoryHeader'
+import {useNewsSurfaces} from '#/components/news/surfaces'
 import {Text} from '#/components/Typography'
 import {useThemeName} from '#/features/news/dutch/queries'
 import {
@@ -16,10 +17,8 @@ import {
 } from '#/features/news/dutch/types'
 import {type StoryCardModel, toStoryCardModel} from '#/features/stories/card'
 import {EventCoverage} from '#/features/stories/components/EventCoverage'
-import {
-  renderStorySlot,
-  StoryGroupHeading,
-} from '#/features/stories/components/StoryGroup'
+import {renderStorySlot} from '#/features/stories/components/StoryGroup'
+import {SectionTitle} from '#/features/stories/components/StorySection'
 import {
   StoryStats,
   useFilterName,
@@ -133,6 +132,7 @@ function Coverage({
   onClearFilter: () => void
 }) {
   const t = useTheme()
+  const surfaces = useNewsSurfaces()
   const {t: l} = useLingui()
   const filterName = useFilterName()
   const [showAll, setShowAll] = useState(false)
@@ -142,8 +142,8 @@ function Coverage({
   const shown = showAll ? events : events.slice(0, EVENTS_SHOWN)
   if (events.length === 0 && !filter) return null
   return (
-    <View testID="storyCoverage" style={[a.gap_2xl]}>
-      <StoryGroupHeading
+    <View testID="storyCoverage" style={[a.gap_3xl]}>
+      <SectionTitle
         title={l({
           message: 'Coverage by event',
           context: 'story page section: the articles, grouped by event',
@@ -158,8 +158,8 @@ function Coverage({
             a.gap_sm,
             a.px_md,
             a.py_sm,
-            a.rounded_sm,
-            t.atoms.bg_contrast_25,
+            a.rounded_md,
+            {backgroundColor: surfaces.card},
           ]}>
           <Text style={[a.flex_1, a.text_sm, t.atoms.text]}>
             <Trans>
@@ -201,8 +201,8 @@ function Coverage({
 }
 
 /**
- * Up to six stories on the same topic. Those with a picture in bands of
- * three, the rest as rows, so no card shows an empty frame.
+ * Up to six stories on the same topic as a medium row: pictured stories as
+ * cards (a shelf when narrow), the rest as list rows.
  */
 function RelatedStories({stories}: {stories: DutchThread[]}) {
   const {t: l} = useLingui()
@@ -213,20 +213,19 @@ function RelatedStories({stories}: {stories: DutchThread[]}) {
     .filter((card): card is StoryCardModel => !!card)
   if (cards.length === 0) return null
   return (
-    <SectionBand testID="storyRelated">
-      <Section
-        title={l({
-          message: 'Related stories',
-          context: 'story page section: other stories on the same topic',
-        })}
-        titleSize="label"
-        layout="mediumRow"
-        items={cards}
-        keyExtractor={card => card.key}
-        hasPicture={card => !!card.imageUrl}
-        renderItem={renderStorySlot}
-      />
-    </SectionBand>
+    <Section
+      testID="storyRelated"
+      title={l({
+        message: 'Related stories',
+        context: 'story page section: other stories on the same topic',
+      })}
+      titleSize="label"
+      layout="mediumRow"
+      items={cards}
+      keyExtractor={card => card.key}
+      hasPicture={card => !!card.imageUrl}
+      renderItem={renderStorySlot}
+    />
   )
 }
 

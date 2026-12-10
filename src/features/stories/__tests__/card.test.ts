@@ -113,12 +113,14 @@ describe('toLinkCardData', () => {
   it('maps an article to the in-app article page', () => {
     const link = toLinkCardData(
       article({uri: 'https://x/1', title: 'T', outlet: outlet('x', 'X')}),
-    )!
+    )
     expect(link.href).toBe('/article?url=https%3A%2F%2Fx%2F1')
     expect(link.outlet?.name).toBe('X')
   })
 
-  it('leaves out an untitled article', () => {
-    expect(toLinkCardData(article({title: null}))).toBeNull()
+  it('names an untitled article by its address', () => {
+    expect(
+      toLinkCardData(article({uri: 'https://x/2', title: null})).title,
+    ).toBe('https://x/2')
   })
 })

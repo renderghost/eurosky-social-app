@@ -2,17 +2,14 @@ import {Children, useState} from 'react'
 import {ScrollView, View} from 'react-native'
 
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
+import * as Layout from '#/components/Layout'
 import {LinkCard} from '#/components/news/LinkCard'
 import {LinkSource} from '#/components/news/LinkSource'
 import {OutletAvatarsPreviewProvider} from '#/components/news/OutletLogo'
 import {StoryCard} from '#/components/news/StoryCard'
 import {StoryHeader} from '#/components/news/StoryHeader'
 import {useNewsSurfaces} from '#/components/news/surfaces'
-import {
-  type LinkCardData,
-  type StoryCardData,
-  type VideoCardData,
-} from '#/components/news/types'
+import {type StoryCardData, type VideoCardData} from '#/components/news/types'
 import {VideoCard} from '#/components/news/VideoCard'
 import {Text} from '#/components/Typography'
 import {toLinkCardData, toStoryCardModel} from '#/features/stories/card'
@@ -48,7 +45,6 @@ const noPicture = (card: StoryCardData) => ({...card, imageUrl: null})
 const LINKS = PREVIEW_STORY_PAGE.events
   .flatMap(eventArticles)
   .map(toLinkCardData)
-  .filter((link): link is LinkCardData => !!link)
 const LINKS_PICTURED = LINKS.filter(link => !!link.imageUrl)
 const LINKS_BARE = LINKS.filter(link => !link.imageUrl)
 
@@ -114,147 +110,162 @@ export function NewsComponentsPreviewScreen() {
   const mediumColumns = gtMobile ? 3 : 1
   return (
     <OutletAvatarsPreviewProvider value={PREVIEW_OUTLET_AVATARS}>
-      <ScrollView
+      <Layout.Screen
         testID="newsComponentsPreview"
-        style={[a.flex_1, {backgroundColor: s.page}]}
-        contentContainerStyle={[
-          gtMobile ? a.px_2xl : a.px_lg,
-          a.py_2xl,
-          a.gap_5xl,
-          a.w_full,
-          {maxWidth: 1400, alignSelf: 'center'},
-        ]}>
-        <Heading
-          title="News cards (EUR-773)"
-          note="Every card is one button: hover, focus and pressed states are live in the app. The accented card is the section's one call-out, chosen by the layout. Section titles and spacing here are stand-ins for the section layouts."
-        />
-
-        <Group
-          title="StoryCard · large"
-          note="With a picture; without one (no story on the page had any); accented.">
-          <StoryCard story={PICTURED[0]} size="large" />
-          <StoryCard story={noPicture(STORIES[1])} size="large" />
-          <StoryCard story={PICTURED[2]} size="large" accent />
-        </Group>
-
-        <Group
-          title="StoryCard · medium"
-          note="Three across on wide screens, one on phones.">
-          <Grid columns={mediumColumns}>
-            <StoryCard story={PICTURED[1]} size="medium" />
-            <StoryCard story={noPicture(STORIES[3])} size="medium" />
-            <StoryCard story={PICTURED[3]} size="medium" accent />
-          </Grid>
-        </Group>
-
-        <Group
-          title="StoryCard · small"
-          note="Six across on wide screens, three on tablets, two on phones.">
-          <Grid columns={smallColumns}>
-            {PICTURED.slice(4, 8).map(card => (
-              <StoryCard key={card.key} story={card} size="small" />
-            ))}
-            <StoryCard story={noPicture(STORIES[8])} size="small" />
-            <StoryCard story={PICTURED[8] ?? PICTURED[0]} size="small" accent />
-          </Grid>
-        </Group>
-
-        <Group
-          title="StoryCard · list"
-          note="Thumbnail on the left; without a picture the outlet's logo takes its place so every headline starts at the same edge.">
-          <Grid columns={gtMobile ? 2 : 1}>
-            <Panel>
-              <StoryCard story={PICTURED[5]} size="list" />
-              <StoryCard story={noPicture(STORIES[9])} size="list" />
-              <StoryCard story={noPicture(STORIES[10])} size="list" />
-            </Panel>
-            <Panel>
-              <StoryCard story={PICTURED[6]} size="list" accent />
-              <StoryCard story={PICTURED[7]} size="list" />
-            </Panel>
-          </Grid>
-        </Group>
-
-        <Group
-          title="LinkCard · large"
-          note="An event's main article: title, byline, summary. Articles never borrow pictures.">
-          <LinkCard article={LINKS_PICTURED[0]} size="large" />
-          <LinkCard article={LINKS_BARE[0]} size="large" />
-        </Group>
-
-        <Group title="LinkCard · medium and small">
-          <Grid columns={mediumColumns}>
-            <LinkCard article={LINKS_PICTURED[1] ?? LINKS[1]} size="medium" />
-            <LinkCard article={LINKS_BARE[1]} size="medium" />
-            <LinkCard
-              article={LINKS_PICTURED[2] ?? LINKS[2]}
-              size="medium"
-              accent
+        noCenterBorders
+        style={{backgroundColor: s.page}}>
+        <Layout.Content>
+          <View
+            style={[
+              gtMobile ? a.px_2xl : a.px_lg,
+              a.py_2xl,
+              a.gap_5xl,
+              a.w_full,
+              {maxWidth: 1400, alignSelf: 'center'},
+            ]}>
+            <Heading
+              title="News cards (EUR-773)"
+              note="Every card is one button: hover, focus and pressed states are live in the app. The accented card is the section's one call-out, chosen by the layout. Section titles and spacing here are stand-ins for the section layouts."
             />
-          </Grid>
-          <Grid columns={smallColumns}>
-            {[...LINKS_PICTURED.slice(0, 3), ...LINKS_BARE.slice(2, 5)].map(
-              link => (
-                <LinkCard key={link.uri} article={link} size="small" />
-              ),
-            )}
-          </Grid>
-        </Group>
 
-        <Group
-          title="LinkCard · list, and an outlet group"
-          note="One outlet with several articles: its byline once (LinkSource), then each article as its own list card without the byline.">
-          <Grid columns={gtMobile ? 2 : 1}>
-            <Panel>
-              {[...LINKS_PICTURED.slice(0, 2), ...LINKS_BARE.slice(0, 2)].map(
-                link => (
-                  <LinkCard key={link.uri} article={link} size="list" />
-                ),
-              )}
-            </Panel>
-            <Panel>
-              <View style={[a.px_lg, a.pt_md]}>
-                <LinkSource article={LINKS[0]} when={false} />
-              </View>
-              {LINKS.slice(0, 3).map(link => (
-                <LinkCard
-                  key={link.uri}
-                  article={link}
-                  size="list"
-                  source={false}
+            <Group
+              title="StoryCard · large"
+              note="With a picture; without one (no story on the page had any); accented.">
+              <StoryCard story={PICTURED[0]} size="large" />
+              <StoryCard story={noPicture(STORIES[1])} size="large" />
+              <StoryCard story={PICTURED[2]} size="large" accent />
+            </Group>
+
+            <Group
+              title="StoryCard · medium"
+              note="Three across on wide screens, one on phones.">
+              <Grid columns={mediumColumns}>
+                <StoryCard story={PICTURED[1]} size="medium" />
+                <StoryCard story={noPicture(STORIES[3])} size="medium" />
+                <StoryCard story={PICTURED[3]} size="medium" accent />
+              </Grid>
+            </Group>
+
+            <Group
+              title="StoryCard · small"
+              note="Six across on wide screens, three on tablets, two on phones.">
+              <Grid columns={smallColumns}>
+                {PICTURED.slice(4, 8).map(card => (
+                  <StoryCard key={card.key} story={card} size="small" />
+                ))}
+                <StoryCard story={noPicture(STORIES[8])} size="small" />
+                <StoryCard
+                  story={PICTURED[8] ?? PICTURED[0]}
+                  size="small"
+                  accent
                 />
-              ))}
-            </Panel>
-          </Grid>
-        </Group>
+              </Grid>
+            </Group>
 
-        <Group
-          title="VideoCard · video, short, live"
-          note="Its own family: no card, the picture carries it. Length and viewer counts only where known; Bluesky doesn't give length.">
-          <ScrollView
-            horizontal
-            contentContainerStyle={[a.gap_lg, a.align_start]}>
-            {VIDEOS.map(video => (
-              <View
-                key={video.key}
-                style={{width: video.kind === 'short' ? 170 : 340}}>
-                <VideoCard video={video} />
+            <Group
+              title="StoryCard · list"
+              note="Thumbnail on the left; without a picture the outlet's logo takes its place so every headline starts at the same edge.">
+              <Grid columns={gtMobile ? 2 : 1}>
+                <Panel>
+                  <StoryCard story={PICTURED[5]} size="list" />
+                  <StoryCard story={noPicture(STORIES[9])} size="list" />
+                  <StoryCard story={noPicture(STORIES[10])} size="list" />
+                </Panel>
+                <Panel>
+                  <StoryCard story={PICTURED[6]} size="list" accent />
+                  <StoryCard story={PICTURED[7]} size="list" />
+                </Panel>
+              </Grid>
+            </Group>
+
+            <Group
+              title="LinkCard · large"
+              note="An event's main article: title, byline, summary. Articles never borrow pictures.">
+              <LinkCard article={LINKS_PICTURED[0]} size="large" />
+              <LinkCard article={LINKS_BARE[0]} size="large" />
+            </Group>
+
+            <Group title="LinkCard · medium and small">
+              <Grid columns={mediumColumns}>
+                <LinkCard
+                  article={LINKS_PICTURED[1] ?? LINKS[1]}
+                  size="medium"
+                />
+                <LinkCard article={LINKS_BARE[1]} size="medium" />
+                <LinkCard
+                  article={LINKS_PICTURED[2] ?? LINKS[2]}
+                  size="medium"
+                  accent
+                />
+              </Grid>
+              <Grid columns={smallColumns}>
+                {[...LINKS_PICTURED.slice(0, 3), ...LINKS_BARE.slice(2, 5)].map(
+                  link => (
+                    <LinkCard key={link.uri} article={link} size="small" />
+                  ),
+                )}
+              </Grid>
+            </Group>
+
+            <Group
+              title="LinkCard · list, and an outlet group"
+              note="One outlet with several articles: its byline once (LinkSource), then each article as its own list card without the byline.">
+              <Grid columns={gtMobile ? 2 : 1}>
+                <Panel>
+                  {[
+                    ...LINKS_PICTURED.slice(0, 2),
+                    ...LINKS_BARE.slice(0, 2),
+                  ].map(link => (
+                    <LinkCard key={link.uri} article={link} size="list" />
+                  ))}
+                </Panel>
+                <Panel>
+                  <View style={[a.px_lg, a.pt_md]}>
+                    <LinkSource article={LINKS[0]} when={false} />
+                  </View>
+                  {LINKS.slice(0, 3).map(link => (
+                    <LinkCard
+                      key={link.uri}
+                      article={link}
+                      size="list"
+                      source={false}
+                    />
+                  ))}
+                </Panel>
+              </Grid>
+            </Group>
+
+            <Group
+              title="VideoCard · video, short, live"
+              note="Its own family: no card, the picture carries it. Length and viewer counts only where known; Bluesky doesn't give length.">
+              <ScrollView
+                horizontal
+                contentContainerStyle={[a.gap_lg, a.align_start]}>
+                {VIDEOS.map(video => (
+                  <View
+                    key={video.key}
+                    style={{width: video.kind === 'short' ? 170 : 340}}>
+                    <VideoCard video={video} />
+                  </View>
+                ))}
+              </ScrollView>
+            </Group>
+
+            <Group
+              title="StoryHeader"
+              note="The top of the story page: a page title, so the headline leads and the picture follows.">
+              <View style={{maxWidth: 920}}>
+                <StoryHeader
+                  story={{
+                    ...toStoryTopLine(PREVIEW_STORY_PAGE, ['en']),
+                    theme: 'Economy',
+                  }}
+                />
               </View>
-            ))}
-          </ScrollView>
-        </Group>
-
-        <Group
-          title="StoryHeader"
-          note="The top of the story page: a page title, so the headline leads and the picture follows.">
-          <StoryHeader
-            story={{
-              ...toStoryTopLine(PREVIEW_STORY_PAGE, ['en']),
-              theme: 'Economy',
-            }}
-          />
-        </Group>
-      </ScrollView>
+            </Group>
+          </View>
+        </Layout.Content>
+      </Layout.Screen>
     </OutletAvatarsPreviewProvider>
   )
 }

@@ -18,7 +18,8 @@ export type CardState = {
  * that leads to `href`, with hover, focus and pressed states. Nothing inside
  * it is interactive on its own. The focus ring is drawn inside the card's
  * edge so tight grids never clip it. Cards draw no outer margins or rules:
- * spacing and dividers belong to the section layout.
+ * spacing and dividers belong to the section layout. A card grows to fill a
+ * stretched cell, so cards in a row end together.
  */
 export function CardSurface({
   href,
@@ -51,6 +52,7 @@ export function CardSurface({
       label={label}
       style={[
         a.flex_col,
+        a.flex_grow,
         a.align_stretch,
         a.w_full,
         a.rounded_md,
@@ -79,6 +81,7 @@ export function CardSurface({
           <View
             onLayout={event => setWidth(event.nativeEvent.layout.width)}
             style={[
+              a.flex_grow,
               a.w_full,
               a.rounded_md,
               surface !== 'none' && a.overflow_hidden,

@@ -7,9 +7,10 @@ import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {Post} from '#/view/com/post/Post'
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
+import {VideoCard} from '#/components/news/VideoCard'
 import {Text} from '#/components/Typography'
 import {type app} from '#/lexicons'
-import {hasVideo, tierPosts} from '../conversation'
+import {hasVideo, tierPosts, toVideoCardData} from '../conversation'
 import {useStoryPostsQuery} from '../queries'
 
 /**
@@ -18,8 +19,10 @@ import {useStoryPostsQuery} from '../queries'
  */
 const POSTS_SHOWN = 5
 const POSTS_SHOWN_PHONE = 2
-/** Width of a post in the video row. */
+/** Width of a video card in the video row. */
 const VIDEO_CARD_WIDTH = 320
+/** A short's width as a share of a video card's, from the section layouts. */
+const SHORT_WIDTH = 0.45
 
 /**
  * The posts moderation lets through for lists: anything the reader's
@@ -33,23 +36,15 @@ function useVisiblePosts(posts: app.bsky.feed.defs.PostView[] | undefined) {
   )
 }
 
-/** A conversation section's heading: the Stories rule, smaller. */
+/** A conversation section's heading: white space, no rule. */
 function ConversationHeading({title}: {title: string}) {
   const t = useTheme()
   return (
-    <View
-      style={[
-        a.pt_md,
-        a.border_t,
-        t.atoms.border_contrast_high,
-        {borderTopWidth: 2},
-      ]}>
-      <Text
-        accessibilityRole="header"
-        style={[a.text_lg, a.font_bold, a.leading_snug, t.atoms.text]}>
-        {title}
-      </Text>
-    </View>
+    <Text
+      accessibilityRole="header"
+      style={[a.pt_md, a.text_lg, a.font_bold, a.leading_snug, t.atoms.text]}>
+      {title}
+    </Text>
   )
 }
 
@@ -261,11 +256,15 @@ export function StoryVideos({uris}: {uris: string[]}) {
   return <VideoRow posts={posts?.filter(hasVideo) ?? []} />
 }
 
+/**
+ * Video posts as video cards in a sideways shelf: shorts at a little under
+ * half a video's width, so both kinds share a height.
+ */
 export function VideoRow({posts}: {posts: app.bsky.feed.defs.PostView[]}) {
-  const t = useTheme()
   const {t: l} = useLingui()
   const {gtMobile} = useBreakpoints()
-  if (posts.length === 0) return null
+  const videos = posts.flatMap(post => toVideoCardData(post) ?? [])
+  if (videos.length === 0) return null
   return (
     <View testID="storyVideos" style={[a.gap_md]}>
       <ConversationHeading
@@ -277,18 +276,17 @@ export function VideoRow({posts}: {posts: app.bsky.feed.defs.PostView[]}) {
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={gtMobile}
-        contentContainerStyle={[a.gap_md]}>
-        {posts.map(post => (
+        contentContainerStyle={[a.gap_lg]}>
+        {videos.map(video => (
           <View
-            key={post.uri}
-            style={[
-              a.rounded_sm,
-              a.border,
-              a.overflow_hidden,
-              t.atoms.border_contrast_low,
-              {width: VIDEO_CARD_WIDTH},
-            ]}>
-            <Post post={post} hideTopBorder />
+            key={video.key}
+            style={{
+              width:
+                video.kind === 'short'
+                  ? Math.round(VIDEO_CARD_WIDTH * SHORT_WIDTH)
+                  : VIDEO_CARD_WIDTH,
+            }}>
+            <VideoCard video={video} />
           </View>
         ))}
       </ScrollView>
