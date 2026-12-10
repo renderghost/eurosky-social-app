@@ -23,7 +23,7 @@ function placed(blocks: Block[]) {
       case 'large':
         return [block.index]
       case 'split':
-        return [block.lead, ...block.rows]
+        return [block.lead, ...block.under, ...block.rows]
       default:
         return block.indices
     }
@@ -154,6 +154,30 @@ describe('planSection', () => {
         planSection({layout: 'leadList', width: TABLET, hasPicture: pics(6)}),
       ),
     ).toEqual(['large', 'rows5/2'])
+  })
+
+  it('fills the space under a split lead with medium cards, in pairs', () => {
+    const split = (count: number, width: number, without: number[] = []) => {
+      const [block] = planSection({
+        layout: 'leadList',
+        width,
+        hasPicture: pics(count, without),
+      })
+      return block.type === 'split' ? block : null
+    }
+    /* A lead and nine rows: two of them move under the lead, as 1x2. */
+    expect(split(10, 1400)).toMatchObject({
+      under: [1, 2],
+      rows: [3, 4, 5, 6, 7, 8, 9],
+    })
+    /* Few rows: the list already matches the lead. */
+    expect(split(5, 1400)?.under).toEqual([])
+    /* Only pictured stories move, the most important first. */
+    expect(split(10, 1400, [1, 3])?.under).toEqual([2, 4])
+    /* Nothing pictured, nothing moves. */
+    expect(split(10, 1400, [1, 2, 3, 4, 5, 6, 7, 8, 9])?.under).toEqual([])
+    /* A long list takes a 2x2. */
+    expect(split(16, WIDE)?.under).toHaveLength(4)
   })
 
   it('turns rows into shelves when narrow', () => {
