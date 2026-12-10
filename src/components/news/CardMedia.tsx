@@ -17,6 +17,7 @@ export function CardMedia({
   rounded = false,
   width,
   video = false,
+  fill = false,
 }: {
   uri: string
   /** Width over height: 16/9 for cards, 3/2 for list thumbnails. */
@@ -28,6 +29,11 @@ export function CardMedia({
   width?: number
   /** Marks a video with a play badge. */
   video?: boolean
+  /**
+   * Fill the parent instead of keeping `ratio`: a picture beside the text,
+   * as tall as the text it sits beside.
+   */
+  fill?: boolean
 }) {
   const t = useTheme()
   const reducedMotion = useReducedMotion()
@@ -37,8 +43,9 @@ export function CardMedia({
         a.overflow_hidden,
         rounded && a.rounded_sm,
         t.atoms.bg_contrast_50,
-        width ? {width} : a.w_full,
-        {aspectRatio: ratio},
+        fill
+          ? [a.absolute, a.inset_0]
+          : [width ? {width} : a.w_full, {aspectRatio: ratio}],
       ]}>
       <Image
         source={{uri}}
@@ -63,6 +70,26 @@ export function CardMedia({
           <PlayButtonIcon size={28} />
         </View>
       )}
+    </View>
+  )
+}
+
+/**
+ * The picture of a large card laid out beside its text: five ninths of the
+ * card, at least 16:9 tall, and as tall as the text when that runs longer.
+ */
+export function SideMedia({
+  uri,
+  cardWidth,
+  hovered,
+}: {
+  uri: string
+  cardWidth: number
+  hovered: boolean
+}) {
+  return (
+    <View style={{flex: 5, minHeight: ((cardWidth * 5) / 9) * (9 / 16)}}>
+      <CardMedia uri={uri} ratio={16 / 9} hovered={hovered} fill />
     </View>
   )
 }

@@ -2,7 +2,7 @@ import {View} from 'react-native'
 
 import {atoms as a} from '#/alf'
 import {Text} from '#/components/Typography'
-import {CardMedia} from './CardMedia'
+import {CardMedia, SideMedia} from './CardMedia'
 import {CardSurface} from './CardSurface'
 import {LinkSource} from './LinkSource'
 import {ListThumbnail} from './ListThumbnail'
@@ -57,7 +57,7 @@ export function LinkCard({
               style={[a.flex_row, a.align_start, a.gap_md, a.py_md, a.px_lg]}>
               <ListThumbnail
                 imageUrl={article.imageUrl}
-                outlet={source ? article.outlet : null}
+                outlet={article.outlet}
                 cardWidth={width}
                 hovered={hovered}
                 accent={accent}
@@ -75,16 +75,21 @@ export function LinkCard({
         const wide = large && width >= LARGE_SIDE_BY_SIDE_WIDTH
         const sideBySide = wide && !!article.imageUrl
         return (
-          <View style={[sideBySide ? a.flex_row : a.flex_col]}>
-            {article.imageUrl && (
-              <View style={[sideBySide && {flex: 5}]}>
+          <View style={[a.flex_grow, sideBySide ? a.flex_row : a.flex_col]}>
+            {article.imageUrl &&
+              (sideBySide ? (
+                <SideMedia
+                  uri={article.imageUrl}
+                  cardWidth={width}
+                  hovered={hovered}
+                />
+              ) : (
                 <CardMedia
                   uri={article.imageUrl}
                   ratio={16 / 9}
                   hovered={hovered}
                 />
-              </View>
-            )}
+              ))}
             <View
               style={[
                 size === 'small' ? [a.p_md, a.gap_xs] : [a.gap_sm],
