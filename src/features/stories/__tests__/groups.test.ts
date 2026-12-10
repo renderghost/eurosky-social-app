@@ -35,7 +35,7 @@ describe('takeGroup', () => {
 })
 
 describe('buildStoryGroups', () => {
-  it('lays out Biggest now, Most discussed, themes, then More stories', () => {
+  it('lays out Top stories, Most discussed, themes, then More stories', () => {
     const {groups, complete} = buildStoryGroups({
       biggest: stories('b', 40),
       discussed: stories('d', 10),
@@ -121,7 +121,7 @@ describe('buildStoryGroups', () => {
     expect(groups.map(g => g.id.kind)).toEqual(['biggest'])
   })
 
-  it('has nothing before Biggest now loads', () => {
+  it('has nothing before Top stories loads', () => {
     expect(
       buildStoryGroups({biggest: undefined, discussed: [], themes: []}),
     ).toEqual({groups: [], complete: false})

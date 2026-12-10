@@ -25,7 +25,7 @@ export function useStoryGroupTitle() {
   return (id: StoryGroupId) =>
     id.kind === 'biggest'
       ? l({
-          message: 'Biggest now',
+          message: 'Top stories',
           context: 'stories group: most important now',
         })
       : id.kind === 'discussed'

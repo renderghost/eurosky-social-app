@@ -25,7 +25,7 @@ const THEMES_PER_STEP = 2
 
 /**
  * The Stories tab: the world's big stories, the same for every reader, in
- * named groups that keep going as you scroll. Biggest now, Most discussed,
+ * named groups that keep going as you scroll. Top stories, Most discussed,
  * one group per theme, then More stories until the service has no more.
  */
 export function StoriesScreen() {
@@ -97,14 +97,10 @@ export function StoriesScreen() {
   }
 
   return (
-    <Layout.Screen testID="storiesScreen">
-      <Layout.Header.Outer>
-        <Layout.Header.MenuButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>{title}</Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+    <Layout.Screen
+      testID="storiesScreen"
+      noCenterBorders
+      style={{backgroundColor: surfaces.page}}>
       <List
         data={items}
         keyExtractor={(item: StoriesListItem) => item.key}

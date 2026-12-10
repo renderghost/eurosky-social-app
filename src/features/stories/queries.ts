@@ -100,7 +100,7 @@ export const createStoriesFirstPageQueryKey = (args: StoriesQueryParams) =>
 
 /**
  * The first page of several story lists at once, in the order asked: the
- * Stories tab's groups other than Biggest now. Each is undefined until it
+ * Stories tab's groups other than Top stories. Each is undefined until it
  * loads.
  */
 export function useStoriesFirstPageQueries({

@@ -99,7 +99,10 @@ export function StoriesGroupScreen({route}: Props) {
   }
 
   return (
-    <Layout.Screen testID="storiesGroupScreen">
+    <Layout.Screen
+      testID="storiesGroupScreen"
+      noCenterBorders
+      style={{backgroundColor: surfaces.page}}>
       <Layout.Header.Outer>
         <Layout.Header.BackButton />
         <Layout.Header.Content>
