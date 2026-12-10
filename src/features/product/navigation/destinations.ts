@@ -17,10 +17,6 @@ import {
   Bookmark_Stroke2_Corner0_Rounded as Bookmark,
 } from '#/components/icons/Bookmark'
 import {
-  Building_Filled_Corner2_Rounded as BuildingFilled,
-  Building_Stroke2_Corner2_Rounded as Building,
-} from '#/components/icons/Building'
-import {
   BulletList_Filled_Corner0_Rounded as ListFilled,
   BulletList_Stroke2_Corner0_Rounded as List,
 } from '#/components/icons/BulletList'
@@ -47,6 +43,10 @@ import {
   Newspaper_Stroke2_Corner2_Rounded as News,
 } from '#/components/icons/Newspaper'
 import {PersonCheck_Stroke2_Corner0_Rounded as Following} from '#/components/icons/Person'
+import {
+  Publications_Filled_Corner2_Rounded as PublicationsFilled,
+  Publications_Stroke2_Corner2_Rounded as Publications,
+} from '#/components/icons/Publications'
 import {
   SettingsGear2_Filled_Corner0_Rounded as SettingsFilled,
   SettingsGear2_Stroke2_Corner0_Rounded as Settings,
@@ -174,13 +174,13 @@ export function getNavigationDestinations(
       id: 'publisher',
       label:
         product.id === 'news'
-          ? msg({message: 'Explore', context: 'news app navigation'})
+          ? msg({message: 'Publications', context: 'news app navigation'})
           : msg`Publisher`,
-      href: '/publishers',
-      routes: ['PublisherDirectory', 'Publisher'],
+      href: product.id === 'news' ? '/publications' : '/publishers',
+      routes: ['PublisherDirectory', 'PublicationsAll', 'Publisher'],
       icons:
         product.id === 'news'
-          ? {inactive: Building, active: BuildingFilled}
+          ? {inactive: Publications, active: PublicationsFilled}
           : {inactive: News, active: NewsFilled},
       metricItem: 'publisher',
       public: true,

@@ -74,13 +74,20 @@ export const SPACING: Record<
 
 /** The narrowest a cover card of each size gets in a row or grid. */
 export const COVER_MIN_WIDTH: Record<CoverSize, number> = {
-  small: 112,
+  small: 100,
   medium: 160,
   large: 260,
 }
 
-/** No more than this many covers sit side by side, however wide the page. */
-export const MAX_COVER_COLUMNS = 5
+/**
+ * No more than this many covers of each size sit side by side, however wide
+ * the page. Small covers go further, so a wide page fits a row of them.
+ */
+export const MAX_COVER_COLUMNS: Record<CoverSize, number> = {
+  small: 8,
+  medium: 5,
+  large: 5,
+}
 
 /** How much of the next cover peeks into a shelf of covers. */
 const COVER_PEEK = 0.3
@@ -322,9 +329,20 @@ export function planSection({
  * How many covers of a size fit side by side at their minimum width, from one
  * up to five.
  */
+/**
+ * How many covers of `size` make whole rows in a grid `width` wide, as near
+ * to `target` as whole rows allow: one full row on a wide page, the same
+ * covers reflowed onto more rows on a narrow one.
+ */
+export function coverGridCount(width: number, size: CoverSize, target: number) {
+  const {gap} = SPACING[widthClassFor(width)]
+  const columns = coverColumns(width, gap, size)
+  return columns * Math.max(1, Math.round(target / columns))
+}
+
 export function coverColumns(width: number, gap: number, size: CoverSize) {
   const fit = Math.floor((width + gap) / (COVER_MIN_WIDTH[size] + gap))
-  return Math.max(1, Math.min(MAX_COVER_COLUMNS, fit))
+  return Math.max(1, Math.min(MAX_COVER_COLUMNS[size], fit))
 }
 
 /**

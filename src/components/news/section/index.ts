@@ -1,6 +1,8 @@
 export {useNewsSurfaces} from '../surfaces'
 export {
+  coverGridCount,
   type CoverSize,
+  MAX_COVER_COLUMNS,
   type SectionLayout,
   type Slot,
   type SlotSize,

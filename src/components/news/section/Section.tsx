@@ -27,6 +27,7 @@ import {Text} from '#/components/Typography'
 import {useNewsSurfaces} from '../surfaces'
 import {
   type Block,
+  coverGridCount,
   type CoverSize,
   planSection,
   type SectionLayout,
@@ -189,7 +190,7 @@ export function Section<T>({
   titleSize = 'section',
   description,
   layout,
-  items,
+  items: allItems,
   keyExtractor,
   hasPicture,
   renderItem,
@@ -197,6 +198,7 @@ export function Section<T>({
   actions = [],
   shelfWidthScale,
   coverSize,
+  wholeRowsNear,
   testID,
 }: {
   title?: string
@@ -218,6 +220,12 @@ export function Section<T>({
   shelfWidthScale?: (item: T) => number
   /** The one card size of a cover layout (`coverRow`, `coverGrid`). */
   coverSize?: CoverSize
+  /**
+   * In a `coverGrid`, show only as many items as make whole rows, as near
+   * to this many as whole rows allow: a single full row on a wide page,
+   * reflowed onto more rows on a narrow one, never a part-filled last row.
+   */
+  wholeRowsNear?: number
   testID?: string
 }) {
   const window = useWindowDimensions()
@@ -225,6 +233,13 @@ export function Section<T>({
     Math.min(window.width - 32, STACK_MAX_WIDTH),
   )
   const scroller = useRef<ShelfHandle | null>(null)
+  const items =
+    layout === 'coverGrid' && wholeRowsNear
+      ? allItems.slice(
+          0,
+          coverGridCount(width, coverSize ?? 'medium', wholeRowsNear),
+        )
+      : allItems
   if (items.length === 0) return null
   const widthClass = widthClassFor(width)
   const {gap} = SPACING[widthClass]
@@ -455,11 +470,14 @@ export function SectionHeading({
   title,
   titleSize = 'section',
   description,
+  wideDescription = false,
   trailing = null,
 }: {
   title?: string
   titleSize?: SectionTitleSize
   description?: string
+  /** Let the description run the full width, for a one-line intro. */
+  wideDescription?: boolean
   trailing?: React.ReactNode
 }) {
   const {width, onLayout} = useMeasuredWidth(0)
@@ -469,6 +487,7 @@ export function SectionHeading({
         title={title}
         titleSize={titleSize}
         description={description}
+        wideDescription={wideDescription}
         widthClass={widthClassFor(width)}
         trailing={trailing}
       />
@@ -530,12 +549,14 @@ function SectionHeader({
   title,
   titleSize,
   description,
+  wideDescription = false,
   widthClass,
   trailing,
 }: {
   title?: string
   titleSize: SectionTitleSize
   description?: string
+  wideDescription?: boolean
   widthClass: ReturnType<typeof widthClassFor>
   trailing: React.ReactNode
 }) {
@@ -581,7 +602,8 @@ function SectionHeader({
           <Text
             emoji
             style={[
-              {fontSize: 16, lineHeight: 23, maxWidth: 640},
+              {fontSize: 16, lineHeight: 23},
+              !wideDescription && {maxWidth: 640},
               t.atoms.text_contrast_medium,
             ]}>
             {description}

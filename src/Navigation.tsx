@@ -122,6 +122,7 @@ import {ProfileLabelerLikedByScreen} from '#/screens/Profile/ProfileLabelerLiked
 import {ProfileSearchScreen} from '#/screens/Profile/ProfileSearch'
 import {ProfileListScreen} from '#/screens/ProfileList'
 import {PublisherScreen} from '#/screens/Publisher'
+import {AllPublicationsScreen} from '#/screens/Publisher/AllPublications'
 import {PublisherDirectoryScreen} from '#/screens/Publisher/Directory'
 import {SavedFeeds} from '#/screens/SavedFeeds'
 import {SearchScreen} from '#/screens/Search'
@@ -243,7 +244,12 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
       <Stack.Screen
         name="PublisherDirectory"
         getComponent={() => PublisherDirectoryScreen}
-        options={{title: title(msg`Publishers`)}}
+        options={{title: title(msg`Publications`)}}
+      />
+      <Stack.Screen
+        name="PublicationsAll"
+        getComponent={() => AllPublicationsScreen}
+        options={{title: title(msg`All publications`)}}
       />
       <Stack.Screen
         name="Publisher"

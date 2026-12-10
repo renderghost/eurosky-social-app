@@ -2,6 +2,7 @@ import {describe, expect, it} from '@jest/globals'
 
 import {
   type Block,
+  coverGridCount,
   planSection,
   shelfItemWidth,
   splitColumns,
@@ -244,7 +245,7 @@ describe('cover layouts', () => {
       coverSize,
     })
 
-  it('keeps one size and never more than five in a row', () => {
+  it('keeps one size and never more than its size allows in a row', () => {
     for (const size of ['small', 'medium', 'large'] as const) {
       const blocks = run('coverGrid', 12, WIDE, size)
       expect(blocks).toHaveLength(1)
@@ -252,10 +253,16 @@ describe('cover layouts', () => {
       expect(block.type).toBe('grid')
       if (block.type !== 'grid') return
       expect(block.size).toBe(size)
-      expect(block.columns).toBeLessThanOrEqual(5)
+      expect(block.columns).toBeLessThanOrEqual(size === 'small' ? 8 : 5)
       expect(block.fill).toBe(true)
       expect(placed(blocks)).toHaveLength(12)
     }
+  })
+
+  it('counts covers for whole rows near a target', () => {
+    expect(coverGridCount(WIDE, 'small', 8)).toBe(8)
+    /* Three to a row on a phone: three whole rows. */
+    expect(coverGridCount(PHONE, 'small', 8)).toBe(9)
   })
 
   it('shows a row when everyone fits, and a shelf that peeks when not', () => {

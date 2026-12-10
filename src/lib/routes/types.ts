@@ -37,6 +37,9 @@ export type CommonNavigatorParams = {
   NewsSettings: undefined
   Frontpage: {name?: string; view?: 'conversation'}
   PublisherDirectory: undefined
+  /** Every publication, filtered by the params, which are all optional. */
+  PublicationsAll:
+    {kind?: string; country?: string; language?: string; q?: string} | undefined
   Following: undefined
   LatestNews: undefined
   Stories: undefined

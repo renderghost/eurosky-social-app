@@ -3,10 +3,6 @@ import {render} from '@testing-library/react-native'
 
 import {type State} from '#/lib/routes/types'
 import {
-  Building_Filled_Corner2_Rounded,
-  Building_Stroke2_Corner2_Rounded,
-} from '#/components/icons/Building'
-import {
   HomeOpen_Filled_Corner0_Rounded,
   HomeOpen_Stroke2_Corner0_Rounded,
 } from '#/components/icons/Home'
@@ -14,6 +10,10 @@ import {
   Newspaper_Filled_Corner2_Rounded,
   Newspaper_Stroke2_Corner2_Rounded,
 } from '#/components/icons/Newspaper'
+import {
+  Publications_Filled_Corner2_Rounded,
+  Publications_Stroke2_Corner2_Rounded,
+} from '#/components/icons/Publications'
 import {SquareBehindSquare4_Stroke2_Corner0_Rounded} from '#/components/icons/Square'
 import {VideoClip_Filled_Corner0_Rounded} from '#/components/icons/VideoClip'
 import {NAVIGATION_IDS} from '#/config/navigation'
@@ -65,8 +65,8 @@ it('uses news icons for news destinations and preserves social Home icons', () =
   expect(news.shorts.icons.active).toBe(VideoClip_Filled_Corner0_Rounded)
   expect(news.shorts.icons.active).not.toBe(news.shorts.icons.inactive)
   expect(news.publisher.icons).toEqual({
-    inactive: Building_Stroke2_Corner2_Rounded,
-    active: Building_Filled_Corner2_Rounded,
+    inactive: Publications_Stroke2_Corner2_Rounded,
+    active: Publications_Filled_Corner2_Rounded,
   })
   const social = getNavigationDestinations({newsV2: true}, getProduct('social'))
   expect(social.home.icons).toEqual({
@@ -148,6 +148,7 @@ it('opens the publisher directory while keeping publisher details in the same me
   })
   expect(definitions.publisher.routes).toEqual([
     'PublisherDirectory',
+    'PublicationsAll',
     'Publisher',
   ])
 })
@@ -326,7 +327,7 @@ describe('news navigation (#5)', () => {
     expect(ids(false, 'drawer')).toEqual(['home', 'shorts', 'latest'])
   })
 
-  it('puts Today, Stories, Following, Explore and You in the bottom bar', () => {
+  it('puts Today, Stories, Following, Publications and You in the bottom bar', () => {
     expect(ids(true, 'bottomBar')).toEqual([
       'home',
       'stories',
@@ -339,7 +340,8 @@ describe('news navigation (#5)', () => {
   it('names the news destinations for readers', () => {
     expect(newsDestinations.home.label.message).toBe('Today')
     expect(newsDestinations.stories.label.message).toBe('Stories')
-    expect(newsDestinations.publisher.label.message).toBe('Explore')
+    expect(newsDestinations.publisher.label.message).toBe('Publications')
+    expect(newsDestinations.publisher.href).toBe('/publications')
     expect(newsDestinations.profile.label.message).toBe('You')
     expect(newsDestinations.shorts.label.message).toBe('Video')
     expect(newsDestinations.latest.label.message).toBe('Latest')

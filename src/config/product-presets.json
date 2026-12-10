@@ -121,6 +121,9 @@
         "PublisherDirectory": {
           "contentWidth": "wide"
         },
+        "PublicationsAll": {
+          "contentWidth": "wide"
+        },
         "PostThread": {
           "contentWidth": "wide"
         },

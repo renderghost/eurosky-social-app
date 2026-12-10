@@ -1,6 +1,6 @@
 # News integration hooks
 
-The news app (Today, Stories, the story and article pages, Explore) was built
+The news app (Today, Stories, the story and article pages, Publications) was built
 ahead of several data sources. Where hardcoded, sample or stand-in data takes
 the place of a future integration, the code carries a comment tagged:
 
@@ -34,7 +34,7 @@ Sample data on Today only shows in development builds (`SHOW_TODAY_SAMPLES` in
 | Topics | EUR-782 | The themes with the most stories today | `src/screens/TodayScreen/index.tsx`, `src/features/today/plan.ts`, `src/screens/Stories/index.tsx` |
 | Trusted outlets | EUR-783 | Not applied anywhere | `src/screens/TodayScreen/index.tsx` (and the Stories theme groups) |
 | Followed stories | EUR-784, EUR-763 | A slice of Top stories, dev builds only | `src/screens/TodayScreen/index.tsx` |
-| Explore by the reader's choices | EUR-790 | Device locale and app language | `src/screens/Publisher/Directory.tsx` |
+| Publications by the reader's choices | EUR-790, EUR-802 | Device country, Bluesky content languages, the themes with the most stories today | `src/screens/Publisher/Directory.tsx` |
 
 ### `social` – Bluesky signals from the reader's network (EUR-762, EUR-758)
 
@@ -77,10 +77,15 @@ publishers' Bluesky accounts, with no duration: `src/screens/TodayScreen/index.t
 `VideoCard` can draw a live stream with viewer counts, but nothing produces one:
 `src/components/news/types.ts`.
 
-### `outlets` – Explore data from the news service (EUR-797, EUR-798)
+### `outlets` – Publications data from the news service (EUR-797, EUR-803)
 
-Follower counts come from loading every publisher profile; outlet types show
-the API's raw English word: `src/screens/Publisher/Directory.tsx`.
+- Follower counts and follows come from loading every publisher profile:
+  `src/screens/Publisher/Directory.tsx`.
+- Kind and reach (local, national, international) are guessed from the API's
+  free-text kind; there is no ownership data, so nothing is marked
+  independent: `src/features/publishers/publications.ts`.
+- The full list filters and searches the whole registry on the device:
+  `src/screens/Publisher/AllPublications.tsx`.
 
 ### `today-samples`
 
