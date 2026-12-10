@@ -442,6 +442,36 @@ function ListPanel({
 }
 
 /**
+ * A section's title and description on their own, for blocks that are not a
+ * card layout, such as a story's coverage by event. Matches `Section`'s
+ * header; `trailing` sits at its end.
+ */
+export function SectionHeading({
+  title,
+  titleSize = 'section',
+  description,
+  trailing = null,
+}: {
+  title?: string
+  titleSize?: SectionTitleSize
+  description?: string
+  trailing?: React.ReactNode
+}) {
+  const {width, onLayout} = useMeasuredWidth(0)
+  return (
+    <View onLayout={onLayout} style={[a.w_full]}>
+      <SectionHeader
+        title={title}
+        titleSize={titleSize}
+        description={description}
+        widthClass={widthClassFor(width)}
+        trailing={trailing}
+      />
+    </View>
+  )
+}
+
+/**
  * A white panel of list rows with inset hairlines, for blocks a layout can't
  * express, such as rows grouped under small sub-headings. Each child is one
  * row. Wrap a row in `SectionListPanel.Plain` to leave out the line above

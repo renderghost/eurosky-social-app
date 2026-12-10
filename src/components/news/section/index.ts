@@ -6,6 +6,7 @@ export {
   SectionBand,
   SectionColumn,
   SectionColumns,
+  SectionHeading,
   SectionListPanel,
   SectionStack,
   type SectionTitleSize,

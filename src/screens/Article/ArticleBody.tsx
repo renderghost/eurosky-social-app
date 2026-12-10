@@ -8,15 +8,16 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {ArrowTopRight_Stroke2_Corner0_Rounded as ExternalIcon} from '#/components/icons/Arrow'
 import {LinkCard} from '#/components/news/LinkCard'
 import {OutletAvatarsProvider} from '#/components/news/OutletLogo'
+import {
+  Section,
+  SectionHeading,
+  SectionListPanel,
+} from '#/components/news/section'
 import {StoryCard} from '#/components/news/StoryCard'
 import {Text} from '#/components/Typography'
 import {type ArticlePageModel} from '#/features/stories/articlePage'
 import {toLinkCardData} from '#/features/stories/card'
 import {ShareButton} from '#/features/stories/components/ShareButton'
-import {
-  ListPanel,
-  SectionTitle,
-} from '#/features/stories/components/StorySection'
 import {articleHref, storyHref} from '#/features/stories/links'
 
 /** Width of the conversation column beside the article on wide screens. */
@@ -175,15 +176,15 @@ function ArticleHeader({page}: {page: ArticlePageModel}) {
 function PartOfStory({story}: {story: {key: string; headline: string}}) {
   const {t: l} = useLingui()
   return (
-    <View testID="articleStory" style={[a.gap_md]}>
-      <SectionTitle
-        size="md"
+    <View testID="articleStory">
+      <SectionHeading
+        titleSize="label"
         title={l({
           message: 'Part of the story',
           context: 'the story a news article belongs to',
         })}
       />
-      <ListPanel>
+      <SectionListPanel>
         <StoryCard
           size="list"
           story={{
@@ -202,7 +203,7 @@ function PartOfStory({story}: {story: {key: string; headline: string}}) {
             siblings: [],
           }}
         />
-      </ListPanel>
+      </SectionListPanel>
     </View>
   )
 }
@@ -212,23 +213,24 @@ function OtherVersions({page}: {page: ArticlePageModel}) {
   const {t: l} = useLingui()
   if (page.otherVersions.length === 0) return null
   return (
-    <View testID="articleOtherVersions" style={[a.gap_md]}>
-      <SectionTitle
-        title={l({
-          message: 'Other outlets’ versions',
-          context: 'article page: the same news by other outlets',
-        })}
-      />
-      <ListPanel>
-        {page.otherVersions.map(article => (
-          <LinkCard
-            key={article.uri}
-            article={toLinkCardData(article)}
-            size="list"
-          />
-        ))}
-      </ListPanel>
-    </View>
+    <Section
+      testID="articleOtherVersions"
+      title={l({
+        message: 'Other outlets’ versions',
+        context: 'article page: the same news by other outlets',
+      })}
+      layout="list"
+      items={page.otherVersions}
+      keyExtractor={article => article.uri}
+      hasPicture={article => !!article.imageUrl}
+      renderItem={(article, slot) => (
+        <LinkCard
+          article={toLinkCardData(article)}
+          size={slot.size}
+          accent={slot.accent}
+        />
+      )}
+    />
   )
 }
 

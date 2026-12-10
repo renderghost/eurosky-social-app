@@ -1,7 +1,5 @@
-import {View} from 'react-native'
 import {useLingui} from '@lingui/react/macro'
 
-import {atoms as a, useTheme} from '#/alf'
 import {
   Section,
   type SectionLayout,
@@ -9,7 +7,6 @@ import {
   type Slot,
 } from '#/components/news/section'
 import {StoryCard} from '#/components/news/StoryCard'
-import {Text} from '#/components/Typography'
 import {useThemeName} from '#/features/news/dutch/queries'
 import {type StoryCardModel} from '../card'
 import {type StoryGroupId} from '../groups'
@@ -36,29 +33,6 @@ export function useStoryGroupTitle() {
         : id.kind === 'more'
           ? l({message: 'More stories', context: 'stories group'})
           : themeName(id.slug)
-}
-
-/**
- * A heading on a story or article page. No rule above it: space and
- * alignment set sections apart.
- */
-export function StoryGroupHeading({
-  title,
-  testID,
-}: {
-  title: string
-  testID?: string
-}) {
-  const t = useTheme()
-  return (
-    <View testID={testID} style={[a.pt_sm]}>
-      <Text
-        accessibilityRole="header"
-        style={[a.text_xl, a.font_bold, a.leading_snug, t.atoms.text]}>
-        {title}
-      </Text>
-    </View>
-  )
 }
 
 /** Where each group sits in the section system. */

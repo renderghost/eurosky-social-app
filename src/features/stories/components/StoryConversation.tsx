@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {ActivityIndicator, ScrollView, View} from 'react-native'
+import {ActivityIndicator, View} from 'react-native'
 import {moderatePost} from '@bsky/sdk/moderation'
 import {Trans, useLingui} from '@lingui/react/macro'
 
@@ -7,6 +7,7 @@ import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {Post} from '#/view/com/post/Post'
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
+import {Section} from '#/components/news/section'
 import {VideoCard} from '#/components/news/VideoCard'
 import {Text} from '#/components/Typography'
 import {type app} from '#/lexicons'
@@ -19,9 +20,7 @@ import {useStoryPostsQuery} from '../queries'
  */
 const POSTS_SHOWN = 5
 const POSTS_SHOWN_PHONE = 2
-/** Width of a video card in the video row. */
-const VIDEO_CARD_WIDTH = 320
-/** A short's width as a share of a video card's, from the section layouts. */
+/** A short's width as a share of a video card's. */
 const SHORT_WIDTH = 0.45
 
 /**
@@ -262,34 +261,21 @@ export function StoryVideos({uris}: {uris: string[]}) {
  */
 export function VideoRow({posts}: {posts: app.bsky.feed.defs.PostView[]}) {
   const {t: l} = useLingui()
-  const {gtMobile} = useBreakpoints()
   const videos = posts.flatMap(post => toVideoCardData(post) ?? [])
-  if (videos.length === 0) return null
   return (
-    <View testID="storyVideos" style={[a.gap_md]}>
-      <ConversationHeading
-        title={l({
-          message: 'Video',
-          context: 'story page section: videos from posts',
-        })}
-      />
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={gtMobile}
-        contentContainerStyle={[a.gap_lg]}>
-        {videos.map(video => (
-          <View
-            key={video.key}
-            style={{
-              width:
-                video.kind === 'short'
-                  ? Math.round(VIDEO_CARD_WIDTH * SHORT_WIDTH)
-                  : VIDEO_CARD_WIDTH,
-            }}>
-            <VideoCard video={video} />
-          </View>
-        ))}
-      </ScrollView>
-    </View>
+    <Section
+      testID="storyVideos"
+      title={l({
+        message: 'Video',
+        context: 'story page section: videos from posts',
+      })}
+      titleSize="label"
+      layout="shelf"
+      items={videos}
+      keyExtractor={video => video.key}
+      hasPicture={() => true}
+      shelfWidthScale={video => (video.kind === 'short' ? SHORT_WIDTH : 1)}
+      renderItem={video => <VideoCard video={video} />}
+    />
   )
 }
