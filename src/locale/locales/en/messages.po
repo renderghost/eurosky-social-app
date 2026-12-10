@@ -242,7 +242,7 @@ msgstr "{0, plural, one {# story across outlets} other {# stories across outlets
 #. placeholder {0}: numUnreadNotifications ?? 0
 #: src/view/shell/bottom-bar/BottomBar.tsx:254
 #: src/view/shell/bottom-bar/BottomBar.tsx:286
-#: src/view/shell/Drawer.tsx:636
+#: src/view/shell/Drawer.tsx:651
 msgid "{0, plural, one {# unread item} other {# unread items}}"
 msgstr ""
 
@@ -466,15 +466,15 @@ msgstr "{0} more"
 #. placeholder {0}: BRAND.name
 #: src/features/frontpages/directory/index.tsx:125
 #: src/features/news/hub/NewsHubHeader.tsx:42
-#: src/Navigation.tsx:252
-#: src/Navigation.tsx:263
+#: src/Navigation.tsx:277
+#: src/Navigation.tsx:288
 msgid "{0} News"
 msgstr "{0} News"
 
 #. placeholder {0}: BRAND.name
 #: src/features/frontpages/legacy/NewsroomScreen.tsx:114
 #: src/features/newsFeed/legacy/NewsFeedRightRail.tsx:73
-#: src/Navigation.tsx:253
+#: src/Navigation.tsx:278
 msgid "{0} Newsrooms"
 msgstr "{0} Newsrooms"
 
@@ -614,8 +614,8 @@ msgstr "{0}/{imageCount}"
 #. placeholder {0}: i18n.number(UNREAD_NOTIFICATION_CAP - 1)
 #: src/screens/Messages/components/InboxRequests.tsx:55
 #: src/screens/Settings/components/SettingsList.tsx:328
-#: src/view/shell/desktop/LeftNav.tsx:710
-#: src/view/shell/Drawer.tsx:781
+#: src/view/shell/desktop/LeftNav.tsx:721
+#: src/view/shell/Drawer.tsx:813
 msgid "{0}+"
 msgstr "{0}+"
 
@@ -627,7 +627,7 @@ msgstr "{0}+ requests"
 
 #. Displayed when the number of notifications exceeds the cap – for example, 99+ notifications
 #. placeholder {0}: i18n.number(UNREAD_NOTIFICATION_CAP - 1)
-#: src/screens/Moderation/index.tsx:173
+#: src/screens/Moderation/index.tsx:174
 msgid "{0}+ updates"
 msgstr "{0}+ updates"
 
@@ -715,7 +715,7 @@ msgstr "{actor} was live"
 msgid "{actor} was live <0>{count, plural, one {# time} other {# times}}</0>"
 msgstr "{actor} was live <0>{count, plural, one {# time} other {# times}}</0>"
 
-#: src/screens/Moderation/index.tsx:178
+#: src/screens/Moderation/index.tsx:179
 msgid "{badge, plural, one {# update} other {# updates}}"
 msgstr "{badge, plural, one {# update} other {# updates}}"
 
@@ -776,7 +776,7 @@ msgstr "{count, plural, one {# request} other {# requests}}"
 msgid "{count, plural, one {# story} other {# stories}}"
 msgstr "{count, plural, one {# story} other {# stories}}"
 
-#: src/view/shell/desktop/LeftNav.tsx:561
+#: src/view/shell/desktop/LeftNav.tsx:572
 msgid "{count, plural, one {# unread item} other {# unread items}}"
 msgstr ""
 
@@ -938,6 +938,11 @@ msgstr "{JOIN_REQUESTS_THRESHOLD}+ new join requests"
 msgid "{joinedAllTimeCount, plural, other {# users have}} joined!"
 msgstr ""
 
+#. How much a small mini weighs, e.g. 340 kB to download.
+#: src/features/tiles/components/TileInfoDialog.tsx:176
+msgid "{kilobytes} kB to download."
+msgstr "{kilobytes} kB to download."
+
 #. Screen reader label for the carousel position. {label} is the carousel name, {position} is the 1-based number of the current item, and {count} is the total number of items.
 #: src/components/Gallery/PageDots.tsx:42
 msgid "{label}, item {position} of {count}"
@@ -1009,6 +1014,11 @@ msgstr "{MEDIA_TIME_NUDGE_SECONDS} seconds earlier"
 msgid "{MEDIA_TIME_NUDGE_SECONDS} seconds later"
 msgstr "{MEDIA_TIME_NUDGE_SECONDS} seconds later"
 
+#. How much a mini weighs, e.g. 18.1 MB to download.
+#: src/features/tiles/components/TileInfoDialog.tsx:172
+msgid "{megabytes} MB to download."
+msgstr "{megabytes} MB to download."
+
 #. The number of group chat members out of the total number of permitted users.
 #: src/screens/Messages/ConversationSettings/MembersAndRequests.tsx:39
 msgid "{memberCount}/{memberLimit}"
@@ -1021,6 +1031,11 @@ msgstr ""
 #: src/features/mediaTime/components/MomentRoom.tsx:607
 msgid "{more, plural, one {# more reply} other {# more replies}}"
 msgstr "{more, plural, one {# more reply} other {# more replies}}"
+
+#. After the first places or topics of a news interest, how many more it has, e.g. “Technology · Science +6 more”
+#: src/features/news/explore/components/ExploreInterestPicker.tsx:54
+msgid "{more, plural, one {+# more} other {+# more}}"
+msgstr "{more, plural, one {+# more} other {+# more}}"
 
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:189
 msgid "{name} (default)"
@@ -1283,7 +1298,7 @@ msgstr "{timeElapsed} on <0>{appName}</0>"
 msgid "{title} is your default interest"
 msgstr "{title} is your default interest"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:955
+#: src/features/frontpages/editorial/SlotPicker.tsx:1087
 msgid "{title}, already pinned on the front page"
 msgstr "{title}, already pinned on the front page"
 
@@ -1328,7 +1343,7 @@ msgid "{unnamed, plural, one {{first}, {second} and # more covered this} other {
 msgstr "{unnamed, plural, one {{first}, {second} and # more covered this} other {{first}, {second} and # more covered this}}"
 
 #: src/screens/Settings/Settings.tsx:206
-#: src/view/shell/Drawer.tsx:796
+#: src/view/shell/Drawer.tsx:828
 msgid "{unreadCount, plural, one {# unread update} other {# unread updates}}"
 msgstr "{unreadCount, plural, one {# unread update} other {# unread updates}}"
 
@@ -1503,13 +1518,13 @@ msgstr "<0>{0}, </0><1>{1}, </1>and {2, plural, one {# other} other {# others}} 
 
 #. placeholder {0}: formatCount(i18n, profile?.followersCount ?? 0)
 #. placeholder {1}: profile?.followersCount || 0
-#: src/view/shell/Drawer.tsx:180
+#: src/view/shell/Drawer.tsx:182
 msgid "<0>{0}</0> {1, plural, one {follower} other {followers}}"
 msgstr ""
 
 #. placeholder {0}: formatCount(i18n, profile?.followsCount ?? 0)
 #. placeholder {1}: profile?.followsCount || 0
-#: src/view/shell/Drawer.tsx:191
+#: src/view/shell/Drawer.tsx:193
 msgid "<0>{0}</0> {1, plural, one {following} other {following}}"
 msgstr ""
 
@@ -1620,19 +1635,23 @@ msgstr ""
 msgid "7 days"
 msgstr ""
 
-#: src/features/frontpages/editorial/index.tsx:299
-msgid "A carousel holds posts only, not feeds or starter packs."
-msgstr "A carousel holds posts only, not feeds or starter packs."
+#: src/features/frontpages/editorial/index.tsx:311
+msgid "A carousel holds posts only, not feeds, starter packs or supplements."
+msgstr "A carousel holds posts only, not feeds, starter packs or supplements."
 
 #: src/screens/Onboarding/StepFinished/ValuePropositionPager.shared.tsx:27
 msgid "A collection of popular feeds you can find on Bluesky, including News, Booksky, Game Dev, Blacksky, and Fountain Pens"
 msgstr ""
 
-#: src/features/frontpages/editorial/index.tsx:301
+#: src/features/tiles/components/TileInvite.tsx:155
+msgid "A companion like this one to keep you company"
+msgstr "A companion like this one to keep you company"
+
+#: src/features/frontpages/editorial/index.tsx:313
 msgid "A featured-feeds card holds feeds only."
 msgstr "A featured-feeds card holds feeds only."
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:274
+#: src/features/frontpages/editorial/SlotPicker.tsx:316
 msgid "A feed's card, with its latest posts"
 msgstr "A feed's card, with its latest posts"
 
@@ -1691,6 +1710,14 @@ msgstr "A loyal dog trots along the bottom of the screen. Tap it to make it bark
 #: src/components/dms/getReactionInfo.ts:58
 msgid "a message"
 msgstr ""
+
+#: src/features/tiles/screens/AppsScreen.tsx:348
+msgid "A mini is a small app that plays inside a post. Install one from the lists below, or with the button under a post that carries one, and you will find it here."
+msgstr "A mini is a small app that plays inside a post. Install one from the lists below, or with the button under a post that carries one, and you will find it here."
+
+#: src/features/tiles/components/AddTileButton.tsx:131
+msgid "A mini is a small interactive page, a game, a chart, a toy, that plays right inside a post. If someone shared one with you, paste its address below."
+msgstr "A mini is a small interactive page, a game, a chart, a toy, that plays right inside a post. If someone shared one with you, paste its address below."
 
 #: src/screens/ModerationInbox/components/util/noticeLabels.ts:46
 msgid "A moderator reviewed your appeal and reversed the original decision."
@@ -1754,16 +1781,27 @@ msgstr ""
 msgid "A selected recipient is not followed by the sender."
 msgstr "A selected recipient is not followed by the sender."
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:281
+#: src/features/frontpages/editorial/SlotPicker.tsx:323
 msgid "A starter pack's people, or its latest posts"
 msgstr "A starter pack's people, or its latest posts"
 
-#: src/Navigation.tsx:678
+#: src/features/supplements/SupplementsScreen.tsx:112
+msgid "A supplement gathers coverage of a temporary theme, such as an election. Once published, add it to your front page from the + between stories."
+msgstr "A supplement gathers coverage of a temporary theme, such as an election. Once published, add it to your front page from the + between stories."
+
+#: src/Navigation.tsx:738
 #: src/screens/Settings/AboutSettings.tsx:87
 #: src/screens/Settings/Settings.tsx:304
 #: src/screens/Settings/Settings.tsx:307
 msgid "About"
 msgstr ""
+
+#: src/features/tiles/components/TileCatalogue.tsx:211
+#: src/features/tiles/components/TileCatalogue.tsx:397
+#: src/features/tiles/components/TileInfoDialog.tsx:112
+#: src/features/tiles/screens/AppsScreen.tsx:478
+msgid "About {name}"
+msgstr "About {name}"
 
 #: src/features/newsFeed/components/interests/InterestEditor.tsx:396
 msgid "About what?"
@@ -1815,11 +1853,11 @@ msgstr "Access requested! The group owner will review your request."
 msgid "Accessibility"
 msgstr ""
 
-#: src/Navigation.tsx:541
+#: src/Navigation.tsx:601
 msgid "Accessibility Settings"
 msgstr ""
 
-#: src/Navigation.tsx:609
+#: src/Navigation.tsx:669
 #: src/screens/Login/PasswordSignin.tsx:186
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:22
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:23
@@ -1967,7 +2005,7 @@ msgstr "Action taken"
 msgid "Active index {0} (from {1}), {2} user navigation events"
 msgstr "Active index {0} (from {1}), {2} user navigation events"
 
-#: src/Navigation.tsx:224
+#: src/Navigation.tsx:238
 #: src/screens/Atmosphere/ActivityList/index.tsx:55
 msgid "Activity"
 msgstr "Activity"
@@ -1978,7 +2016,7 @@ msgstr "Activity"
 msgid "Activity from others"
 msgstr ""
 
-#: src/Navigation.tsx:654
+#: src/Navigation.tsx:714
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:744
 msgid "Activity notifications"
 msgstr "Activity notifications"
@@ -1994,11 +2032,16 @@ msgstr "Activity notifications"
 msgid "Add"
 msgstr ""
 
+#: src/features/supplements/ArticlePicker.tsx:135
+msgctxt "Add an article"
+msgid "Add"
+msgstr "Add"
+
 #: src/components/StarterPack/Wizard/WizardListCard.tsx:62
 msgid "Add {displayName} to Starter Pack"
 msgstr "Add {displayName} to Starter Pack"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:958
+#: src/features/frontpages/editorial/SlotPicker.tsx:1090
 msgid "Add {title}"
 msgstr "Add {title}"
 
@@ -2021,8 +2064,8 @@ msgstr "Add a comment…"
 msgid "Add a content warning"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:217
-#: src/features/frontpages/editorial/SlotPicker.tsx:221
+#: src/features/frontpages/editorial/SlotPicker.tsx:257
+#: src/features/frontpages/editorial/SlotPicker.tsx:261
 msgid "Add a feed"
 msgstr "Add a feed"
 
@@ -2032,19 +2075,34 @@ msgstr "Add a feed"
 msgid "Add a link"
 msgstr "Add a link"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:606
-#: src/features/frontpages/editorial/SlotPicker.tsx:609
+#. Accessibility label for the button in the post composer that opens the dialog to attach a mini (an interactive web page) to the post.
+#: src/features/tiles/components/AddTileButton.tsx:46
+#: src/features/tiles/components/AddTileButton.tsx:125
+msgid "Add a mini"
+msgstr "Add a mini"
+
+#: src/features/frontpages/editorial/SlotPicker.tsx:736
+#: src/features/frontpages/editorial/SlotPicker.tsx:739
 msgid "Add a post"
 msgstr "Add a post"
+
+#: src/features/frontpages/editorial/SlotPicker.tsx:109
+msgid "Add a post, feed, starter pack or supplement here"
+msgstr "Add a post, feed, starter pack or supplement here"
 
 #: src/features/frontpages/editorial/Section.tsx:562
 msgid "Add a section here"
 msgstr "Add a section here"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:217
-#: src/features/frontpages/editorial/SlotPicker.tsx:221
+#: src/features/frontpages/editorial/SlotPicker.tsx:257
+#: src/features/frontpages/editorial/SlotPicker.tsx:261
 msgid "Add a starter pack"
 msgstr "Add a starter pack"
+
+#: src/features/frontpages/editorial/SlotPicker.tsx:231
+#: src/features/frontpages/editorial/SlotPicker.tsx:235
+msgid "Add a supplement"
+msgstr "Add a supplement"
 
 #: src/features/liveNow/components/GoLiveDialog.tsx:118
 msgid "Add a temporary live status to your profile. When someone clicks on your avatar, they’ll see information about your live event."
@@ -2074,6 +2132,10 @@ msgstr ""
 msgid "Add alt text (optional)"
 msgstr ""
 
+#: src/features/supplements/ArticlePicker.tsx:182
+msgid "Add an article by link"
+msgstr "Add an article by link"
+
 #: src/features/newsFeed/components/interests/NewsInterestsSetup.tsx:188
 #: src/features/newsFeed/components/interests/NewsInterestsSetup.tsx:196
 msgid "Add an interest"
@@ -2085,16 +2147,16 @@ msgstr "Add an interest for each slice of the news you follow, like tech from an
 
 #: src/screens/Settings/Settings.tsx:617
 #: src/screens/Settings/Settings.tsx:620
-#: src/view/shell/desktop/LeftNav.tsx:392
-#: src/view/shell/desktop/LeftNav.tsx:395
+#: src/view/shell/desktop/LeftNav.tsx:397
+#: src/view/shell/desktop/LeftNav.tsx:400
 msgid "Add another account"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1752
+#: src/view/com/composer/Composer.tsx:1808
 msgid "Add another post"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2447
+#: src/view/com/composer/Composer.tsx:2519
 msgid "Add another post to thread"
 msgstr ""
 
@@ -2111,6 +2173,15 @@ msgstr ""
 #: src/screens/Settings/components/AddAppPasswordDialog.tsx:111
 msgid "Add App Password"
 msgstr ""
+
+#. placeholder {0}: article.title
+#: src/features/supplements/ArticlePicker.tsx:124
+msgid "Add article: {0}"
+msgstr "Add article: {0}"
+
+#: src/features/supplements/ArticlePicker.tsx:55
+msgid "Add articles"
+msgstr "Add articles"
 
 #: src/features/muForYouFeed/index.tsx:85
 #: src/features/muForYouFeed/index.tsx:91
@@ -2131,7 +2202,7 @@ msgstr "Add card"
 msgid "Add emoji reaction"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:97
+#: src/features/frontpages/editorial/SlotPicker.tsx:110
 msgid "Add existing post, feed or starter pack here"
 msgstr "Add existing post, feed or starter pack here"
 
@@ -2150,6 +2221,8 @@ msgstr ""
 #: src/features/profileLinks/components/LinkFormDialog.tsx:433
 #: src/features/profileLinks/components/LinkFormDialog.tsx:452
 #: src/features/profileLinks/components/ProfileLinksEditor.tsx:218
+#: src/features/supplements/ArticlePicker.tsx:224
+#: src/features/supplements/ArticlePicker.tsx:237
 msgid "Add link"
 msgstr "Add link"
 
@@ -2163,6 +2236,11 @@ msgstr ""
 #: src/screens/Messages/ConversationSettings/AddMembersLink.tsx:126
 msgid "Add members"
 msgstr "Add members"
+
+#: src/features/tiles/components/AddTileButton.tsx:202
+#: src/features/tiles/components/AddTileButton.tsx:204
+msgid "Add mini"
+msgstr "Add mini"
 
 #: src/components/moderation/ReportDialog/index.tsx:617
 #: src/components/moderation/ReportDialog/index.tsx:621
@@ -2234,8 +2312,8 @@ msgstr ""
 msgid "Add this feed to your feeds"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:293
-#: src/features/frontpages/editorial/SlotPicker.tsx:296
+#: src/features/frontpages/editorial/SlotPicker.tsx:346
+#: src/features/frontpages/editorial/SlotPicker.tsx:349
 msgid "Add to front page"
 msgstr "Add to front page"
 
@@ -2264,6 +2342,11 @@ msgstr "Add to this moment…"
 msgid "Add user to list"
 msgstr ""
 
+#: src/features/supplements/ArticlePicker.tsx:133
+msgctxt "An article in a supplement"
+msgid "Added"
+msgstr "Added"
+
 #. placeholder {0}: createSanitizedDisplayName( profile.kind.addedBy, true, moderateProfile(profile.kind.addedBy, moderationOpts).ui('displayName'), )
 #: src/screens/Messages/ConversationSettings/Member.tsx:109
 msgid "Added by {0}"
@@ -2285,6 +2368,11 @@ msgstr "Added to saved posts"
 #: src/components/dialogs/StarterPackDialog.tsx:268
 msgid "Added to Starter Pack"
 msgstr "Added to Starter Pack"
+
+#. placeholder {0}: article.title
+#: src/features/supplements/ArticlePicker.tsx:123
+msgid "Added: {0}"
+msgstr "Added: {0}"
 
 #: src/components/dialogs/lists/CreateListFromStarterPackDialog.tsx:221
 #: src/components/dialogs/lists/CreateListFromStarterPackDialog.tsx:226
@@ -2331,7 +2419,7 @@ msgstr ""
 msgid "Adult Content"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:465
+#: src/screens/Moderation/index.tsx:472
 msgid "Adult content can only be enabled via the Web at <0>bsky.app</0>."
 msgstr ""
 
@@ -2348,7 +2436,7 @@ msgstr ""
 msgid "Adult sexual abuse content"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:509
+#: src/screens/Moderation/index.tsx:516
 msgid "Advanced"
 msgstr ""
 
@@ -2392,13 +2480,18 @@ msgstr ""
 msgid "All"
 msgstr ""
 
+#: src/features/tiles/screens/AppsScreen.tsx:269
+msgctxt "filter: every category of minis"
+msgid "All"
+msgstr "All"
+
 #: src/screens/ModerationInbox/components/FilterMenu.tsx:26
 msgctxt "moderation-report-filter"
 msgid "All"
 msgstr "All"
 
 #. Tab label in Notifications that shows every notification. Space is tight, so keep it as short as possible.
-#: src/screens/Notifications/index.tsx:106
+#: src/screens/Notifications/index.tsx:110
 msgctxt "notifications tab"
 msgid "All"
 msgstr "All"
@@ -2455,7 +2548,7 @@ msgid "All the feeds you've saved, right in one place."
 msgstr ""
 
 #: src/features/news/explore/components/ExploreSectionFront.tsx:91
-#: src/features/news/explore/useInterestTitle.ts:56
+#: src/features/news/explore/useInterestTitle.ts:83
 #: src/features/newsFeed/components/interests/InterestEditor.tsx:409
 #: src/features/newsFeed/components/SetupTopics.tsx:51
 msgid "All topics"
@@ -2786,7 +2879,7 @@ msgstr "Anyone who has it will no longer be able to join or request to join. You
 msgid "app data"
 msgstr "app data"
 
-#: src/Navigation.tsx:686
+#: src/Navigation.tsx:746
 #: src/screens/Settings/AppIconSettings/index.tsx:62
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:19
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:24
@@ -2824,7 +2917,7 @@ msgstr ""
 msgid "App passwords"
 msgstr ""
 
-#: src/Navigation.tsx:509
+#: src/Navigation.tsx:569
 #: src/screens/Settings/AppPasswords.tsx:52
 msgid "App Passwords"
 msgstr ""
@@ -2905,7 +2998,7 @@ msgstr "Appeal this label"
 msgid "Appeal under review"
 msgstr "Appeal under review"
 
-#: src/Navigation.tsx:549
+#: src/Navigation.tsx:609
 #: src/screens/Settings/AppearanceSettings.tsx:77
 #: src/screens/Settings/Settings.tsx:256
 #: src/screens/Settings/Settings.tsx:259
@@ -2945,6 +3038,16 @@ msgstr "Apply update from this channel"
 #: src/screens/Atmosphere/index.tsx:58
 msgid "Apps"
 msgstr "Apps"
+
+#: src/features/supplements/SupplementsScreen.tsx:139
+msgctxt "Supplements past their end date"
+msgid "Archive"
+msgstr "Archive"
+
+#: src/features/supplements/components.tsx:52
+msgctxt "A supplement past its end date"
+msgid "Archived"
+msgstr "Archived"
 
 #. placeholder {0}: niceDate(i18n, createdAt, 'medium')
 #: src/screens/PostThread/components/ReaderSeamControls.tsx:470
@@ -3018,7 +3121,7 @@ msgstr ""
 msgid "Are you sure you want to rescind your request to join {0}?"
 msgstr "Are you sure you want to rescind your request to join {0}?"
 
-#: src/view/com/composer/Composer.tsx:1890
+#: src/view/com/composer/Composer.tsx:1954
 msgid "Are you sure you'd like to discard this post?"
 msgstr ""
 
@@ -3039,7 +3142,7 @@ msgid "Art"
 msgstr ""
 
 #: src/features/news/article/NewsArticleScreen.tsx:93
-#: src/Navigation.tsx:286
+#: src/Navigation.tsx:332
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:44
 msgid "Article"
 msgstr "Article"
@@ -3084,10 +3187,10 @@ msgstr ""
 msgid "AT Protocol FAQ"
 msgstr "AT Protocol FAQ"
 
-#: src/Navigation.tsx:219
+#: src/Navigation.tsx:233
 #: src/screens/Atmosphere/index.tsx:75
-#: src/view/shell/desktop/LeftNav.tsx:797
-#: src/view/shell/Drawer.tsx:661
+#: src/view/shell/desktop/LeftNav.tsx:825
+#: src/view/shell/Drawer.tsx:676
 msgid "Atmosphere"
 msgstr "Atmosphere"
 
@@ -3112,7 +3215,7 @@ msgstr "Automated account"
 msgid "Automatic"
 msgstr "Automatic"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:998
+#: src/features/frontpages/editorial/SlotPicker.tsx:1130
 msgid "Automatic on the front page – pick to pin it here"
 msgstr "Automatic on the front page – pick to pin it here"
 
@@ -3121,7 +3224,7 @@ msgstr "Automatic on the front page – pick to pin it here"
 msgid "Automation label"
 msgstr "Automation label"
 
-#: src/Navigation.tsx:617
+#: src/Navigation.tsx:677
 #: src/screens/Settings/AutomationLabelSettings.tsx:104
 msgid "Automation Label"
 msgstr "Automation Label"
@@ -3384,15 +3487,15 @@ msgstr ""
 msgid "Block user and/or leave this conversation"
 msgstr "Block user and/or leave this conversation"
 
-#: src/components/Post/Embed/index.tsx:293
+#: src/components/Post/Embed/index.tsx:326
 msgid "Blocked"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:383
+#: src/screens/Moderation/index.tsx:390
 msgid "Blocked accounts"
 msgstr ""
 
-#: src/Navigation.tsx:326
+#: src/Navigation.tsx:386
 #: src/view/screens/ModerationBlockedAccounts.tsx:94
 msgid "Blocked Accounts"
 msgstr ""
@@ -3648,6 +3751,10 @@ msgstr ""
 msgid "By {authorName}"
 msgstr "By {authorName}"
 
+#: src/features/supplements/SupplementScreen.tsx:344
+msgid "By {editorName}"
+msgstr "By {editorName}"
+
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:54
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:61
 msgid "By {name}"
@@ -3737,6 +3844,8 @@ msgstr "Camera access needed"
 #: src/features/liveNow/components/GoLiveDialog.tsx:258
 #: src/features/liveNow/components/GoLiveDialog.tsx:264
 #: src/features/profileLinks/components/LinkFormDialog.tsx:292
+#: src/features/tiles/components/AddTileButton.tsx:190
+#: src/features/tiles/components/AddTileButton.tsx:192
 #: src/lib/media/picker.tsx:38
 #: src/screens/Deactivated.tsx:154
 #: src/screens/Messages/components/InviteLinkDialog.tsx:498
@@ -3763,11 +3872,11 @@ msgstr "Camera access needed"
 #: src/screens/Settings/Settings.tsx:349
 #: src/screens/Takendown.tsx:103
 #: src/screens/Takendown.tsx:106
-#: src/view/com/composer/Composer.tsx:1970
-#: src/view/com/composer/Composer.tsx:1981
+#: src/view/com/composer/Composer.tsx:2034
+#: src/view/com/composer/Composer.tsx:2045
 #: src/view/com/composer/photos/EditImageDialog.web.tsx:44
 #: src/view/com/composer/photos/EditImageDialog.web.tsx:53
-#: src/view/shell/desktop/LeftNav.tsx:271
+#: src/view/shell/desktop/LeftNav.tsx:276
 msgid "Cancel"
 msgstr ""
 
@@ -3821,15 +3930,15 @@ msgstr "Cancels signing in so you can check your username"
 msgid "Cane Corso"
 msgstr "Cane Corso"
 
-#: src/components/PostControls/index.tsx:98
-#: src/components/PostControls/index.tsx:124
-#: src/components/PostControls/index.tsx:148
+#: src/components/PostControls/index.tsx:99
+#: src/components/PostControls/index.tsx:125
+#: src/components/PostControls/index.tsx:149
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:69
 #: src/screens/PostThread/components/ReaderSeam.tsx:153
 #: src/screens/PostThread/components/ReaderSeam.tsx:170
 #: src/screens/PostThread/components/ReaderSeam.tsx:186
-#: src/state/shell/composer/index.tsx:154
-#: src/view/com/composer/Composer.tsx:422
+#: src/state/shell/composer/index.tsx:161
+#: src/view/com/composer/Composer.tsx:466
 msgid "Cannot interact with a blocked user"
 msgstr ""
 
@@ -3906,7 +4015,7 @@ msgid "cats dogs"
 msgstr "cats dogs"
 
 #: src/components/Post/Translated/index.tsx:436
-#: src/features/frontpages/editorial/SlotPicker.tsx:648
+#: src/features/frontpages/editorial/SlotPicker.tsx:778
 #: src/screens/Settings/components/Email2FAToggle.tsx:31
 msgid "Change"
 msgstr ""
@@ -4021,10 +4130,10 @@ msgstr "Channel"
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:73
 #: src/lib/hooks/useNotificationHandler.ts:156
-#: src/Navigation.tsx:704
+#: src/Navigation.tsx:764
 #: src/view/shell/bottom-bar/BottomBar.tsx:245
-#: src/view/shell/desktop/LeftNav.tsx:784
-#: src/view/shell/Drawer.tsx:605
+#: src/view/shell/desktop/LeftNav.tsx:812
+#: src/view/shell/Drawer.tsx:620
 msgid "Chat"
 msgstr ""
 
@@ -4081,7 +4190,7 @@ msgstr "Chat owners cannot leave a group chat."
 msgid "Chat recipient is not followed by the sender."
 msgstr "Chat recipient is not followed by the sender."
 
-#: src/Navigation.tsx:724
+#: src/Navigation.tsx:784
 msgid "Chat request inbox"
 msgstr ""
 
@@ -4091,7 +4200,7 @@ msgid "Chat requests"
 msgstr ""
 
 #: src/components/dms/ConvoMenu.tsx:88
-#: src/Navigation.tsx:719
+#: src/Navigation.tsx:779
 #: src/screens/Messages/ChatList.tsx:97
 #: src/screens/Messages/ChatList.tsx:101
 #: src/screens/Messages/ChatList.tsx:671
@@ -4169,11 +4278,11 @@ msgstr ""
 msgid "Child Sexual Abuse Material (CSAM)"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:953
+#: src/features/frontpages/editorial/SlotPicker.tsx:1085
 msgid "Choose {title}"
 msgstr "Choose {title}"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:666
+#: src/features/frontpages/editorial/SlotPicker.tsx:796
 msgid "Choose a feed to find posts in."
 msgstr "Choose a feed to find posts in."
 
@@ -4182,20 +4291,24 @@ msgstr "Choose a feed to find posts in."
 msgid "Choose a location"
 msgstr "Choose a location"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:668
+#: src/features/frontpages/editorial/SlotPicker.tsx:798
 msgid "Choose a starter pack to find its people's posts."
 msgstr "Choose a starter pack to find its people's posts."
 
-#: src/features/news/explore/components/ExploreInterestPicker.tsx:60
 #: src/features/news/explore/components/ExploreInterestPicker.tsx:65
 msgid "Choose an interest"
 msgstr "Choose an interest"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:641
+#. placeholder {0}: currentTitles.title
+#: src/features/news/explore/components/ExploreInterestPicker.tsx:64
+msgid "Choose an interest, now {0}"
+msgstr "Choose an interest, now {0}"
+
+#: src/features/frontpages/editorial/SlotPicker.tsx:771
 msgid "Choose another feed"
 msgstr "Choose another feed"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:642
+#: src/features/frontpages/editorial/SlotPicker.tsx:772
 msgid "Choose another starter pack"
 msgstr "Choose another starter pack"
 
@@ -4233,7 +4346,7 @@ msgstr ""
 msgid "Choose for me"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:298
+#: src/features/frontpages/editorial/SlotPicker.tsx:351
 msgid "Choose how to fill this slot."
 msgstr "Choose how to fill this slot."
 
@@ -4531,6 +4644,11 @@ msgstr ""
 msgid "Close menu"
 msgstr ""
 
+#: src/features/tiles/components/TileEmbed/index.tsx:161
+#: src/features/tiles/components/TileEmbed/index.web.tsx:193
+msgid "Close mini"
+msgstr "Close mini"
+
 #: src/features/inviteFriends/InviteScannerScreen.tsx:171
 msgid "Close scanner"
 msgstr "Close scanner"
@@ -4546,6 +4664,11 @@ msgstr "Close the incoming requests banner"
 #: src/components/Menu/index.tsx:380
 msgid "Close this dialog"
 msgstr ""
+
+#: src/features/tiles/components/TileEmbed/index.tsx:157
+#: src/features/tiles/components/TileEmbed/index.web.tsx:189
+msgid "Close this mini"
+msgstr "Close this mini"
 
 #: src/features/mediaTime/components/MomentRoom.tsx:434
 msgid "Close this moment"
@@ -4564,7 +4687,7 @@ msgstr ""
 msgid "Closes password update alert"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1979
+#: src/view/com/composer/Composer.tsx:2043
 msgid "Closes post composer and discards post draft"
 msgstr ""
 
@@ -4623,12 +4746,12 @@ msgid "Communication sent"
 msgstr "Communication sent"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:47
-#: src/Navigation.tsx:499
+#: src/Navigation.tsx:559
 #: src/view/screens/CommunityGuidelines.tsx:29
 msgid "Community Guidelines"
 msgstr ""
 
-#: src/Navigation.tsx:591
+#: src/Navigation.tsx:651
 #: src/screens/Settings/PetCompanionSettings.tsx:87
 #: src/screens/Settings/PetCompanionSettings.tsx:97
 #: src/screens/Settings/Settings.tsx:264
@@ -4654,12 +4777,12 @@ msgstr "Compose a new post"
 
 #: src/lib/hotkeys/index.tsx:66
 #: src/view/com/feeds/ComposerPrompt.tsx:161
-#: src/view/shell/desktop/LeftNav.tsx:665
+#: src/view/shell/desktop/LeftNav.tsx:676
 msgid "Compose new post"
 msgstr ""
 
 #. placeholder {0}: MAX_GRAPHEME_LENGTH || 0
-#: src/view/com/composer/Composer.tsx:1852
+#: src/view/com/composer/Composer.tsx:1916
 msgid "Compose posts up to {0, plural, other {# characters}} in length"
 msgstr ""
 
@@ -4667,11 +4790,11 @@ msgstr ""
 msgid "Compose reply"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2838
+#: src/view/com/composer/Composer.tsx:2910
 msgid "Compressing GIF..."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2840
+#: src/view/com/composer/Composer.tsx:2912
 msgid "Compressing video..."
 msgstr ""
 
@@ -4782,7 +4905,7 @@ msgstr ""
 msgid "Content and media"
 msgstr ""
 
-#: src/Navigation.tsx:662
+#: src/Navigation.tsx:722
 msgid "Content and Media"
 msgstr ""
 
@@ -4798,7 +4921,7 @@ msgstr "Content by {authorName}"
 msgid "Content deleted"
 msgstr "Content deleted"
 
-#: src/screens/Moderation/index.tsx:415
+#: src/screens/Moderation/index.tsx:422
 msgid "Content filters"
 msgstr ""
 
@@ -4823,7 +4946,7 @@ msgstr "Content removed"
 msgid "Content restored"
 msgstr "Content restored"
 
-#: src/Navigation.tsx:565
+#: src/Navigation.tsx:625
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:129
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:139
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:179
@@ -5037,6 +5160,11 @@ msgstr "Copy invite link"
 msgid "Copy link"
 msgstr ""
 
+#: src/features/tiles/components/TileActions.tsx:111
+msgctxt "action: copy the link to a mini"
+msgid "Copy link"
+msgstr "Copy link"
+
 #: src/components/StarterPack/ShareDialog.tsx:164
 msgid "Copy Link"
 msgstr ""
@@ -5094,6 +5222,10 @@ msgstr "Copy publication AT URI"
 msgid "Copy QR code"
 msgstr ""
 
+#: src/features/tiles/components/TileActions.tsx:104
+msgid "Copy the link to {name}"
+msgstr "Copy the link to {name}"
+
 #. placeholder {0}: displayName(pendingTransfer.source)
 #. placeholder {1}: displayName(pendingTransfer.destination)
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:278
@@ -5115,7 +5247,7 @@ msgstr "Copying…"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:42
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:109
-#: src/Navigation.tsx:504
+#: src/Navigation.tsx:564
 #: src/view/screens/CopyrightPolicy.tsx:26
 msgid "Copyright Policy"
 msgstr ""
@@ -5167,6 +5299,10 @@ msgstr ""
 msgid "Could not follow all matches. {0}"
 msgstr ""
 
+#: src/features/tiles/actions.ts:50
+msgid "Could not install this mini."
+msgstr "Could not install this mini."
+
 #: src/components/dms/AfterReportConversationDialog.tsx:162
 #: src/components/dms/AfterReportDialog.tsx:143
 #: src/components/dms/LeaveConvoPrompt.tsx:41
@@ -5210,6 +5346,11 @@ msgstr "Could not load profile"
 msgid "Could not load recommendations. Please try again."
 msgstr "Could not load recommendations. Please try again."
 
+#: src/features/tiles/play.ts:173
+#: src/features/tiles/screens/TileAppScreen.tsx:176
+msgid "Could not load this mini."
+msgstr "Could not load this mini."
+
 #: src/screens/Settings/DecorationsSettings.tsx:296
 msgid "Could not load your subscription status."
 msgstr "Could not load your subscription status."
@@ -5243,7 +5384,11 @@ msgstr "Could not share – please try again"
 msgid "Could not start checkout. Try again."
 msgstr "Could not start checkout. Try again."
 
-#: src/state/queries/moderation-inbox.ts:313
+#: src/features/tiles/actions.ts:60
+msgid "Could not uninstall this mini."
+msgstr "Could not uninstall this mini."
+
+#: src/state/queries/moderation-inbox.ts:325
 #: src/state/queries/notifications/settings.ts:123
 msgid "Could not update notification settings"
 msgstr ""
@@ -5265,6 +5410,10 @@ msgstr "Couldn’t change your handle. Your session may need an extra permission
 msgid "Couldn't check your status. Please try again."
 msgstr "Couldn't check your status. Please try again."
 
+#: src/features/supplements/SupplementScreen.tsx:252
+msgid "Couldn’t delete the supplement. Try again."
+msgstr "Couldn’t delete the supplement. Try again."
+
 #: src/features/frontpages/editorial/StarterPackHeader.tsx:135
 msgid "Couldn’t follow this starter pack. Try again."
 msgstr "Couldn’t follow this starter pack. Try again."
@@ -5278,7 +5427,7 @@ msgstr "Couldn’t load feeds. Try again."
 msgid "Couldn’t load GIFs"
 msgstr "Couldn’t load GIFs"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:829
+#: src/features/frontpages/editorial/SlotPicker.tsx:959
 msgid "Couldn’t load items. Try again."
 msgstr "Couldn’t load items. Try again."
 
@@ -5291,7 +5440,7 @@ msgstr "Couldn’t load more accounts, please try again"
 msgid "Couldn’t load more posts. Try again"
 msgstr "Couldn’t load more posts. Try again"
 
-#: src/features/frontpages/editorial/index.tsx:945
+#: src/features/frontpages/editorial/index.tsx:973
 msgid "Couldn’t load stories."
 msgstr "Couldn’t load stories."
 
@@ -5303,11 +5452,11 @@ msgstr "Couldn’t load the news. Try again later."
 msgid "Couldn’t load the outlets of your interests."
 msgstr "Couldn’t load the outlets of your interests."
 
-#: src/view/com/composer/Composer.tsx:414
+#: src/view/com/composer/Composer.tsx:458
 msgid "Couldn’t load the post to quote"
 msgstr "Couldn’t load the post to quote"
 
-#: src/features/frontpages/editorial/index.tsx:712
+#: src/features/frontpages/editorial/index.tsx:740
 msgid "Couldn’t load the published front page."
 msgstr "Couldn’t load the published front page."
 
@@ -5320,13 +5469,17 @@ msgstr "Couldn’t load these feeds."
 msgid "Couldn’t load this publication."
 msgstr "Couldn’t load this publication."
 
-#: src/features/frontpages/editorial/ResourceSlot.tsx:143
+#: src/features/frontpages/editorial/ResourceSlot.tsx:174
 msgid "Couldn’t load this slot."
 msgstr "Couldn’t load this slot."
 
 #: src/features/customEmbeds/tangledString/TangledStringEmbed.tsx:106
 msgid "Couldn't load this snippet."
 msgstr "Couldn't load this snippet."
+
+#: src/features/supplements/SupplementScreen.tsx:78
+msgid "Couldn’t load this supplement."
+msgstr "Couldn’t load this supplement."
 
 #: src/screens/Profile/Header/EditProfileDialog.tsx:198
 msgid "Couldn’t load your links. Please try again."
@@ -5336,17 +5489,25 @@ msgstr "Couldn’t load your links. Please try again."
 msgid "Couldn’t load your links. Retry"
 msgstr "Couldn’t load your links. Retry"
 
+#: src/features/supplements/SupplementsScreen.tsx:92
+msgid "Couldn’t load your supplements."
+msgstr "Couldn’t load your supplements."
+
 #: src/components/ShareDialog/ShareRow.tsx:127
 msgid "Couldn’t open {label}"
 msgstr "Couldn’t open {label}"
 
-#: src/features/frontpages/editorial/index.tsx:304
+#: src/features/frontpages/editorial/index.tsx:316
 msgid "Couldn’t place the item there. Choose another place."
 msgstr "Couldn’t place the item there. Choose another place."
 
-#: src/features/frontpages/editorial/index.tsx:321
+#: src/features/frontpages/editorial/index.tsx:333
 msgid "Couldn’t publish the front page. Your changes are still here. Try again."
 msgstr "Couldn’t publish the front page. Your changes are still here. Try again."
+
+#: src/features/supplements/SupplementScreen.tsx:238
+msgid "Couldn’t publish the supplement. Your changes are still here. Try again."
+msgstr "Couldn’t publish the supplement. Your changes are still here. Try again."
 
 #: src/screens/Login/PasswordSignin.tsx:135
 msgid "Couldn't reach the server for that account. Check your Internet connection and try again."
@@ -5359,6 +5520,10 @@ msgstr "Couldn’t save your links. Please try again."
 #: src/screens/Profile/Header/EditProfileDialog.tsx:333
 msgid "Couldn’t save your profile. Please try again."
 msgstr "Couldn’t save your profile. Please try again."
+
+#: src/features/supplements/ArticlePicker.tsx:89
+msgid "Couldn’t search articles. You can still add one by link."
+msgstr "Couldn’t search articles. You can still add one by link."
 
 #: src/features/customEmbeds/atmoRsvp/queries.ts:203
 msgid "Couldn't update your RSVP"
@@ -5427,7 +5592,7 @@ msgstr "Create a QR code for a Starter Pack"
 
 #: src/components/StarterPack/ProfileStarterPacks.tsx:206
 #: src/components/StarterPack/ProfileStarterPacks.tsx:315
-#: src/Navigation.tsx:755
+#: src/Navigation.tsx:815
 #: src/view/screens/Profile.tsx:629
 #: src/view/screens/Profile.tsx:630
 msgid "Create a Starter Pack"
@@ -5557,6 +5722,11 @@ msgid "Culture"
 msgstr ""
 
 #: src/components/PostEditedIndicator.tsx:90
+msgid "Current"
+msgstr "Current"
+
+#: src/features/supplements/SupplementsScreen.tsx:131
+msgctxt "Supplements between their dates"
 msgid "Current"
 msgstr "Current"
 
@@ -5729,8 +5899,10 @@ msgid "Default icons"
 msgstr ""
 
 #: src/components/dms/MessageOverlays.tsx:184
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:854
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:855
 #: src/features/newsFeed/components/interests/InterestEditor.tsx:131
+#: src/features/supplements/SupplementScreen.tsx:386
+#: src/features/supplements/SupplementScreen.tsx:432
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:335
 #: src/screens/Settings/AppPasswords.tsx:214
 #: src/screens/StarterPack/StarterPackScreen.tsx:623
@@ -5811,9 +5983,9 @@ msgstr ""
 msgid "Delete on {0}"
 msgstr "Delete on {0}"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:838
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:840
-#: src/view/com/composer/Composer.tsx:1864
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:839
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:841
+#: src/view/com/composer/Composer.tsx:1928
 msgid "Delete post"
 msgstr ""
 
@@ -5826,6 +5998,10 @@ msgstr "Delete Starter Pack"
 msgid "Delete Starter Pack?"
 msgstr "Delete Starter Pack?"
 
+#: src/features/supplements/SupplementScreen.tsx:379
+msgid "Delete supplement"
+msgstr "Delete supplement"
+
 #: src/features/newsFeed/components/interests/InterestEditor.tsx:126
 msgid "Delete this interest"
 msgstr "Delete this interest"
@@ -5834,16 +6010,20 @@ msgstr "Delete this interest"
 msgid "Delete this list?"
 msgstr ""
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:851
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:852
 msgid "Delete this post?"
 msgstr ""
+
+#: src/features/supplements/SupplementScreen.tsx:430
+msgid "Delete this supplement?"
+msgstr "Delete this supplement?"
 
 #: src/screens/Settings/components/AccountActionIntro.tsx:28
 #: src/screens/Settings/components/DeleteAccountDialog.tsx:322
 msgid "Delete your account"
 msgstr "Delete your account"
 
-#: src/components/Post/Embed/index.tsx:286
+#: src/components/Post/Embed/index.tsx:319
 msgid "Deleted"
 msgstr ""
 
@@ -5903,7 +6083,7 @@ msgstr "Destination content service"
 msgid "Detach quote"
 msgstr ""
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:888
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:889
 msgid "Detach quote post?"
 msgstr ""
 
@@ -6001,22 +6181,24 @@ msgstr "Disable this invite link?"
 #: src/lib/moderation/useLabelBehaviorDescription.ts:35
 #: src/lib/moderation/useLabelBehaviorDescription.ts:45
 #: src/lib/moderation/useLabelBehaviorDescription.ts:71
-#: src/screens/Moderation/index.tsx:455
+#: src/screens/Moderation/index.tsx:462
 msgid "Disabled"
 msgstr ""
 
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:102
 #: src/features/frontpages/editorial/Editor.tsx:129
+#: src/features/supplements/SupplementScreen.tsx:373
 #: src/screens/Profile/Header/EditProfileDialog.tsx:104
-#: src/view/com/composer/Composer.tsx:1642
-#: src/view/com/composer/Composer.tsx:1687
-#: src/view/com/composer/Composer.tsx:1897
+#: src/view/com/composer/Composer.tsx:1695
+#: src/view/com/composer/Composer.tsx:1740
+#: src/view/com/composer/Composer.tsx:1961
 #: src/view/com/composer/drafts/DraftItem.tsx:243
 #: src/view/com/composer/drafts/DraftsButton.tsx:128
 msgid "Discard"
 msgstr ""
 
 #: src/features/frontpages/editorial/Editor.tsx:123
+#: src/features/supplements/SupplementScreen.tsx:367
 msgid "Discard changes"
 msgstr "Discard changes"
 
@@ -6025,14 +6207,14 @@ msgstr "Discard changes"
 msgid "Discard changes?"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1640
+#: src/view/com/composer/Composer.tsx:1693
 #: src/view/com/composer/drafts/DraftItem.tsx:240
 #: src/view/com/composer/drafts/DraftsButton.tsx:94
 msgid "Discard draft?"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1657
-#: src/view/com/composer/Composer.tsx:1889
+#: src/view/com/composer/Composer.tsx:1710
+#: src/view/com/composer/Composer.tsx:1953
 msgid "Discard post?"
 msgstr ""
 
@@ -6083,7 +6265,7 @@ msgstr ""
 msgid "Dismiss banner"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2780
+#: src/view/com/composer/Composer.tsx:2852
 msgid "Dismiss error"
 msgstr ""
 
@@ -6177,10 +6359,10 @@ msgstr ""
 msgid "Don't worry! All existing messages and settings are saved and will be available after you verify you're an adult."
 msgstr ""
 
-#: src/view/shell/desktop/RightNav.tsx:161
-#: src/view/shell/desktop/RightNav.tsx:167
-#: src/view/shell/Drawer.tsx:495
-#: src/view/shell/Drawer.tsx:504
+#: src/view/shell/desktop/RightNav.tsx:164
+#: src/view/shell/desktop/RightNav.tsx:170
+#: src/view/shell/Drawer.tsx:510
+#: src/view/shell/Drawer.tsx:519
 msgid "Donate"
 msgstr "Donate"
 
@@ -6321,7 +6503,7 @@ msgstr "Drop here"
 msgid "Drop stories here, add one with +, or choose what fills it."
 msgstr "Drop stories here, add one with +, or choose what fills it."
 
-#: src/view/com/composer/text-input/TextInput.web.tsx:381
+#: src/view/com/composer/text-input/TextInput.web.tsx:413
 msgid "Drop to add images"
 msgstr ""
 
@@ -6410,12 +6592,17 @@ msgctxt "action"
 msgid "Edit"
 msgstr ""
 
+#: src/features/supplements/SupplementScreen.tsx:304
+msgctxt "Edit a supplement"
+msgid "Edit"
+msgstr "Edit"
+
 #. placeholder {0}: linkLabel(item.link)
 #: src/features/profileLinks/components/ProfileLinksEditor.tsx:110
 msgid "Edit {0}"
 msgstr "Edit {0}"
 
-#: src/features/news/explore/components/ExploreInterestPicker.tsx:118
+#: src/features/news/explore/components/ExploreInterestPicker.tsx:148
 #: src/features/newsFeed/components/interests/NewsInterestsSetup.tsx:313
 #: src/features/newsFeed/components/NewsFeedRightRail.tsx:255
 msgid "Edit {title}"
@@ -6434,8 +6621,8 @@ msgstr "Edit featured feeds"
 msgid "Edit Feeds"
 msgstr ""
 
-#: src/features/frontpages/editorial/index.tsx:633
 #: src/features/frontpages/editorial/index.tsx:647
+#: src/features/frontpages/editorial/index.tsx:661
 msgid "Edit front page"
 msgstr "Edit front page"
 
@@ -6455,8 +6642,8 @@ msgstr "Edit history"
 msgid "Edit image"
 msgstr ""
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:819
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:832
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:820
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:833
 msgid "Edit interaction settings"
 msgstr ""
 
@@ -6502,7 +6689,7 @@ msgstr ""
 msgid "Edit moderation list"
 msgstr ""
 
-#: src/Navigation.tsx:514
+#: src/Navigation.tsx:574
 #: src/view/screens/Feeds.tsx:512
 msgid "Edit My Feeds"
 msgstr ""
@@ -6521,7 +6708,7 @@ msgid "Edit People"
 msgstr ""
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:804
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:813
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:814
 msgid "Edit post"
 msgstr "Edit post"
 
@@ -6563,6 +6750,10 @@ msgstr "Edit section {name}"
 msgid "Edit Starter Pack"
 msgstr "Edit Starter Pack"
 
+#: src/features/supplements/SupplementScreen.tsx:296
+msgid "Edit supplement"
+msgstr "Edit supplement"
+
 #: src/screens/Messages/ConversationSettings/index.tsx:497
 #: src/screens/Messages/ConversationSettings/index.tsx:547
 msgid "Edit this group chat’s name"
@@ -6576,7 +6767,7 @@ msgstr ""
 msgid "Edit who can reply"
 msgstr ""
 
-#: src/Navigation.tsx:760
+#: src/Navigation.tsx:820
 msgid "Edit your Starter Pack"
 msgstr "Edit your Starter Pack"
 
@@ -6670,7 +6861,7 @@ msgstr ""
 msgid "Enable {0} only"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:440
+#: src/screens/Moderation/index.tsx:447
 msgid "Enable adult content"
 msgstr ""
 
@@ -6726,7 +6917,7 @@ msgstr ""
 msgid "Enable trending videos in your Discover feed"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:453
+#: src/screens/Moderation/index.tsx:460
 msgid "Enabled"
 msgstr ""
 
@@ -6738,6 +6929,11 @@ msgstr "End"
 msgid "End card"
 msgstr "End card"
 
+#: src/features/supplements/SupplementScreen.tsx:483
+#: src/features/supplements/SupplementScreen.tsx:487
+msgid "End date (optional)"
+msgstr "End date (optional)"
+
 #: src/screens/Profile/Sections/Feed.tsx:135
 msgid "End of feed"
 msgstr ""
@@ -6746,6 +6942,10 @@ msgstr ""
 #: src/screens/Atmosphere/ActivityTab/components/LivestreamCard.tsx:168
 msgid "ENDED"
 msgstr "ENDED"
+
+#: src/features/tiles/components/TileInvite.tsx:132
+msgid "Enjoying this mini?"
+msgstr "Enjoying this mini?"
 
 #: src/view/com/composer/videos/SubtitleDialog.tsx:182
 msgid "Ensure you have selected a language for each caption file."
@@ -6851,6 +7051,11 @@ msgstr ""
 msgid "Entertainment"
 msgstr ""
 
+#: src/features/tiles/screens/AppsScreen.tsx:224
+msgctxt "category of minis"
+msgid "Entertainment"
+msgstr "Entertainment"
+
 #: src/components/Gallery/Storybook.tsx:403
 msgid "Equal-height cards"
 msgstr "Equal-height cards"
@@ -6859,7 +7064,7 @@ msgstr "Equal-height cards"
 msgid "Eraser"
 msgstr "Eraser"
 
-#: src/view/com/composer/Composer.tsx:2858
+#: src/view/com/composer/Composer.tsx:2930
 #: src/view/com/util/error/ErrorScreen.tsx:40
 msgid "Error"
 msgstr ""
@@ -6905,6 +7110,10 @@ msgstr "Europe"
 msgid "Eurosky"
 msgstr "Eurosky"
 
+#: src/features/tiles/components/TileInvite.tsx:202
+msgid "Eurosky opens in a new tab, so this page stays right where you left it."
+msgstr "Eurosky opens in a new tab, so this page stays right where you left it."
+
 #: src/screens/Atmosphere/components/appCategories.ts:17
 msgid "Events"
 msgstr "Events"
@@ -6949,8 +7158,8 @@ msgstr ""
 msgid "Everything look right?"
 msgstr "Everything look right?"
 
-#: src/features/news/explore/useInterestTitle.ts:35
-#: src/features/news/explore/useInterestTitle.ts:53
+#: src/features/news/explore/useInterestTitle.ts:62
+#: src/features/news/explore/useInterestTitle.ts:80
 #: src/features/newsFeed/components/interests/InterestEditor.tsx:307
 msgid "Everywhere"
 msgstr "Everywhere"
@@ -7011,7 +7220,7 @@ msgstr ""
 msgid "Expands the list of record types"
 msgstr "Expands the list of record types"
 
-#: src/lib/api/index.ts:614
+#: src/lib/api/index.ts:721
 msgid "Expected uri to resolve to a record"
 msgstr ""
 
@@ -7051,11 +7260,11 @@ msgid "Explicit sexual images."
 msgstr ""
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:71
-#: src/Navigation.tsx:1081
+#: src/Navigation.tsx:1141
 #: src/screens/Atmosphere/index.tsx:48
 #: src/screens/Search/Shell.tsx:573
-#: src/view/shell/desktop/LeftNav.tsx:764
-#: src/view/shell/Drawer.tsx:553
+#: src/view/shell/desktop/LeftNav.tsx:792
+#: src/view/shell/Drawer.tsx:568
 msgid "Explore"
 msgstr ""
 
@@ -7098,7 +7307,7 @@ msgstr ""
 msgid "External media may allow websites to collect information about you and your device. No information is sent or requested until you press the \"play\" button."
 msgstr ""
 
-#: src/Navigation.tsx:533
+#: src/Navigation.tsx:593
 #: src/screens/Settings/ExternalMediaPreferences.tsx:35
 msgid "External Media Preferences"
 msgstr ""
@@ -7294,7 +7503,7 @@ msgstr "Failed to mark all chats as read"
 msgid "Failed to mark all requests as read"
 msgstr ""
 
-#: src/state/queries/moderation-inbox.ts:339
+#: src/state/queries/moderation-inbox.ts:351
 msgid "Failed to mark as read. Please try again."
 msgstr "Failed to mark as read. Please try again."
 
@@ -7356,7 +7565,7 @@ msgstr "Failed to rescind your request. Please try again."
 msgid "Failed to resolve location. Please try again."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:805
+#: src/view/com/composer/Composer.tsx:849
 msgid "Failed to save draft"
 msgstr ""
 
@@ -7474,8 +7683,8 @@ msgstr "Featured articles"
 #: src/features/frontpages/editorial/FeaturedFeeds.tsx:99
 #: src/features/frontpages/editorial/FeaturedFeeds.tsx:238
 #: src/features/frontpages/editorial/FeaturedFeeds.tsx:253
-#: src/features/frontpages/editorial/index.tsx:209
-#: src/features/frontpages/editorial/SlotPicker.tsx:287
+#: src/features/frontpages/editorial/index.tsx:210
+#: src/features/frontpages/editorial/SlotPicker.tsx:329
 msgid "Featured feeds"
 msgstr "Featured feeds"
 
@@ -7499,10 +7708,10 @@ msgstr "Featured publications"
 
 #: src/features/frontpages/editorial/EmptySlot.tsx:76
 #: src/features/frontpages/editorial/FillMenu.tsx:59
-#: src/features/frontpages/editorial/index.tsx:221
-#: src/features/frontpages/editorial/SlotPicker.tsx:222
-#: src/features/frontpages/editorial/SlotPicker.tsx:273
-#: src/Navigation.tsx:444
+#: src/features/frontpages/editorial/index.tsx:230
+#: src/features/frontpages/editorial/SlotPicker.tsx:262
+#: src/features/frontpages/editorial/SlotPicker.tsx:315
+#: src/Navigation.tsx:504
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:51
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:86
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:52
@@ -7554,8 +7763,8 @@ msgstr ""
 msgid "Feed unavailable"
 msgstr ""
 
-#: src/view/shell/desktop/RightNav.tsx:180
-#: src/view/shell/Drawer.tsx:519
+#: src/view/shell/desktop/RightNav.tsx:183
+#: src/view/shell/Drawer.tsx:534
 msgid "Feedback"
 msgstr ""
 
@@ -7568,7 +7777,7 @@ msgid "Feedback sent to feed operator"
 msgstr ""
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:74
-#: src/Navigation.tsx:740
+#: src/Navigation.tsx:800
 #: src/screens/Atmosphere/components/appCategories.ts:13
 #: src/screens/SavedFeeds.tsx:116
 #: src/screens/SavedFeeds.tsx:314
@@ -7576,8 +7785,8 @@ msgstr ""
 #: src/screens/StarterPack/StarterPackScreen.tsx:191
 #: src/view/screens/Feeds.tsx:505
 #: src/view/screens/Profile.tsx:274
-#: src/view/shell/desktop/LeftNav.tsx:810
-#: src/view/shell/Drawer.tsx:686
+#: src/view/shell/desktop/LeftNav.tsx:838
+#: src/view/shell/Drawer.tsx:701
 msgid "Feeds"
 msgstr ""
 
@@ -7643,8 +7852,8 @@ msgstr "Filter by author (currently: {currentLabel})"
 
 #: src/features/frontpages/editorial/FeaturedFeeds.tsx:263
 #: src/features/frontpages/editorial/FeaturedFeeds.tsx:264
-#: src/features/frontpages/editorial/SlotPicker.tsx:503
-#: src/features/frontpages/editorial/SlotPicker.tsx:505
+#: src/features/frontpages/editorial/SlotPicker.tsx:556
+#: src/features/frontpages/editorial/SlotPicker.tsx:558
 msgid "Filter feeds"
 msgstr "Filter feeds"
 
@@ -7652,8 +7861,8 @@ msgstr "Filter feeds"
 msgid "Filter from feeds"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:772
-#: src/features/frontpages/editorial/SlotPicker.tsx:773
+#: src/features/frontpages/editorial/SlotPicker.tsx:902
+#: src/features/frontpages/editorial/SlotPicker.tsx:903
 msgid "Filter loaded posts"
 msgstr "Filter loaded posts"
 
@@ -7669,8 +7878,8 @@ msgstr ""
 msgid "Filter search by media (currently: {currentLabel})"
 msgstr "Filter search by media (currently: {currentLabel})"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:503
-#: src/features/frontpages/editorial/SlotPicker.tsx:505
+#: src/features/frontpages/editorial/SlotPicker.tsx:556
+#: src/features/frontpages/editorial/SlotPicker.tsx:558
 msgid "Filter starter packs"
 msgstr "Filter starter packs"
 
@@ -7730,8 +7939,8 @@ msgstr ""
 msgid "Find and invite friends"
 msgstr "Find and invite friends"
 
-#: src/Navigation.tsx:641
-#: src/Navigation.tsx:782
+#: src/Navigation.tsx:701
+#: src/Navigation.tsx:842
 msgid "Find Contacts"
 msgstr ""
 
@@ -7939,7 +8148,7 @@ msgid "Followers can join"
 msgstr "Followers can join"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:379
+#: src/Navigation.tsx:439
 msgid "Followers of @{0} that you know"
 msgstr ""
 
@@ -7992,13 +8201,13 @@ msgstr "Following {name}"
 msgid "Following feed preferences"
 msgstr ""
 
-#: src/Navigation.tsx:520
+#: src/Navigation.tsx:580
 #: src/screens/Settings/FollowingFeedPreferences.tsx:57
 msgid "Following Feed Preferences"
 msgstr ""
 
 #. Tab label in Notifications that shows people who followed you. Space is tight, so keep it as short as possible.
-#: src/screens/Notifications/index.tsx:133
+#: src/screens/Notifications/index.tsx:137
 msgctxt "notifications tab"
 msgid "Follows"
 msgstr "Follows"
@@ -8028,6 +8237,10 @@ msgstr ""
 #: src/features/liveSports/components/ExploreLiveSportsWidget.tsx:71
 msgid "Football"
 msgstr "Football"
+
+#: src/features/supplements/ArticlePicker.tsx:185
+msgid "For a source the search does not cover."
+msgstr "For a source the search does not cover."
 
 #: src/screens/ModerationInbox/Notice.tsx:294
 msgid "For more information about our appeals and redress process, please see our <0>Terms of Service</0>."
@@ -8118,11 +8331,11 @@ msgctxt "from-feed"
 msgid "From <0/>"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:585
+#: src/features/frontpages/editorial/SlotPicker.tsx:715
 msgid "From a feed"
 msgstr "From a feed"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:586
+#: src/features/frontpages/editorial/SlotPicker.tsx:716
 msgid "From a starter pack"
 msgstr "From a starter pack"
 
@@ -8144,7 +8357,7 @@ msgstr "From which outlets?"
 msgid "From your interests"
 msgstr "From your interests"
 
-#: src/features/frontpages/editorial/index.tsx:314
+#: src/features/frontpages/editorial/index.tsx:326
 msgid "Front page published"
 msgstr "Front page published"
 
@@ -8175,6 +8388,11 @@ msgid "Gallery with one item"
 msgstr "Gallery with one item"
 
 #: src/screens/Atmosphere/components/appCategories.ts:12
+msgid "Games"
+msgstr "Games"
+
+#: src/features/tiles/screens/AppsScreen.tsx:222
+msgctxt "category of minis"
 msgid "Games"
 msgstr "Games"
 
@@ -8222,6 +8440,18 @@ msgstr ""
 #: src/screens/Profile/components/GermButton.tsx:199
 msgid "Germ DM reconnected"
 msgstr ""
+
+#: src/features/tiles/components/TileInvite.tsx:189
+msgid "Get a Eurosky account"
+msgstr "Get a Eurosky account"
+
+#: src/features/tiles/components/TileInvite.tsx:182
+msgid "Get an account from Eurosky"
+msgstr "Get an account from Eurosky"
+
+#: src/features/tiles/components/TileInvite.tsx:181
+msgid "Get an account from Eurosky, in a new tab"
+msgstr "Get an account from Eurosky, in a new tab"
 
 #: src/screens/Settings/NotificationSettings/index.tsx:392
 msgid "Get notifications for Starter Pack joins, verification, and other activity."
@@ -8319,7 +8549,7 @@ msgstr ""
 msgid "GIF"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2863
+#: src/view/com/composer/Composer.tsx:2935
 msgid "GIF uploaded"
 msgstr ""
 
@@ -8419,7 +8649,7 @@ msgstr "Go to {name}’s profile"
 #: src/components/ageAssurance/AgeAssuranceAdmonition.tsx:93
 #: src/components/ageAssurance/AgeRestrictedScreen.tsx:73
 #: src/components/ageAssurance/AgeRestrictedScreen.tsx:82
-#: src/screens/Moderation/index.tsx:276
+#: src/screens/Moderation/index.tsx:281
 msgid "Go to account settings"
 msgstr ""
 
@@ -8439,8 +8669,8 @@ msgstr ""
 #: src/components/dms/ConvoMenu.tsx:262
 #: src/screens/Messages/components/MessagesListInfoPanel.tsx:102
 #: src/screens/Messages/ConversationSettings/MemberMenu.tsx:194
-#: src/view/shell/desktop/LeftNav.tsx:383
-#: src/view/shell/desktop/LeftNav.tsx:389
+#: src/view/shell/desktop/LeftNav.tsx:388
+#: src/view/shell/desktop/LeftNav.tsx:394
 msgid "Go to profile"
 msgstr ""
 
@@ -8544,7 +8774,7 @@ msgctxt "toast"
 msgid "Group chat name updated"
 msgstr "Group chat name updated"
 
-#: src/Navigation.tsx:709
+#: src/Navigation.tsx:769
 #: src/screens/Messages/ConversationSettings/index.tsx:111
 msgid "Group chat settings"
 msgstr "Group chat settings"
@@ -8643,7 +8873,7 @@ msgstr ""
 msgid "Harming or endangering minors"
 msgstr ""
 
-#: src/Navigation.tsx:693
+#: src/Navigation.tsx:753
 msgid "Hashtag"
 msgstr ""
 
@@ -8672,6 +8902,11 @@ msgstr ""
 #: src/screens/Profile/Header/PronounsDialog.tsx:35
 msgid "he/him"
 msgstr "he/him"
+
+#: src/features/supplements/ArticlePicker.tsx:206
+#: src/features/supplements/ArticlePicker.tsx:211
+msgid "Headline"
+msgstr "Headline"
 
 #: src/components/contacts/screens/PhoneInput.tsx:290
 msgid "Held by Bluesky for 7 days to prevent abuse, then deleted"
@@ -8729,7 +8964,7 @@ msgstr "Hidden post"
 #: src/components/moderation/ContentHider.tsx:208
 #: src/components/moderation/LabelPreference.tsx:141
 #: src/components/moderation/PostHider.tsx:137
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:862
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:863
 #: src/lib/moderation/useLabelBehaviorDescription.ts:18
 #: src/lib/moderation/useLabelBehaviorDescription.ts:23
 #: src/lib/moderation/useLabelBehaviorDescription.ts:28
@@ -8766,8 +9001,8 @@ msgstr "Hide password"
 msgid "Hide post for me"
 msgstr ""
 
-#: src/screens/PostThread/index.tsx:874
-#: src/screens/PostThread/index.tsx:895
+#: src/screens/PostThread/index.tsx:892
+#: src/screens/PostThread/index.tsx:913
 msgid "Hide replies"
 msgstr "Hide replies"
 
@@ -8807,12 +9042,16 @@ msgstr "Hide the rest of the coverage of this story"
 msgid "Hide this card"
 msgstr ""
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:859
+#: src/features/tiles/components/TileInvite.tsx:211
+msgid "Hide this invitation"
+msgstr "Hide this invitation"
+
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:860
 msgid "Hide this post?"
 msgstr ""
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:859
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:895
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:860
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:896
 msgid "Hide this reply?"
 msgstr ""
 
@@ -8881,7 +9120,7 @@ msgstr ""
 msgid "Hmm, we're having trouble finding this feed. It may have been deleted."
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:63
+#: src/screens/Moderation/index.tsx:64
 msgid "Hmmmm, it seems we're having trouble loading this data. See below for more details. If this issue persists, please contact us."
 msgstr ""
 
@@ -8894,11 +9133,11 @@ msgid "Hold up! We’re gradually giving access to video, and you’re still wai
 msgstr ""
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:69
-#: src/Navigation.tsx:1076
-#: src/Navigation.tsx:1097
+#: src/Navigation.tsx:1136
+#: src/Navigation.tsx:1157
 #: src/view/shell/bottom-bar/BottomBar.tsx:199
-#: src/view/shell/desktop/LeftNav.tsx:741
-#: src/view/shell/Drawer.tsx:579
+#: src/view/shell/desktop/LeftNav.tsx:752
+#: src/view/shell/Drawer.tsx:594
 msgid "Home"
 msgstr ""
 
@@ -9020,6 +9259,10 @@ msgstr ""
 msgid "If you delete this list, you won't be able to recover it."
 msgstr ""
 
+#: src/features/tiles/components/TileInvite.tsx:160
+msgid "If you have a Bluesky or Eurosky account, just log in. If you don't, get an account from Eurosky and come back here!"
+msgstr "If you have a Bluesky or Eurosky account, just log in. If you don't, get an account from Eurosky and come back here!"
+
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:380
 msgid "If you have your own domain, you can use that as your handle. This lets you self-verify your identity. <0>Learn more here.</0>"
 msgstr ""
@@ -9028,7 +9271,7 @@ msgstr ""
 msgid "If you need to update your email, <0>click here</0>."
 msgstr ""
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:852
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:853
 msgid "If you remove this post, you won't be able to recover it."
 msgstr ""
 
@@ -9081,7 +9324,7 @@ msgstr ""
 msgid "Image cache cleared, freed {0}"
 msgstr ""
 
-#: src/Navigation.tsx:574
+#: src/Navigation.tsx:634
 #: src/screens/Settings/NetworkServicesSettings/ImageCdnSettings.tsx:149
 #: src/screens/Settings/NetworkServicesSettings/ImageCdnSettings.tsx:159
 #: src/screens/Settings/NetworkServicesSettings/ImageCdnSettings.tsx:184
@@ -9293,7 +9536,13 @@ msgstr ""
 msgid "Input the code which has been emailed to you"
 msgstr "Input the code which has been emailed to you"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:967
+#. placeholder {0}: item.emoji.name
+#: src/view/com/composer/text-input/mobile/Autocomplete.tsx:185
+#: src/view/com/composer/text-input/web/Autocomplete.tsx:446
+msgid "Insert {0} emoji"
+msgstr "Insert {0} emoji"
+
+#: src/features/frontpages/editorial/SlotPicker.tsx:1099
 msgid "Inserts this item at the selected position"
 msgstr "Inserts this item at the selected position"
 
@@ -9302,11 +9551,35 @@ msgstr "Inserts this item at the selected position"
 msgid "Insights for your video"
 msgstr "Insights for your video"
 
+#: src/features/tiles/components/TileActions.tsx:81
+#: src/features/tiles/components/TileCatalogue.tsx:165
+msgctxt "action: keep a mini at hand"
+msgid "Install"
+msgstr "Install"
+
+#: src/features/tiles/components/TileActions.tsx:69
+#: src/features/tiles/components/TileCatalogue.tsx:158
+msgid "Install {name}"
+msgstr "Install {name}"
+
+#: src/features/tiles/components/TileInstallButton.tsx:59
+msgid "Install this mini"
+msgstr "Install this mini"
+
+#: src/features/tiles/components/TileCatalogue.tsx:148
+msgctxt "state: this mini is among the user's own"
+msgid "Installed"
+msgstr "Installed"
+
+#: src/features/tiles/actions.ts:38
+msgid "Installed. You'll find it under Minis. The minis you install are public, like your follows."
+msgstr "Installed. You'll find it under Minis. The minis you install are public, like your follows."
+
 #: src/view/com/composer/threadgate/ThreadgateBtn.tsx:137
 msgid "Interaction limited"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:323
+#: src/screens/Moderation/index.tsx:330
 msgid "Interaction settings"
 msgstr ""
 
@@ -9422,7 +9695,7 @@ msgstr ""
 
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:346
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:396
-#: src/view/shell/Drawer.tsx:148
+#: src/view/shell/Drawer.tsx:150
 msgid "Invite friends"
 msgstr "Invite friends"
 
@@ -9496,6 +9769,14 @@ msgstr "Is your location wrong? <0>Update it with GPS.</0>"
 msgid "It looks like some of your contacts have not tried to find you here yet. You can personally invite them by customizing a draft message we will provide."
 msgstr ""
 
+#: src/features/supplements/SupplementScreen.tsx:515
+msgid "It moves to the archive after its end date. Without one, it stays current."
+msgstr "It moves to the archive after its end date. Without one, it stays current."
+
+#: src/features/supplements/SupplementScreen.tsx:431
+msgid "It will be removed for everyone. This can’t be undone. The articles themselves are not affected."
+msgstr "It will be removed for everyone. This can’t be undone. The articles themselves are not affected."
+
 #: src/screens/Signup/StepInfo/index.tsx:388
 msgid "It's correct"
 msgstr ""
@@ -9510,7 +9791,7 @@ msgid "It's just you right now! Add more people to your starter pack by searchin
 msgstr ""
 
 #. placeholder {0}: videoState.jobId
-#: src/view/com/composer/Composer.tsx:2799
+#: src/view/com/composer/Composer.tsx:2871
 msgid "Job ID: {0}"
 msgstr ""
 
@@ -9559,8 +9840,8 @@ msgstr "Jump to {time} in the video"
 msgid "Jumps to this moment in the video"
 msgstr "Jumps to this moment in the video"
 
-#: src/view/com/composer/Composer.tsx:1685
-#: src/view/com/composer/Composer.tsx:1700
+#: src/view/com/composer/Composer.tsx:1738
+#: src/view/com/composer/Composer.tsx:1753
 #: src/view/com/composer/drafts/DraftsButton.tsx:126
 msgid "Keep editing"
 msgstr ""
@@ -9665,7 +9946,7 @@ msgstr "Landscape frame"
 msgid "Language"
 msgstr "Language"
 
-#: src/Navigation.tsx:352
+#: src/Navigation.tsx:412
 msgid "Language Settings"
 msgstr ""
 
@@ -9711,6 +9992,11 @@ msgstr "Latest"
 #: src/features/frontpages/editorial/Editor.tsx:351
 msgid "Latest posts"
 msgstr "Latest posts"
+
+#: src/features/tiles/screens/AppsScreen.tsx:230
+msgctxt "category of minis"
+msgid "Learn"
+msgstr "Learn"
 
 #: src/screens/Atmosphere/components/AtmosphereNux.tsx:112
 #: src/screens/Atmosphere/components/AtmosphereNux.tsx:124
@@ -9796,6 +10082,14 @@ msgstr ""
 #: src/screens/Login/components/HostingProviderDialog.tsx:243
 msgid "Learn more."
 msgstr ""
+
+#: src/features/tiles/components/AddTileButton.tsx:141
+msgid "Learn what minis are"
+msgstr "Learn what minis are"
+
+#: src/features/tiles/components/AddTileButton.tsx:142
+msgid "Learn what minis are."
+msgstr "Learn what minis are."
 
 #: src/components/dms/LeaveConvoPrompt.tsx:67
 #: src/screens/Messages/ConversationSettings/index.tsx:595
@@ -9907,7 +10201,7 @@ msgstr ""
 #. Like button, unliked state: action followed by total likes.
 #. placeholder {0}: post.likeCount ?? 0
 #. placeholder {0}: shadow.likeCount ?? 0
-#: src/components/PostControls/index.tsx:256
+#: src/components/PostControls/index.tsx:257
 #: src/screens/PostThread/components/ReaderSeam.tsx:278
 msgid "Like ({0, plural, one {# like} other {# likes}})"
 msgstr ""
@@ -9937,8 +10231,8 @@ msgstr ""
 msgid "Like, {likesLabel}"
 msgstr "Like, {likesLabel}"
 
-#: src/Navigation.tsx:449
-#: src/Navigation.tsx:454
+#: src/Navigation.tsx:509
+#: src/Navigation.tsx:514
 msgid "Liked by"
 msgstr ""
 
@@ -10009,6 +10303,8 @@ msgstr ""
 
 #: src/features/profileLinks/components/LinkFormDialog.tsx:337
 #: src/features/profileLinks/components/LinkFormDialog.tsx:343
+#: src/features/supplements/ArticlePicker.tsx:189
+#: src/features/supplements/ArticlePicker.tsx:194
 msgid "Link"
 msgstr "Link"
 
@@ -10057,7 +10353,7 @@ msgstr "Links show as buttons under your bio. Links to support sites like Ko-fi 
 msgid "Links to these sites show as a green support button."
 msgstr "Links to these sites show as a green support button."
 
-#: src/Navigation.tsx:385
+#: src/Navigation.tsx:445
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:50
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:91
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:50
@@ -10166,13 +10462,13 @@ msgid "List unmuted"
 msgstr ""
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:75
-#: src/Navigation.tsx:229
+#: src/Navigation.tsx:243
 #: src/screens/Settings/components/AccountFootprintDialog/labels.ts:19
 #: src/view/screens/Lists.tsx:60
 #: src/view/screens/Profile.tsx:268
 #: src/view/screens/Profile.tsx:276
-#: src/view/shell/desktop/LeftNav.tsx:818
-#: src/view/shell/Drawer.tsx:701
+#: src/view/shell/desktop/LeftNav.tsx:846
+#: src/view/shell/Drawer.tsx:716
 msgid "Lists"
 msgstr ""
 
@@ -10251,6 +10547,11 @@ msgstr "Livestream options"
 msgid "Load more"
 msgstr ""
 
+#: src/features/supplements/ArticlePicker.tsx:144
+#: src/features/supplements/ArticlePicker.tsx:151
+msgid "Load more articles"
+msgstr "Load more articles"
+
 #: src/screens/Search/Explore.tsx:522
 #: src/screens/Search/Explore.tsx:613
 msgid "Load more suggested feeds"
@@ -10280,8 +10581,8 @@ msgstr "Load new posts from the people you follow"
 msgid "Load older actions"
 msgstr "Load older actions"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:834
-#: src/features/frontpages/editorial/SlotPicker.tsx:846
+#: src/features/frontpages/editorial/SlotPicker.tsx:964
+#: src/features/frontpages/editorial/SlotPicker.tsx:976
 msgid "Load older items"
 msgstr "Load older items"
 
@@ -10319,11 +10620,11 @@ msgstr "Loading recommendations"
 msgid "Loading your account data…"
 msgstr "Loading your account data…"
 
-#: src/view/com/composer/text-input/mobile/Autocomplete.tsx:60
+#: src/view/com/composer/text-input/mobile/Autocomplete.tsx:92
 msgid "Loading..."
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:843
+#: src/features/frontpages/editorial/SlotPicker.tsx:973
 msgid "Loading…"
 msgstr "Loading…"
 
@@ -10355,9 +10656,14 @@ msgstr "Lock this group chat"
 msgid "Locked"
 msgstr "Locked"
 
-#: src/Navigation.tsx:479
+#: src/Navigation.tsx:539
 msgid "Log"
 msgstr ""
+
+#: src/features/tiles/components/TileInvite.tsx:169
+#: src/features/tiles/components/TileInvite.tsx:174
+msgid "Log in"
+msgstr "Log in"
 
 #: src/components/dialogs/BirthDateSettings.tsx:104
 #: src/components/dialogs/BirthDateSettings.tsx:111
@@ -10450,7 +10756,7 @@ msgstr "Make wide"
 msgid "Manage saved feeds"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:393
+#: src/screens/Moderation/index.tsx:400
 msgid "Manage verification settings"
 msgstr ""
 
@@ -10652,7 +10958,7 @@ msgstr ""
 
 #. Share target that opens the iPhone’s Messages app
 #: src/components/ShareDialog/SharePlatformIcon.tsx:173
-#: src/Navigation.tsx:1091
+#: src/Navigation.tsx:1151
 msgid "Messages"
 msgstr ""
 
@@ -10663,6 +10969,68 @@ msgstr "Messages from this person are hidden while they are blocking you."
 #: src/components/dms/MessageItem.tsx:746
 msgid "Messages from this person are hidden while you are blocking them."
 msgstr "Messages from this person are hidden while you are blocking them."
+
+#: src/features/tiles/components/TileCatalogue.tsx:53
+#: src/features/tiles/components/TileEmbed/index.tsx:100
+#: src/features/tiles/components/TileEmbed/index.web.tsx:153
+#: src/features/tiles/components/TileInfoDialog.tsx:68
+#: src/features/tiles/screens/AppsScreen.tsx:413
+#: src/features/tiles/screens/TileAppScreen.tsx:56
+#: src/Navigation.tsx:261
+msgid "Mini"
+msgstr "Mini"
+
+#: src/features/tiles/components/AddTileButton.tsx:148
+#: src/features/tiles/components/AddTileButton.tsx:157
+msgid "Mini address"
+msgstr "Mini address"
+
+#: src/Navigation.tsx:256
+msgid "Minis"
+msgstr "Minis"
+
+#: src/view/shell/desktop/LeftNav.tsx:777
+#: src/view/shell/Drawer.tsx:744
+msgctxt "link to the screen of installed tiles"
+msgid "Minis"
+msgstr "Minis"
+
+#: src/features/tiles/screens/AppsScreen.tsx:107
+msgctxt "screen title: small apps that play inside posts"
+msgid "Minis"
+msgstr "Minis"
+
+#. placeholder {0}: paused.message
+#. placeholder {0}: policy.message
+#: src/features/tiles/components/TileCard.tsx:163
+#: src/features/tiles/screens/TileAppScreen.tsx:141
+msgid "Minis are paused for now: {0}"
+msgstr "Minis are paused for now: {0}"
+
+#: src/features/tiles/components/TileCard.tsx:164
+#: src/features/tiles/screens/TileAppScreen.tsx:143
+msgid "Minis are paused for now."
+msgstr "Minis are paused for now."
+
+#: src/features/tiles/attach.ts:35
+msgid "Minis are paused right now, so one can't be added."
+msgstr "Minis are paused right now, so one can't be added."
+
+#: src/features/tiles/actions.ts:98
+msgid "Minis are paused right now, so one can't be posted."
+msgstr "Minis are paused right now, so one can't be posted."
+
+#: src/view/com/composer/Composer.tsx:1297
+msgid "Minis are paused right now, so this one can't be posted."
+msgstr "Minis are paused right now, so this one can't be posted."
+
+#: src/features/tiles/play.ts:201
+msgid "Minis are paused right now."
+msgstr "Minis are paused right now."
+
+#: src/features/tiles/components/TileInvite.tsx:152
+msgid "Minis to install and keep at hand"
+msgstr "Minis to install and keep at hand"
 
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:176
 msgid "Minor harassment or bullying"
@@ -10680,12 +11048,12 @@ msgstr ""
 msgid "Mixed content and sizes"
 msgstr "Mixed content and sizes"
 
-#: src/Navigation.tsx:301
+#: src/Navigation.tsx:353
 msgid "Mod inbox settings"
 msgstr "Mod inbox settings"
 
-#: src/Navigation.tsx:291
-#: src/screens/Moderation/index.tsx:102
+#: src/Navigation.tsx:337
+#: src/screens/Moderation/index.tsx:103
 msgid "Moderation"
 msgstr ""
 
@@ -10693,8 +11061,8 @@ msgstr ""
 msgid "Moderation details"
 msgstr ""
 
-#: src/Navigation.tsx:296
-#: src/screens/Moderation/index.tsx:291
+#: src/Navigation.tsx:344
+#: src/screens/Moderation/index.tsx:297
 #: src/screens/ModerationInbox/index.tsx:98
 msgid "Moderation inbox"
 msgstr "Moderation inbox"
@@ -10730,11 +11098,11 @@ msgctxt "toast"
 msgid "Moderation list updated"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:353
+#: src/screens/Moderation/index.tsx:360
 msgid "Moderation lists"
 msgstr ""
 
-#: src/Navigation.tsx:316
+#: src/Navigation.tsx:376
 #: src/view/screens/ModerationModlists.tsx:60
 msgid "Moderation Lists"
 msgstr ""
@@ -10748,11 +11116,11 @@ msgstr "Moderation notice"
 msgid "moderation settings"
 msgstr ""
 
-#: src/Navigation.tsx:464
+#: src/Navigation.tsx:524
 msgid "Moderation states"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:308
+#: src/screens/Moderation/index.tsx:315
 #: src/screens/Settings/Settings.tsx:203
 #: src/screens/Settings/Settings.tsx:214
 msgid "Moderation tools"
@@ -10782,7 +11150,7 @@ msgid "Moment at {time}: {0}, {meta}"
 msgstr "Moment at {time}: {0}, {meta}"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:412
+#: src/Navigation.tsx:472
 msgid "Moment in a video by @{0}"
 msgstr "Moment in a video by @{0}"
 
@@ -10836,8 +11204,8 @@ msgstr ""
 msgid "More spots"
 msgstr "More spots"
 
-#: src/features/frontpages/editorial/index.tsx:923
-#: src/features/frontpages/editorial/index.tsx:929
+#: src/features/frontpages/editorial/index.tsx:951
+#: src/features/frontpages/editorial/index.tsx:957
 #: src/features/news/explore/sections.ts:177
 msgid "More stories"
 msgstr "More stories"
@@ -10867,6 +11235,11 @@ msgstr "Move {name} up"
 msgid "Move canvas"
 msgstr "Move canvas"
 
+#. placeholder {0}: article.title
+#: src/features/supplements/SupplementScreen.tsx:269
+msgid "Move down: {0}"
+msgstr "Move down: {0}"
+
 #: src/features/profileLinks/components/ProfileLinksEditor.tsx:91
 msgid "Move earlier"
 msgstr "Move earlier"
@@ -10882,6 +11255,11 @@ msgstr ""
 #: src/features/profileLinks/components/ProfileLinksEditor.tsx:92
 msgid "Move later"
 msgstr "Move later"
+
+#. placeholder {0}: article.title
+#: src/features/supplements/SupplementScreen.tsx:260
+msgid "Move up: {0}"
+msgstr "Move up: {0}"
 
 #: src/features/frontpages/editorial/SortableStories/index.web.tsx:144
 msgid "Moved {title}."
@@ -10906,6 +11284,11 @@ msgstr "mu Terms of Service"
 #: src/lib/interests.ts:72
 msgid "Music"
 msgstr ""
+
+#: src/features/tiles/screens/AppsScreen.tsx:226
+msgctxt "category of minis"
+msgid "Music and art"
+msgstr "Music and art"
 
 #: src/screens/Settings/NetworkServicesSettings/ImageCdnSettings.tsx:269
 msgid "Must serve images at the same paths as cdn.bsky.app."
@@ -11002,12 +11385,12 @@ msgstr "Mute, leave, or remove people anytime. It’s your chat."
 msgid "Muted"
 msgstr "Muted"
 
-#: src/screens/Moderation/index.tsx:368
+#: src/screens/Moderation/index.tsx:375
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:741
 msgid "Muted accounts"
 msgstr ""
 
-#: src/Navigation.tsx:321
+#: src/Navigation.tsx:381
 #: src/view/screens/ModerationMutedAccounts.tsx:107
 msgid "Muted Accounts"
 msgstr ""
@@ -11025,7 +11408,7 @@ msgstr ""
 msgid "Muted lists"
 msgstr "Muted lists"
 
-#: src/screens/Moderation/index.tsx:338
+#: src/screens/Moderation/index.tsx:345
 msgid "Muted words & tags"
 msgstr ""
 
@@ -11086,7 +11469,7 @@ msgstr "Navigate to Starter Pack"
 msgid "Navigates to the next screen"
 msgstr ""
 
-#: src/view/shell/Drawer.tsx:119
+#: src/view/shell/Drawer.tsx:121
 msgid "Navigates to your profile"
 msgstr ""
 
@@ -11095,7 +11478,7 @@ msgstr ""
 msgid "Need to report a copyright violation, legal request, or regulatory compliance issue?"
 msgstr ""
 
-#: src/Navigation.tsx:557
+#: src/Navigation.tsx:617
 #: src/screens/Settings/NetworkServicesSettings/index.tsx:26
 #: src/screens/Settings/Settings.tsx:236
 #: src/screens/Settings/Settings.tsx:239
@@ -11111,6 +11494,11 @@ msgstr ""
 msgctxt "action"
 msgid "New"
 msgstr ""
+
+#: src/features/supplements/SupplementsScreen.tsx:56
+msgctxt "Create a supplement"
+msgid "New"
+msgstr "New"
 
 #. A short label offering newly arrived notifications.
 #: src/components/NewPostsPill/index.tsx:241
@@ -11235,9 +11623,9 @@ msgid "New post"
 msgstr ""
 
 #: src/features/followingV2/home/FeedPage.tsx:192
-#: src/screens/Notifications/index.tsx:84
+#: src/screens/Notifications/index.tsx:88
 #: src/view/com/feeds/FeedPage.tsx:191
-#: src/view/shell/desktop/LeftNav.tsx:673
+#: src/view/shell/desktop/LeftNav.tsx:684
 msgctxt "action"
 msgid "New post"
 msgstr ""
@@ -11278,6 +11666,13 @@ msgstr "New reply from <0/>"
 msgid "New Starter Pack"
 msgstr "New Starter Pack"
 
+#: src/features/frontpages/editorial/SlotPicker.tsx:642
+#: src/features/frontpages/editorial/SlotPicker.tsx:651
+#: src/features/supplements/SupplementsScreen.tsx:51
+#: src/Navigation.tsx:311
+msgid "New supplement"
+msgstr "New supplement"
+
 #: src/screens/Login/LoginForm.tsx:546
 msgid "New to Bluesky? <0>Sign up</0>"
 msgstr "New to Bluesky? <0>Sign up</0>"
@@ -11305,10 +11700,10 @@ msgstr ""
 #: src/features/newsFeed/legacy/NewsFeedTab.tsx:38
 #: src/features/newsFeed/legacy/SetupHeader.tsx:30
 #: src/lib/interests.ts:74
-#: src/Navigation.tsx:236
+#: src/Navigation.tsx:250
 #: src/screens/Search/modules/ExploreTrendingTopics.tsx:269
-#: src/view/shell/desktop/LeftNav.tsx:753
-#: src/view/shell/Drawer.tsx:715
+#: src/view/shell/desktop/LeftNav.tsx:764
+#: src/view/shell/Drawer.tsx:730
 msgid "News"
 msgstr ""
 
@@ -11317,7 +11712,7 @@ msgid "News feed settings"
 msgstr "News feed settings"
 
 #: src/features/newsFeed/components/interests/NewsInterestsSetup.tsx:129
-#: src/Navigation.tsx:243
+#: src/Navigation.tsx:268
 msgid "News preferences"
 msgstr "News preferences"
 
@@ -11393,6 +11788,14 @@ msgstr ""
 msgid "No apps in this category yet."
 msgstr "No apps in this category yet."
 
+#: src/features/supplements/ArticlePicker.tsx:95
+msgid "No articles found."
+msgstr "No articles found."
+
+#: src/features/supplements/SupplementScreen.tsx:402
+msgid "No articles yet."
+msgstr "No articles yet."
+
 #: src/screens/Search/components/AdvancedSearchDialog/FromDropdown.tsx:22
 #: src/screens/Search/components/AdvancedSearchDialog/FromDropdown.tsx:30
 msgid "No author filter"
@@ -11460,7 +11863,7 @@ msgstr "No feeds match."
 msgid "No feeds to choose from yet. Pin feeds in the app, or create one, and they appear here."
 msgstr "No feeds to choose from yet. Pin feeds in the app, or create one, and they appear here."
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:537
+#: src/features/frontpages/editorial/SlotPicker.tsx:590
 msgid "No feeds yet. Pin feeds in the app, or create one."
 msgstr "No feeds yet. Pin feeds in the app, or create one."
 
@@ -11513,11 +11916,11 @@ msgstr ""
 msgid "No longer following {name}"
 msgstr "No longer following {name}"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:535
+#: src/features/frontpages/editorial/SlotPicker.tsx:588
 msgid "No matches in the loaded items."
 msgstr "No matches in the loaded items."
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:802
+#: src/features/frontpages/editorial/SlotPicker.tsx:932
 msgid "No matches in the loaded posts."
 msgstr "No matches in the loaded posts."
 
@@ -11533,6 +11936,11 @@ msgstr ""
 #: src/screens/Messages/components/ChatListItem.tsx:310
 msgid "No messages yet"
 msgstr ""
+
+#. placeholder {0}: query.trim()
+#: src/features/tiles/components/TileCatalogue.tsx:367
+msgid "No minis found for “{0}”."
+msgstr "No minis found for “{0}”."
 
 #: src/features/mediaTime/components/MomentsTimeline.tsx:351
 msgid "No moments yet. A moment forms where several people comment close to the same second."
@@ -11615,7 +12023,7 @@ msgstr "No people to show."
 msgid "No post filter"
 msgstr "No post filter"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:802
+#: src/features/frontpages/editorial/SlotPicker.tsx:932
 msgid "No posts found."
 msgstr "No posts found."
 
@@ -11691,8 +12099,8 @@ msgstr "No reports match this filter"
 msgid "No reposts yet"
 msgstr ""
 
-#: src/view/com/composer/text-input/mobile/Autocomplete.tsx:60
-#: src/view/com/composer/text-input/web/Autocomplete.tsx:193
+#: src/view/com/composer/text-input/mobile/Autocomplete.tsx:92
+#: src/view/com/composer/text-input/web/Autocomplete.tsx:361
 msgid "No result"
 msgstr ""
 
@@ -11742,13 +12150,18 @@ msgstr "No sources match your selected topics yet."
 msgid "No Starter Packs yet"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:538
+#: src/features/frontpages/editorial/SlotPicker.tsx:591
 msgid "No starter packs yet."
 msgstr "No starter packs yet."
 
-#: src/features/frontpages/editorial/index.tsx:911
+#: src/features/frontpages/editorial/index.tsx:939
 msgid "No stories yet."
 msgstr "No stories yet."
+
+#: src/features/frontpages/editorial/SlotPicker.tsx:681
+#: src/features/supplements/SupplementsScreen.tsx:109
+msgid "No supplements yet."
+msgstr "No supplements yet."
 
 #: src/components/dialogs/EmbedConsent.tsx:100
 #: src/components/dialogs/EmbedConsent.tsx:107
@@ -11847,7 +12260,7 @@ msgstr "Not every content service supports every feature. When needed, the app m
 msgid "Not followed by anyone you’re following"
 msgstr "Not followed by anyone you’re following"
 
-#: src/Navigation.tsx:214
+#: src/Navigation.tsx:228
 #: src/view/screens/Profile.tsx:154
 msgid "Not Found"
 msgstr ""
@@ -11859,6 +12272,10 @@ msgstr "Not now"
 #: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:131
 msgid "Not ready to hit post? Keep your best ideas in Drafts until the timing is just right."
 msgstr ""
+
+#: src/features/tiles/components/AddTileButton.tsx:138
+msgid "Not sure what this is? Then there is nothing you need to do here."
+msgstr "Not sure what this is? Then there is nothing you need to do here."
 
 #: src/view/com/profile/ProfileMenu.tsx:645
 msgid "Note about sharing"
@@ -11872,6 +12289,10 @@ msgstr "Note: Bluesky is part of the Atmosphere, an open public network. These s
 msgid "Note: This post is only visible to logged-in users."
 msgstr ""
 
+#: src/features/tiles/components/TileCatalogue.tsx:469
+msgid "Nothing is trending right now."
+msgstr "Nothing is trending right now."
+
 #: src/features/news/explore/index.tsx:290
 msgid "Nothing matches this interest right now."
 msgstr "Nothing matches this interest right now."
@@ -11880,7 +12301,7 @@ msgstr "Nothing matches this interest right now."
 msgid "Nothing saved yet"
 msgstr ""
 
-#: src/Navigation.tsx:311
+#: src/Navigation.tsx:371
 #: src/screens/ModerationInbox/Notice.tsx:130
 msgid "Notice"
 msgstr "Notice"
@@ -11894,9 +12315,9 @@ msgid "Notification preferences from the source replace notification preferences
 msgstr "Notification preferences from the source replace notification preferences at the destination. Other selected data is added without removing destination-only items."
 
 #: src/components/dialogs/NotificationSettingsDialog.tsx:72
-#: src/Navigation.tsx:648
-#: src/Navigation.tsx:735
-#: src/screens/Notifications/index.tsx:662
+#: src/Navigation.tsx:708
+#: src/Navigation.tsx:795
+#: src/screens/Notifications/index.tsx:674
 #: src/screens/Settings/components/AccountFootprintDialog/labels.ts:27
 msgid "Notification settings"
 msgstr ""
@@ -11911,17 +12332,17 @@ msgid "Notification sounds"
 msgstr ""
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:72
-#: src/Navigation.tsx:730
-#: src/Navigation.tsx:1086
+#: src/Navigation.tsx:790
+#: src/Navigation.tsx:1146
 #: src/screens/Messages/Settings.tsx:255
 #: src/screens/Notifications/ActivityList.tsx:29
-#: src/screens/Notifications/index.tsx:656
+#: src/screens/Notifications/index.tsx:668
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:93
 #: src/screens/Settings/Settings.tsx:220
 #: src/screens/Settings/Settings.tsx:223
 #: src/view/shell/bottom-bar/BottomBar.tsx:282
-#: src/view/shell/desktop/LeftNav.tsx:775
-#: src/view/shell/Drawer.tsx:632
+#: src/view/shell/desktop/LeftNav.tsx:803
+#: src/view/shell/Drawer.tsx:647
 msgid "Notifications"
 msgstr ""
 
@@ -12028,15 +12449,19 @@ msgstr "One of the selected recipients does not allow group chats."
 msgid "One of the selected recipients has blocked you and cannot be messaged."
 msgstr "One of the selected recipients has blocked you and cannot be messaged."
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:267
+#: src/features/frontpages/editorial/SlotPicker.tsx:309
 msgid "One of your posts, or a post from a feed or a starter pack"
 msgstr "One of your posts, or a post from a feed or a starter pack"
 
-#: src/view/com/composer/Composer.tsx:1017
+#: src/features/frontpages/editorial/SlotPicker.tsx:339
+msgid "One of your supplements: coverage of a temporary theme"
+msgstr "One of your supplements: coverage of a temporary theme"
+
+#: src/view/com/composer/Composer.tsx:1061
 msgid "One or more GIFs is missing alt text."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1014
+#: src/view/com/composer/Composer.tsx:1058
 msgid "One or more images is missing alt text."
 msgstr ""
 
@@ -12048,11 +12473,11 @@ msgstr ""
 msgid "One or more of your selected files are too large. Maximum size is {VIDEO_MAX_SIZE_MB} MB."
 msgstr "One or more of your selected files are too large. Maximum size is {VIDEO_MAX_SIZE_MB} MB."
 
-#: src/view/com/composer/Composer.tsx:816
+#: src/view/com/composer/Composer.tsx:860
 msgid "One or more posts are too long to save as a draft. {MAX_DRAFT_GRAPHEME_LENGTH, plural, one {The maximum number of characters is # character.} other {The maximum number of characters is # characters.}}"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1024
+#: src/view/com/composer/Composer.tsx:1068
 msgid "One or more videos is missing alt text."
 msgstr ""
 
@@ -12073,7 +12498,7 @@ msgstr ""
 #. placeholder {0}: result.accepted.length
 #. placeholder {1}: next.length
 #. placeholder {2}: next.length
-#: src/view/com/composer/Composer.tsx:239
+#: src/view/com/composer/Composer.tsx:245
 msgid "Only {0} of {1} {2, plural, one {image} other {images}} added; limit is {MAX_GALLERY_IMAGES}"
 msgstr "Only {0} of {1} {2, plural, one {image} other {images}} added; limit is {MAX_GALLERY_IMAGES}"
 
@@ -12110,6 +12535,12 @@ msgstr ""
 #: src/lib/media/picker.shared.ts:35
 msgid "Only image files are supported"
 msgstr ""
+
+#: src/features/tiles/actions.ts:105
+#: src/features/tiles/attach.ts:55
+#: src/view/com/composer/Composer.tsx:1295
+msgid "Only minis published by verified accounts can be posted."
+msgstr "Only minis published by verified accounts can be posted."
 
 #. placeholder {0}: createSanitizedDisplayName( joinLinkPreview.owner, true, moderateProfile(joinLinkPreview.owner, moderationOpts).ui( 'displayName', ), )
 #: src/screens/Messages/JoinRequest.tsx:222
@@ -12158,6 +12589,11 @@ msgstr "Only stories in {languageNames} show, as set for the rest of the app."
 msgid "Only the video's author can see its insights."
 msgstr "Only the video's author can see its insights."
 
+#: src/features/supplements/ArticlePicker.tsx:74
+#: src/features/supplements/ArticlePicker.tsx:79
+msgid "Only these dates"
+msgstr "Only these dates"
+
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:169
 msgid "Only use a content service you trust. Different services may return different content and apply different moderation policies."
 msgstr "Only use a content service you trust. Different services may return different content and apply different moderation policies."
@@ -12187,10 +12623,19 @@ msgstr "Oops, this profile doesn't exist. Try scanning another one."
 msgid "Oops!"
 msgstr ""
 
+#: src/features/tiles/components/TileInfoDialog.tsx:204
+msgctxt "action: start playing a mini"
+msgid "Open"
+msgstr "Open"
+
 #. placeholder {0}: linkLabel(link)
 #: src/features/profileLinks/components/LinkPill.tsx:87
 msgid "Open {0}"
 msgstr "Open {0}"
+
+#: src/features/supplements/SupplementScreen.tsx:342
+msgid "Open {editorName}’s frontpage"
+msgstr "Open {editorName}’s frontpage"
 
 #. placeholder {0}: toNiceDomain(view.uri)
 #: src/features/customEmbeds/tangledString/TangledStringEmbed.tsx:76
@@ -12198,6 +12643,8 @@ msgid "Open {filename} on {0}"
 msgstr "Open {filename} on {0}"
 
 #: src/features/frontpages/directory/index.tsx:269
+#: src/features/tiles/components/TileInfoDialog.tsx:198
+#: src/features/tiles/screens/AppsScreen.tsx:421
 msgid "Open {name}"
 msgstr "Open {name}"
 
@@ -12260,7 +12707,7 @@ msgid "Open drawer menu"
 msgstr ""
 
 #: src/screens/Messages/components/MessageComposer.tsx:268
-#: src/view/com/composer/Composer.tsx:2424
+#: src/view/com/composer/Composer.tsx:2496
 msgid "Open emoji picker"
 msgstr ""
 
@@ -12346,7 +12793,7 @@ msgstr ""
 msgid "Open moderation debug page"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:334
+#: src/screens/Moderation/index.tsx:341
 msgid "Open muted words and tags settings"
 msgstr ""
 
@@ -12498,6 +12945,11 @@ msgstr "Opens a dialog to change the hosting provider you sign in to"
 msgid "Opens a dialog to choose who can interact with this post"
 msgstr ""
 
+#. Accessibility hint announced after the add-mini button label, describing what activating it will do.
+#: src/features/tiles/components/AddTileButton.tsx:51
+msgid "Opens a dialog to paste the address of a mini"
+msgstr "Opens a dialog to paste the address of a mini"
+
 #: src/screens/Atmosphere/components/AtmosphereNux.tsx:113
 msgid "Opens a dialog with more information about the Atmosphere"
 msgstr "Opens a dialog with more information about the Atmosphere"
@@ -12605,7 +13057,7 @@ msgstr "Opens the find and invite friends settings"
 msgid "Opens the GIF picker dialog"
 msgstr "Opens the GIF picker dialog"
 
-#: src/view/shell/Drawer.tsx:149
+#: src/view/shell/Drawer.tsx:151
 msgid "Opens the invite friends sheet to share your profile"
 msgstr "Opens the invite friends sheet to share your profile"
 
@@ -12679,7 +13131,7 @@ msgstr "Opted out of this Starter Pack"
 msgid "Options:"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:371
+#: src/features/frontpages/editorial/SlotPicker.tsx:424
 msgid "Or end the section here: the stories below move into a new section."
 msgstr "Or end the section here: the stories below move into a new section."
 
@@ -12780,8 +13232,8 @@ msgid "Our moderators have reviewed reports and decided to disable your access t
 msgstr ""
 
 #: src/features/newsFeed/components/interests/InterestEditor.tsx:548
-#: src/Navigation.tsx:272
-#: src/Navigation.tsx:279
+#: src/Navigation.tsx:297
+#: src/Navigation.tsx:325
 msgid "Outlets"
 msgstr "Outlets"
 
@@ -12896,12 +13348,12 @@ msgid "People {ownerName} follows can request to join"
 msgstr "People {ownerName} follows can request to join"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:372
+#: src/Navigation.tsx:432
 msgid "People followed by @{0}"
 msgstr ""
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:365
+#: src/Navigation.tsx:425
 msgid "People following @{0}"
 msgstr ""
 
@@ -12930,7 +13382,7 @@ msgid "People I follow"
 msgstr "People I follow"
 
 #. Tab label in Notifications that shows only notifications from accounts you follow. Space is tight, so keep it as short as possible, ideally one or two words.
-#: src/screens/Notifications/index.tsx:115
+#: src/screens/Notifications/index.tsx:119
 msgctxt "notifications tab"
 msgid "People I follow"
 msgstr "People I follow"
@@ -12962,6 +13414,10 @@ msgstr ""
 #: src/components/contacts/components/InviteInfo.tsx:60
 msgid "Personalize the message"
 msgstr ""
+
+#: src/features/tiles/components/TileInvite.tsx:276
+msgid "Pet the companion"
+msgstr "Pet the companion"
 
 #: src/features/petCompanion/index.tsx:279
 msgid "Pet your companion"
@@ -13039,7 +13495,7 @@ msgid "Pin"
 msgstr "Pin"
 
 #: src/features/frontpages/editorial/Editor.tsx:319
-#: src/features/frontpages/editorial/SlotPicker.tsx:957
+#: src/features/frontpages/editorial/SlotPicker.tsx:1089
 msgid "Pin {title} here"
 msgstr "Pin {title} here"
 
@@ -13069,7 +13525,7 @@ msgid "Pink"
 msgstr "Pink"
 
 #. A feed the user has pinned in their own feeds
-#: src/features/frontpages/editorial/SlotPicker.tsx:1000
+#: src/features/frontpages/editorial/SlotPicker.tsx:1132
 #: src/view/com/posts/PostFeedReason.tsx:118
 msgid "Pinned"
 msgstr ""
@@ -13085,7 +13541,7 @@ msgstr ""
 msgid "Pinned Feeds"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:996
+#: src/features/frontpages/editorial/SlotPicker.tsx:1128
 msgid "Pinned on the front page"
 msgstr "Pinned on the front page"
 
@@ -13093,7 +13549,7 @@ msgstr "Pinned on the front page"
 msgid "Pinned to your feeds"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:966
+#: src/features/frontpages/editorial/SlotPicker.tsx:1098
 msgid "Pins this automatic story at the selected position"
 msgstr "Pins this automatic story at the selected position"
 
@@ -13114,6 +13570,11 @@ msgstr ""
 #: src/components/Post/Embed/ExternalEmbed/ExternalGif.tsx:110
 msgid "Play {0}"
 msgstr ""
+
+#: src/features/tiles/components/TileEmbed/index.tsx:172
+#: src/features/tiles/components/TileEmbed/index.web.tsx:204
+msgid "Play {title}"
+msgstr "Play {title}"
 
 #: src/features/mediaTime/components/MomentRoom.tsx:392
 msgid "Play from {start}"
@@ -13137,6 +13598,7 @@ msgid "Play Video"
 msgstr ""
 
 #: src/features/petCompanion/index.tsx:280
+#: src/features/tiles/components/TileInvite.tsx:277
 msgid "Plays a happy reaction"
 msgstr "Plays a happy reaction"
 
@@ -13358,18 +13820,23 @@ msgstr "Portrait, square, and landscape frames as plain children. The frames, no
 
 #: src/features/frontpages/editorial/EmptySlot.tsx:62
 #: src/features/frontpages/editorial/EmptySlot.tsx:70
-#: src/features/frontpages/editorial/SlotPicker.tsx:266
-#: src/features/frontpages/editorial/SlotPicker.tsx:610
+#: src/features/frontpages/editorial/SlotPicker.tsx:308
+#: src/features/frontpages/editorial/SlotPicker.tsx:740
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:36
 msgid "Post"
 msgstr "Post"
 
-#: src/view/com/composer/Composer.tsx:2054
+#: src/view/com/composer/Composer.tsx:2118
 msgctxt "action"
 msgid "Post"
 msgstr ""
 
-#: src/screens/PostThread/index.tsx:738
+#: src/features/tiles/components/TileActions.tsx:95
+msgctxt "action: write a post that carries a mini"
+msgid "Post"
+msgstr "Post"
+
+#: src/screens/PostThread/index.tsx:755
 msgctxt "description"
 msgid "Post"
 msgstr ""
@@ -13391,17 +13858,17 @@ msgid "Post a video"
 msgstr ""
 
 #. Tab label in Notifications that shows new posts from accounts you get activity notifications for. Space is tight, so keep it as short as possible.
-#: src/screens/Notifications/index.tsx:142
+#: src/screens/Notifications/index.tsx:146
 msgctxt "notifications tab"
 msgid "Post alerts"
 msgstr "Post alerts"
 
-#: src/view/com/composer/Composer.tsx:2052
+#: src/view/com/composer/Composer.tsx:2116
 msgctxt "action"
 msgid "Post All"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1699
+#: src/view/com/composer/Composer.tsx:1752
 msgid "Post anyway"
 msgstr "Post anyway"
 
@@ -13416,10 +13883,10 @@ msgstr "Post by {authorName}"
 #. placeholder {0}: author.handle
 #. placeholder {0}: route.params.name
 #: src/lib/hooks/useSetPostTitle.ts:15
-#: src/Navigation.tsx:398
-#: src/Navigation.tsx:424
-#: src/Navigation.tsx:431
-#: src/Navigation.tsx:438
+#: src/Navigation.tsx:458
+#: src/Navigation.tsx:484
+#: src/Navigation.tsx:491
+#: src/Navigation.tsx:498
 msgid "Post by @{0}"
 msgstr ""
 
@@ -13434,11 +13901,11 @@ msgctxt "toast"
 msgid "Post deleted"
 msgstr ""
 
-#: src/lib/api/index.ts:223
+#: src/lib/api/index.ts:256
 msgid "Post failed to upload. Please check your Internet connection and try again."
 msgstr ""
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:146
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:148
 #: src/screens/PostThread/components/ThreadItemPost.tsx:128
 #: src/screens/PostThread/components/ThreadItemReaderSegment.tsx:85
 #: src/screens/PostThread/components/ThreadItemTreePost.tsx:113
@@ -13460,7 +13927,7 @@ msgstr ""
 msgid "Post interaction settings"
 msgstr ""
 
-#: src/Navigation.tsx:332
+#: src/Navigation.tsx:392
 #: src/screens/ModerationInteractionSettings/index.tsx:36
 msgid "Post Interaction Settings"
 msgstr ""
@@ -13479,7 +13946,7 @@ msgstr ""
 msgid "Post link"
 msgstr "Post link"
 
-#: src/view/com/composer/Composer.tsx:1501
+#: src/view/com/composer/Composer.tsx:1553
 msgid "Post metrics will be reset"
 msgstr "Post metrics will be reset"
 
@@ -13546,7 +14013,7 @@ msgstr "Posts"
 msgid "Posts are unavailable for this account."
 msgstr "Posts are unavailable for this account."
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:635
+#: src/features/frontpages/editorial/SlotPicker.tsx:765
 msgid "Posts by the people in {chosen}"
 msgstr "Posts by the people in {chosen}"
 
@@ -13554,13 +14021,17 @@ msgstr "Posts by the people in {chosen}"
 msgid "Posts can be muted based on their text, their tags, or both. We recommend avoiding common words that appear in many posts, since it can result in no posts being shown."
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:634
+#: src/features/frontpages/editorial/SlotPicker.tsx:764
 msgid "Posts from {chosen}"
 msgstr "Posts from {chosen}"
 
 #: src/view/com/posts/PostFeedErrorMessage.tsx:74
 msgid "Posts hidden"
 msgstr ""
+
+#: src/features/tiles/components/TileInvite.tsx:150
+msgid "Posts you can edit after you post them"
+msgstr "Posts you can edit after you post them"
 
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:214
 msgid "Posts, Replies"
@@ -13659,8 +14130,8 @@ msgstr ""
 msgid "Primary language"
 msgstr ""
 
-#: src/view/shell/desktop/RightNav.tsx:190
-#: src/view/shell/desktop/RightNav.tsx:191
+#: src/view/shell/desktop/RightNav.tsx:193
+#: src/view/shell/desktop/RightNav.tsx:194
 msgid "Privacy"
 msgstr ""
 
@@ -13669,8 +14140,8 @@ msgstr ""
 msgid "Privacy and security"
 msgstr ""
 
-#: src/Navigation.tsx:625
-#: src/Navigation.tsx:633
+#: src/Navigation.tsx:685
+#: src/Navigation.tsx:693
 #: src/screens/Settings/ActivityPrivacySettings.tsx:41
 #: src/screens/Settings/PrivacyAndSecuritySettings.tsx:48
 msgid "Privacy and Security"
@@ -13683,14 +14154,14 @@ msgstr ""
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:37
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:104
-#: src/Navigation.tsx:489
+#: src/Navigation.tsx:549
 #: src/screens/Settings/AboutSettings.tsx:104
 #: src/screens/Settings/AboutSettings.tsx:107
 #: src/view/com/auth/SplashScreen.web.tsx:161
 #: src/view/com/auth/SplashScreen.web.tsx:162
 #: src/view/screens/PrivacyPolicy.tsx:26
-#: src/view/shell/Drawer.tsx:902
-#: src/view/shell/Drawer.tsx:903
+#: src/view/shell/Drawer.tsx:934
+#: src/view/shell/Drawer.tsx:935
 msgid "Privacy Policy"
 msgstr ""
 
@@ -13698,15 +14169,15 @@ msgstr ""
 msgid "Privacy violation of a minor"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2852
+#: src/view/com/composer/Composer.tsx:2924
 msgid "Processing GIF..."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2854
+#: src/view/com/composer/Composer.tsx:2926
 msgid "Processing video..."
 msgstr ""
 
-#: src/lib/api/index.ts:82
+#: src/lib/api/index.ts:105
 msgid "Processing..."
 msgstr ""
 
@@ -13714,7 +14185,7 @@ msgstr ""
 msgid "Production image adapter"
 msgstr "Production image adapter"
 
-#: src/features/frontpages/editorial/index.tsx:550
+#: src/features/frontpages/editorial/index.tsx:564
 #: src/view/screens/DebugMod/index.tsx:873
 msgid "profile"
 msgstr ""
@@ -13722,9 +14193,9 @@ msgstr ""
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:77
 #: src/screens/Settings/components/AccountFootprintDialog/labels.ts:24
 #: src/view/shell/bottom-bar/BottomBar.tsx:325
-#: src/view/shell/desktop/LeftNav.tsx:834
-#: src/view/shell/Drawer.tsx:118
-#: src/view/shell/Drawer.tsx:766
+#: src/view/shell/desktop/LeftNav.tsx:862
+#: src/view/shell/Drawer.tsx:120
+#: src/view/shell/Drawer.tsx:798
 msgid "Profile"
 msgstr ""
 
@@ -13732,7 +14203,7 @@ msgstr ""
 msgid "Profile banner placeholder"
 msgstr "Profile banner placeholder"
 
-#: src/Navigation.tsx:600
+#: src/Navigation.tsx:660
 #: src/screens/Settings/DecorationsSettings.tsx:95
 #: src/screens/Settings/Settings.tsx:273
 #: src/screens/Settings/Settings.tsx:276
@@ -13797,6 +14268,10 @@ msgstr "Publication by {authorName}"
 msgid "Publication options"
 msgstr "Publication options"
 
+#: src/features/supplements/SupplementScreen.tsx:361
+msgid "Publish"
+msgstr "Publish"
+
 #: src/features/frontpages/editorial/Editor.tsx:53
 #: src/features/frontpages/editorial/Editor.tsx:59
 msgid "Publish changes"
@@ -13807,24 +14282,28 @@ msgid "Publish from the composer"
 msgstr "Publish from the composer"
 
 #. Accessibility label for button to publish a single post
-#: src/view/com/composer/Composer.tsx:2036
+#: src/view/com/composer/Composer.tsx:2100
 msgid "Publish post"
 msgstr ""
 
 #. Accessibility label for button to publish multiple posts in a thread
-#: src/view/com/composer/Composer.tsx:2031
+#: src/view/com/composer/Composer.tsx:2095
 msgid "Publish posts"
 msgstr ""
 
 #. Accessibility label for button to publish multiple replies in a thread
-#: src/view/com/composer/Composer.tsx:2020
+#: src/view/com/composer/Composer.tsx:2084
 msgid "Publish replies"
 msgstr ""
 
 #. Accessibility label for button to publish a single reply
-#: src/view/com/composer/Composer.tsx:2025
+#: src/view/com/composer/Composer.tsx:2089
 msgid "Publish reply"
 msgstr ""
+
+#: src/features/supplements/SupplementScreen.tsx:355
+msgid "Publish supplement"
+msgstr "Publish supplement"
 
 #: src/features/frontpages/editorial/Editor.tsx:59
 msgid "Publishing…"
@@ -14143,6 +14622,15 @@ msgstr "Reload notice"
 msgid "Reload published version"
 msgstr "Reload published version"
 
+#: src/features/tiles/components/TileFrame.web.tsx:181
+#: src/features/tiles/components/TileFrame.web.tsx:186
+msgid "Reload the page"
+msgstr "Reload the page"
+
+#: src/features/tiles/components/TileFrame.web.tsx:177
+msgid "Reloading the page should bring it back."
+msgstr "Reloading the page should bring it back."
+
 #: src/components/dialogs/lists/ListAddRemoveUsersDialog.tsx:194
 #: src/components/dialogs/lists/UserAddRemoveListsDialog.tsx:319
 #: src/components/dialogs/lists/UserAddRemoveListsDialog.tsx:326
@@ -14158,7 +14646,7 @@ msgstr "Reload published version"
 #: src/screens/Bookmarks.tsx:260
 #: src/screens/Messages/ConversationSettings/Member.tsx:162
 #: src/screens/Messages/ConversationSettings/prompts.tsx:170
-#: src/screens/Moderation/index.tsx:528
+#: src/screens/Moderation/index.tsx:535
 #: src/screens/Settings/Settings.tsx:716
 #: src/view/com/posts/PostFeedErrorMessage.tsx:219
 msgid "Remove"
@@ -14227,6 +14715,11 @@ msgstr "Remove caption file"
 #: src/screens/Messages/components/MessageInputEmbed.tsx:356
 msgid "Remove embed"
 msgstr ""
+
+#: src/features/supplements/SupplementScreen.tsx:495
+#: src/features/supplements/SupplementScreen.tsx:502
+msgid "Remove end date"
+msgstr "Remove end date"
 
 #: src/view/com/posts/FeedShutdownMsg.tsx:121
 #: src/view/com/posts/FeedShutdownMsg.tsx:125
@@ -14342,7 +14835,7 @@ msgstr "Remove this entry to continue."
 msgid "Remove this feed from your saved feeds"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:524
+#: src/screens/Moderation/index.tsx:531
 msgid "Remove unavailable moderation services"
 msgstr ""
 
@@ -14370,11 +14863,16 @@ msgstr "Remove your news feed?"
 msgid "Remove your verification for this account?"
 msgstr ""
 
-#: src/components/Post/Embed/index.tsx:321
+#. placeholder {0}: article.title
+#: src/features/supplements/SupplementScreen.tsx:279
+msgid "Remove: {0}"
+msgstr "Remove: {0}"
+
+#: src/components/Post/Embed/index.tsx:354
 msgid "Removed by author"
 msgstr ""
 
-#: src/components/Post/Embed/index.tsx:319
+#: src/components/Post/Embed/index.tsx:352
 msgid "Removed by you"
 msgstr ""
 
@@ -14407,7 +14905,7 @@ msgstr ""
 msgid "Removed post"
 msgstr "Removed post"
 
-#: src/screens/Moderation/index.tsx:224
+#: src/screens/Moderation/index.tsx:229
 msgid "Removed unavailable services"
 msgstr ""
 
@@ -14498,7 +14996,7 @@ msgid "Replies"
 msgstr ""
 
 #. Tab label in Notifications that shows replies, quotes and mentions. Space is tight, so keep it as short as possible.
-#: src/screens/Notifications/index.tsx:124
+#: src/screens/Notifications/index.tsx:128
 msgctxt "notifications tab"
 msgid "Replies"
 msgstr "Replies"
@@ -14524,14 +15022,14 @@ msgstr ""
 msgid "Reply"
 msgstr "Reply"
 
-#: src/view/com/composer/Composer.tsx:2050
+#: src/view/com/composer/Composer.tsx:2114
 msgctxt "action"
 msgid "Reply"
 msgstr ""
 
 #. Accessibility label for the reply button, verb form followed by number of replies and noun form
 #. placeholder {0}: post.replyCount || 0
-#: src/components/PostControls/index.tsx:212
+#: src/components/PostControls/index.tsx:213
 msgid "Reply ({0, plural, one {# reply} other {# replies}})"
 msgstr ""
 
@@ -14863,7 +15361,7 @@ msgstr "Requested"
 msgid "Requests"
 msgstr "Requests"
 
-#: src/Navigation.tsx:714
+#: src/Navigation.tsx:774
 #: src/screens/Messages/JoinRequests.tsx:57
 #: src/screens/Messages/JoinRequests.tsx:429
 msgid "Requests to join"
@@ -15057,8 +15555,8 @@ msgstr "Retry loading links"
 msgid "Retry loading people"
 msgstr "Retry loading people"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:546
-#: src/features/frontpages/editorial/SlotPicker.tsx:551
+#: src/features/frontpages/editorial/SlotPicker.tsx:599
+#: src/features/frontpages/editorial/SlotPicker.tsx:604
 msgid "Retry loading pinned feeds"
 msgstr "Retry loading pinned feeds"
 
@@ -15202,12 +15700,12 @@ msgstr "Save card"
 #: src/screens/SavedFeeds.tsx:130
 #: src/screens/SavedFeeds.tsx:322
 #: src/screens/SavedFeeds.tsx:328
-#: src/view/com/composer/Composer.tsx:1680
+#: src/view/com/composer/Composer.tsx:1733
 #: src/view/com/composer/drafts/DraftsButton.tsx:121
 msgid "Save changes"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1652
+#: src/view/com/composer/Composer.tsx:1705
 #: src/view/com/composer/drafts/DraftsButton.tsx:89
 msgid "Save changes?"
 msgstr ""
@@ -15216,22 +15714,22 @@ msgstr ""
 msgid "Save content service"
 msgstr "Save content service"
 
-#: src/view/com/composer/Composer.tsx:1680
+#: src/view/com/composer/Composer.tsx:1733
 #: src/view/com/composer/drafts/DraftsButton.tsx:121
 msgid "Save draft"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1654
+#: src/view/com/composer/Composer.tsx:1707
 #: src/view/com/composer/drafts/DraftsButton.tsx:91
 msgid "Save draft?"
 msgstr ""
 
 #. Accessibility label for button to save an edited post
-#: src/view/com/composer/Composer.tsx:2013
+#: src/view/com/composer/Composer.tsx:2077
 msgid "Save edit"
 msgstr "Save edit"
 
-#: src/view/com/composer/Composer.tsx:2048
+#: src/view/com/composer/Composer.tsx:2112
 msgctxt "action"
 msgid "Save Edit"
 msgstr "Save Edit"
@@ -15277,8 +15775,8 @@ msgstr ""
 msgid "Saved"
 msgstr "Saved"
 
-#: src/view/shell/desktop/LeftNav.tsx:826
-#: src/view/shell/Drawer.tsx:741
+#: src/view/shell/desktop/LeftNav.tsx:854
+#: src/view/shell/Drawer.tsx:773
 msgctxt "link to bookmarks screen"
 msgid "Saved"
 msgstr ""
@@ -15289,7 +15787,7 @@ msgid "Saved Feeds"
 msgstr ""
 
 #: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:145
-#: src/Navigation.tsx:774
+#: src/Navigation.tsx:834
 #: src/screens/Bookmarks.tsx:61
 msgid "Saved Posts"
 msgstr ""
@@ -15328,7 +15826,7 @@ msgstr "Scan"
 
 #: src/features/inviteFriends/InviteScannerScreen.tsx:86
 #: src/features/inviteFriends/InviteScannerScreen.web.tsx:23
-#: src/Navigation.tsx:469
+#: src/Navigation.tsx:529
 msgid "Scan QR code"
 msgstr "Scan QR code"
 
@@ -15341,6 +15839,10 @@ msgstr "Scheduled end: {0}"
 #: src/lib/interests.ts:78
 msgid "Science"
 msgstr ""
+
+#: src/features/tiles/components/TileInfoDialog.tsx:155
+msgid "Screenshot of {name}"
+msgstr "Screenshot of {name}"
 
 #: src/components/InterestTabs.tsx:258
 #: src/screens/Notifications/components/TabPills.tsx:353
@@ -15375,10 +15877,15 @@ msgstr ""
 
 #. placeholder {0}: profile.handle
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:391
+#: src/Navigation.tsx:451
 #: src/screens/Profile/ProfileSearch.tsx:37
 msgid "Search @{0}'s posts"
 msgstr ""
+
+#: src/features/supplements/ArticlePicker.tsx:66
+#: src/features/supplements/ArticlePicker.tsx:67
+msgid "Search articles from every outlet"
+msgstr "Search articles from every outlet"
 
 #: src/components/ProgressGuide/FollowDialog.tsx:693
 msgid "Search by name or interest"
@@ -15450,6 +15957,11 @@ msgstr "Search KLIPY"
 #: src/components/dialogs/LanguageSelectDialog.tsx:233
 msgid "Search languages"
 msgstr ""
+
+#: src/features/tiles/screens/AppsScreen.tsx:122
+#: src/features/tiles/screens/AppsScreen.tsx:123
+msgid "Search minis"
+msgstr "Search minis"
 
 #: src/screens/Profile/ProfileSearch.tsx:36
 msgid "Search my posts"
@@ -15878,8 +16390,8 @@ msgstr ""
 msgid "Send error report"
 msgstr "Send error report"
 
-#: src/view/shell/desktop/RightNav.tsx:173
-#: src/view/shell/Drawer.tsx:509
+#: src/view/shell/desktop/RightNav.tsx:176
+#: src/view/shell/Drawer.tsx:524
 msgid "Send feedback"
 msgstr ""
 
@@ -15979,10 +16491,10 @@ msgid "Sets the app accent color"
 msgstr "Sets the app accent color"
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:78
-#: src/Navigation.tsx:347
+#: src/Navigation.tsx:407
 #: src/screens/Settings/Settings.tsx:112
-#: src/view/shell/desktop/LeftNav.tsx:842
-#: src/view/shell/Drawer.tsx:792
+#: src/view/shell/desktop/LeftNav.tsx:870
+#: src/view/shell/Drawer.tsx:824
 msgid "Settings"
 msgstr ""
 
@@ -16045,7 +16557,7 @@ msgctxt "toast"
 msgid "Settings saved"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:288
+#: src/features/frontpages/editorial/SlotPicker.tsx:330
 msgid "Several feeds together in one card"
 msgstr "Several feeds together in one card"
 
@@ -16073,6 +16585,11 @@ msgstr ""
 msgid "Share"
 msgstr ""
 
+#: src/features/tiles/components/TileActions.tsx:113
+msgctxt "action: share the link to a mini"
+msgid "Share"
+msgstr "Share"
+
 #. placeholder {0}: item.title
 #: src/features/frontpages/components/FrontpageArticles.tsx:306
 #: src/features/frontpages/components/FrontpageArticles.tsx:321
@@ -16080,6 +16597,10 @@ msgstr ""
 #: src/features/frontpages/legacy/NewsroomFrontPage.tsx:273
 msgid "Share “{0}” in a post"
 msgstr "Share “{0}” in a post"
+
+#: src/features/tiles/components/TileActions.tsx:104
+msgid "Share {name}"
+msgstr "Share {name}"
 
 #: src/ageAssurance/useVerificationFlow.ts:62
 msgid "Share age range"
@@ -16188,7 +16709,7 @@ msgstr "Share via…"
 msgid "Share your contacts to find friends"
 msgstr ""
 
-#: src/Navigation.tsx:474
+#: src/Navigation.tsx:534
 msgid "Shared Preferences Tester"
 msgstr ""
 
@@ -16242,6 +16763,10 @@ msgstr "Show all"
 #: src/features/frontpages/legacy/NewsroomRightRail.tsx:228
 msgid "Show all {0} reporters"
 msgstr "Show all {0} reporters"
+
+#: src/features/tiles/screens/AppsScreen.tsx:264
+msgid "Show all minis"
+msgstr "Show all minis"
 
 #: src/components/AltBadgeWithDialog.tsx:48
 msgid "Show alt text"
@@ -16341,6 +16866,7 @@ msgstr ""
 #: src/features/frontpages/editorial/LatestPosts.tsx:96
 #: src/features/frontpages/editorial/LatestPosts.tsx:100
 #: src/features/frontpages/editorial/StarterPackPeople.tsx:116
+#: src/features/tiles/components/TileCatalogue.tsx:327
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:553
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:579
 msgid "Show more"
@@ -16352,6 +16878,10 @@ msgstr "Show more"
 #: src/screens/Atmosphere/components/AtmosphereCardMenu.tsx:290
 msgid "Show more like this"
 msgstr ""
+
+#: src/features/tiles/components/TileCatalogue.tsx:322
+msgid "Show more minis"
+msgstr "Show more minis"
 
 #: src/features/followingV2/home/GapRow.tsx:59
 #: src/features/followingV2/home/GapRow.tsx:85
@@ -16426,6 +16956,10 @@ msgstr "Show service address for {name}"
 msgid "Show the companion"
 msgstr "Show the companion"
 
+#: src/features/tiles/screens/AppsScreen.tsx:278
+msgid "Show the minis in {name}"
+msgstr "Show the minis in {name}"
+
 #: src/features/newsFeed/components/NewsFeedRightRail.tsx:245
 msgid "Show the outlets of {title}"
 msgstr "Show the outlets of {title}"
@@ -16483,7 +17017,7 @@ msgstr "Shows how view counts work"
 msgid "Shows information about when this post was created"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:962
+#: src/features/frontpages/editorial/SlotPicker.tsx:1094
 msgid "Shows its posts to pick from"
 msgstr "Shows its posts to pick from"
 
@@ -16608,9 +17142,9 @@ msgstr "Sign in with your password to manage email 2FA"
 #: src/screens/SignupQueued.tsx:99
 #: src/screens/SignupQueued.tsx:102
 #: src/screens/Takendown.tsx:89
-#: src/view/shell/desktop/LeftNav.tsx:270
-#: src/view/shell/desktop/LeftNav.tsx:398
-#: src/view/shell/desktop/LeftNav.tsx:401
+#: src/view/shell/desktop/LeftNav.tsx:275
+#: src/view/shell/desktop/LeftNav.tsx:403
+#: src/view/shell/desktop/LeftNav.tsx:406
 msgid "Sign out"
 msgstr ""
 
@@ -16619,7 +17153,7 @@ msgid "Sign Out"
 msgstr ""
 
 #: src/screens/Settings/Settings.tsx:345
-#: src/view/shell/desktop/LeftNav.tsx:267
+#: src/view/shell/desktop/LeftNav.tsx:272
 msgid "Sign out?"
 msgstr ""
 
@@ -16647,6 +17181,10 @@ msgstr "Signs in with your password"
 msgid "Since"
 msgstr "Since"
 
+#: src/features/supplements/components.tsx:32
+msgid "Since {start}"
+msgstr "Since {start}"
+
 #: src/components/Gallery/Storybook.tsx:352
 msgid "Sizes: 100×80, 220×160, 140×240, 180×120, and a wide card of {wideCardSize}×100, which is the gallery width of {galleryWidth} plus 80."
 msgstr "Sizes: 100×80, 220×160, 140×240, 180×120, and a wide card of {wideCardSize}×100, which is the gallery width of {galleryWidth} plus 80."
@@ -16668,7 +17206,7 @@ msgstr ""
 msgid "Skip contact sharing and continue to the app"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1697
+#: src/view/com/composer/Composer.tsx:1750
 msgid "Skip empty posts?"
 msgstr "Skip empty posts?"
 
@@ -16750,7 +17288,7 @@ msgstr "Some can reply"
 msgid "Some data couldn’t be transferred. See the results below."
 msgstr "Some data couldn’t be transferred. See the results below."
 
-#: src/screens/Moderation/index.tsx:517
+#: src/screens/Moderation/index.tsx:524
 msgid "Some moderation services in your list are no longer available."
 msgstr ""
 
@@ -16834,7 +17372,7 @@ msgstr ""
 msgid "Something went wrong, please try again"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:114
+#: src/screens/Moderation/index.tsx:115
 #: src/screens/Profile/Sections/Labels.tsx:185
 msgid "Something went wrong, please try again."
 msgstr ""
@@ -16861,7 +17399,7 @@ msgid "Sorry, we're unable to load account suggestions at this time."
 msgstr ""
 
 #: src/App.tsx:132
-#: src/App.web.tsx:134
+#: src/App.web.tsx:135
 msgid "Sorry! Your session expired. Please sign in again."
 msgstr ""
 
@@ -16903,11 +17441,11 @@ msgstr ""
 msgid "Spam or other inauthentic behavior or deception"
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:377
+#: src/features/frontpages/editorial/SlotPicker.tsx:430
 msgid "Split into a new section here"
 msgstr "Split into a new section here"
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:382
+#: src/features/frontpages/editorial/SlotPicker.tsx:435
 msgid "Split into new section"
 msgstr "Split into new section"
 
@@ -16983,6 +17521,11 @@ msgstr ""
 msgid "Start data transfer?"
 msgstr "Start data transfer?"
 
+#: src/features/supplements/SupplementScreen.tsx:472
+#: src/features/supplements/SupplementScreen.tsx:476
+msgid "Start date"
+msgstr "Start date"
+
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:458
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:463
 msgid "Start over"
@@ -16994,14 +17537,14 @@ msgid "Start transfer"
 msgstr "Start transfer"
 
 #: src/features/frontpages/editorial/EmptySlot.tsx:82
-#: src/features/frontpages/editorial/index.tsx:221
-#: src/features/frontpages/editorial/SlotPicker.tsx:222
-#: src/features/frontpages/editorial/SlotPicker.tsx:280
+#: src/features/frontpages/editorial/index.tsx:232
+#: src/features/frontpages/editorial/SlotPicker.tsx:262
+#: src/features/frontpages/editorial/SlotPicker.tsx:322
 msgid "Starter pack"
 msgstr "Starter pack"
 
-#: src/Navigation.tsx:745
-#: src/Navigation.tsx:750
+#: src/Navigation.tsx:805
+#: src/Navigation.tsx:810
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:64
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:122
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:56
@@ -17119,7 +17662,7 @@ msgstr "Stories"
 msgid "Stories – posts, feeds and starter packs in the grid"
 msgstr "Stories – posts, feeds and starter packs in the grid"
 
-#: src/features/frontpages/editorial/index.tsx:706
+#: src/features/frontpages/editorial/index.tsx:734
 msgid "Stories are unavailable for this account."
 msgstr "Stories are unavailable for this account."
 
@@ -17127,7 +17670,7 @@ msgstr "Stories are unavailable for this account."
 msgid "Stories in every language show, as set for the rest of the app."
 msgstr "Stories in every language show, as set for the rest of the app."
 
-#: src/Navigation.tsx:459
+#: src/Navigation.tsx:519
 #: src/screens/Settings/Settings.tsx:498
 msgid "Storybook"
 msgstr ""
@@ -17265,7 +17808,29 @@ msgstr ""
 msgid "Sunlight"
 msgstr "Sunlight"
 
-#: src/Navigation.tsx:484
+#: src/features/frontpages/editorial/index.tsx:233
+#: src/features/frontpages/editorial/SlotPicker.tsx:236
+#: src/features/frontpages/editorial/SlotPicker.tsx:338
+#: src/features/supplements/SupplementScreen.tsx:144
+#: src/features/supplements/SupplementScreen.tsx:291
+#: src/Navigation.tsx:318
+msgid "Supplement"
+msgstr "Supplement"
+
+#: src/features/supplements/SupplementScreen.tsx:248
+msgid "Supplement deleted"
+msgstr "Supplement deleted"
+
+#: src/features/supplements/SupplementScreen.tsx:225
+msgid "Supplement published"
+msgstr "Supplement published"
+
+#: src/features/frontpages/editorial/index.tsx:673
+msgctxt "Temporary news themes an editor curates"
+msgid "Supplements"
+msgstr "Supplements"
+
+#: src/Navigation.tsx:544
 #: src/view/screens/Support.tsx:25
 #: src/view/screens/Support.tsx:28
 msgid "Support"
@@ -17310,11 +17875,11 @@ msgstr "Switch"
 #: src/screens/Settings/Settings.tsx:136
 #: src/screens/Settings/Settings.tsx:148
 #: src/screens/Settings/Settings.tsx:657
-#: src/view/shell/desktop/LeftNav.tsx:355
+#: src/view/shell/desktop/LeftNav.tsx:360
 msgid "Switch account"
 msgstr ""
 
-#: src/view/shell/desktop/LeftNav.tsx:167
+#: src/view/shell/desktop/LeftNav.tsx:172
 msgid "Switch accounts"
 msgstr ""
 
@@ -17336,7 +17901,7 @@ msgstr "Switch OTA channel"
 #. placeholder {0}: getPublisherName(profileByDid.get(p.did))
 #. placeholder {0}: sanitizeHandle( profile?.handle ?? account.handle, '@', )
 #: src/features/frontpages/legacy/NewsroomScreen.tsx:153
-#: src/view/shell/desktop/LeftNav.tsx:364
+#: src/view/shell/desktop/LeftNav.tsx:369
 msgid "Switch to {0}"
 msgstr ""
 
@@ -17365,6 +17930,10 @@ msgstr ""
 #: src/components/dialogs/nuxs/GroupChatsAnnouncement.tsx:145
 msgid "Take the conversation private."
 msgstr "Take the conversation private."
+
+#: src/features/tiles/components/TileInvite.tsx:108
+msgid "Taking you to Eurosky…"
+msgstr "Taking you to Eurosky…"
 
 #: src/components/Gallery/Storybook.tsx:339
 msgid "Tall"
@@ -17505,22 +18074,22 @@ msgstr ""
 msgid "Tell us why you believe this decision was a mistake. We will review your appeal along with the original content."
 msgstr "Tell us why you believe this decision was a mistake. We will review your appeal along with the original content."
 
-#: src/view/shell/desktop/RightNav.tsx:197
-#: src/view/shell/desktop/RightNav.tsx:198
+#: src/view/shell/desktop/RightNav.tsx:200
+#: src/view/shell/desktop/RightNav.tsx:201
 msgid "Terms"
 msgstr ""
 
 #: src/components/dialogs/BirthDateSettings.tsx:213
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:32
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:99
-#: src/Navigation.tsx:494
+#: src/Navigation.tsx:554
 #: src/screens/Settings/AboutSettings.tsx:96
 #: src/screens/Settings/AboutSettings.tsx:99
 #: src/view/com/auth/SplashScreen.web.tsx:158
 #: src/view/com/auth/SplashScreen.web.tsx:159
 #: src/view/screens/TermsOfService.tsx:26
-#: src/view/shell/Drawer.tsx:895
-#: src/view/shell/Drawer.tsx:897
+#: src/view/shell/Drawer.tsx:927
+#: src/view/shell/Drawer.tsx:929
 msgid "Terms of Service"
 msgstr ""
 
@@ -17574,6 +18143,10 @@ msgstr ""
 #: src/features/profileLinks/components/LinkFormDialog.tsx:266
 msgid "That doesn’t look like a link. Try something like yoursite.com."
 msgstr "That doesn’t look like a link. Try something like yoursite.com."
+
+#: src/features/tiles/components/AddTileButton.tsx:175
+msgid "That is not the address of a mini. One starts with at:// and names an ing.dasl.masl record."
+msgstr "That is not the address of a mini. One starts with at:// and names an ing.dasl.masl record."
 
 #: src/screens/StarterPack/StarterPackScreen.tsx:110
 #: src/screens/StarterPack/StarterPackScreen.tsx:111
@@ -17637,7 +18210,7 @@ msgstr ""
 msgid "The birthdate you've entered means you are under 18 years old. Certain content and features may be unavailable to you."
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:468
+#: src/screens/Moderation/index.tsx:475
 msgid "The Bluesky web application"
 msgstr ""
 
@@ -17673,6 +18246,10 @@ msgstr ""
 msgid "The Discover feed now knows what you like"
 msgstr ""
 
+#: src/features/supplements/SupplementScreen.tsx:511
+msgid "The end date can’t be before the start date."
+msgstr "The end date can’t be before the start date."
+
 #: src/screens/StarterPack/StarterPackLandingScreen.tsx:324
 msgid "The experience is better in the app. Download Bluesky now and we'll pick back up where you left off."
 msgstr ""
@@ -17681,7 +18258,7 @@ msgstr ""
 msgid "The feed has been replaced with Discover."
 msgstr ""
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:227
+#: src/features/frontpages/editorial/SlotPicker.tsx:267
 msgid "The feed's card, with its two latest posts, goes in the spot."
 msgstr "The feed's card, with its two latest posts, goes in the spot."
 
@@ -17723,6 +18300,10 @@ msgstr ""
 msgid "The member limit has been reached."
 msgstr "The member limit has been reached."
 
+#: src/features/tiles/screens/AppsScreen.tsx:378
+msgid "The minis you install are public: like your follows, they are part of your account's data, which anyone can read."
+msgstr "The minis you install are public: like your follows, they are part of your account's data, which anyone can read."
+
 #: src/components/moderation/ReportDialog/index.tsx:327
 msgid "The moderation service is temporarily unavailable. Please try again later."
 msgstr "The moderation service is temporarily unavailable. Please try again later."
@@ -17730,6 +18311,10 @@ msgstr "The moderation service is temporarily unavailable. Please try again late
 #: src/features/newsFeed/components/interests/NewsInterestsSetup.tsx:152
 msgid "The News tab opens on your default interest. Star another to make it the default."
 msgstr "The News tab opens on your default interest. Star another to make it the default."
+
+#: src/features/tiles/components/TileInvite.tsx:146
+msgid "The news, and the conversation around it"
+msgstr "The news, and the conversation around it"
 
 #: src/features/newsFeed/components/interests/InterestEditor.tsx:742
 msgid "The outlets could not be loaded."
@@ -17755,6 +18340,10 @@ msgstr "The processed video is too large. Please try again with a smaller file."
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:92
 msgid "The registered service endpoint doesn’t match this URL."
 msgstr "The registered service endpoint doesn’t match this URL."
+
+#: src/features/tiles/components/TileCatalogue.tsx:360
+msgid "The search could not be run. Try again in a moment."
+msgstr "The search could not be run. Try again in a moment."
 
 #: src/view/com/composer/state/video.ts:463
 msgid "The selected video could not be encoded."
@@ -17795,13 +18384,17 @@ msgstr "The service URL must use HTTPS."
 msgid "The Starter Pack that you are trying to view is invalid. You may delete this Starter Pack instead."
 msgstr "The Starter Pack that you are trying to view is invalid. You may delete this Starter Pack instead."
 
-#: src/features/frontpages/editorial/SlotPicker.tsx:231
+#: src/features/frontpages/editorial/SlotPicker.tsx:271
 msgid "The starter pack's people, or its latest posts, go in the spot."
 msgstr "The starter pack's people, or its latest posts, go in the spot."
 
 #: src/components/ContextMenu/index.tsx:522
 msgid "The subject of the context menu"
 msgstr ""
+
+#: src/features/frontpages/editorial/SlotPicker.tsx:240
+msgid "The supplement's card goes in the spot, opening its articles."
+msgstr "The supplement's card goes in the spot, opening its articles."
 
 #: src/view/screens/Support.tsx:31
 msgid "The support form has been moved. If you need help, please <0/> or visit {HELP_DESK_URL} to get in touch with us."
@@ -17814,6 +18407,10 @@ msgstr ""
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:521
 msgid "The transfer has finished."
 msgstr "The transfer has finished."
+
+#: src/features/tiles/components/TileCatalogue.tsx:461
+msgid "The trending minis could not be loaded."
+msgstr "The trending minis could not be loaded."
 
 #: src/components/Gallery/Storybook.tsx:818
 msgid "The two lines above should touch."
@@ -17860,6 +18457,10 @@ msgstr "There is no invite link for this group chat."
 #: src/screens/Settings/components/DeactivateAccountDialog.tsx:130
 msgid "There is no time limit for account deactivation, come back any time."
 msgstr ""
+
+#: src/features/tiles/components/TileCatalogue.tsx:537
+msgid "There is nothing here right now."
+msgstr "There is nothing here right now."
 
 #. Body message of the error screen shown when the GIF provider request fails. Encourages the user to retry.
 #: src/features/gifPicker/components/GifPickerPlaceholder.tsx:56
@@ -17971,6 +18572,10 @@ msgstr ""
 msgid "There's been a rush of new users to Bluesky! We'll activate your account as soon as we can."
 msgstr ""
 
+#: src/features/tiles/components/TileInvite.tsx:136
+msgid "There's plenty more on {brand}, and tons of other great features!"
+msgstr "There's plenty more on {brand}, and tons of other great features!"
+
 #: src/features/newsFeed/components/SetupSources.tsx:71
 #: src/features/newsFeed/legacy/SetupSources.tsx:72
 msgid "These accounts match your topics. Tap to remove any you do not want."
@@ -17993,6 +18598,10 @@ msgstr "These domains"
 #: src/screens/Search/components/AdvancedSearchDialog/hooks.tsx:44
 msgid "These hashtags"
 msgstr "These hashtags"
+
+#: src/features/tiles/components/TileCatalogue.tsx:528
+msgid "These minis could not be loaded."
+msgstr "These minis could not be loaded."
 
 #: src/screens/Settings/FollowingFeedPreferences.tsx:66
 msgid "These settings only apply to the Following feed."
@@ -18070,6 +18679,10 @@ msgstr ""
 #: src/screens/Messages/components/ChatDisabled.tsx:135
 msgid "This appeal will be sent to Bluesky's moderation service."
 msgstr ""
+
+#: src/features/supplements/ArticlePicker.tsx:219
+msgid "This article is already in the supplement."
+msgstr "This article is already in the supplement."
 
 #: src/screens/PostThread/components/ThreadItemAnchorNoUnauthenticated.tsx:27
 #: src/screens/PostThread/components/ThreadItemPostNoUnauthenticated.tsx:48
@@ -18213,7 +18826,7 @@ msgstr ""
 msgid "This feed is no longer online. We are showing <0>Discover</0> instead."
 msgstr ""
 
-#: src/features/frontpages/editorial/index.tsx:320
+#: src/features/frontpages/editorial/index.tsx:332
 msgid "This front page changed in another editor. Reload the published version before editing again."
 msgstr "This front page changed in another editor. Reload the published version before editing again."
 
@@ -18314,6 +18927,28 @@ msgstr "This message is hidden because this user is blocking you."
 msgid "This message is hidden because you are blocking this user."
 msgstr "This message is hidden because you are blocking this user."
 
+#: src/features/tiles/components/TileInfoDialog.tsx:136
+msgid "This mini can't be found any more. Its author may have removed it."
+msgstr "This mini can't be found any more. Its author may have removed it."
+
+#: src/features/tiles/screens/TileAppScreen.tsx:76
+msgid "This mini can't be found. Its author may have removed it."
+msgstr "This mini can't be found. Its author may have removed it."
+
+#: src/features/tiles/actions.ts:44
+msgid "This mini can't be installed: its author isn't verified."
+msgstr "This mini can't be installed: its author isn't verified."
+
+#: src/features/tiles/components/TileCard.tsx:175
+#: src/features/tiles/play.ts:202
+#: src/features/tiles/screens/TileAppScreen.tsx:154
+msgid "This mini can't be played here: its author isn't verified."
+msgstr "This mini can't be played here: its author isn't verified."
+
+#: src/features/tiles/components/TileFrame.web.tsx:168
+msgid "This mini didn't load"
+msgstr "This mini didn't load"
+
 #: src/components/moderation/ReportDialog/index.tsx:325
 msgid "This moderation service does not support that report reason. Please choose a different reason or moderation service."
 msgstr "This moderation service does not support that report reason. Please choose a different reason or moderation service."
@@ -18332,7 +18967,7 @@ msgstr "This person is blocking you"
 msgid "This post claims to have been created on <0>{0}</0>, but was first seen by Bluesky on <1>{1}</1>."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1118
+#: src/view/com/composer/Composer.tsx:1166
 msgid "This post has already been edited."
 msgstr "This post has already been edited."
 
@@ -18349,12 +18984,12 @@ msgstr ""
 msgid "This post was deleted by its author"
 msgstr ""
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:860
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:861
 msgid "This post will be hidden from feeds and threads. This cannot be undone."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:411
-#: src/view/com/composer/Composer.tsx:1245
+#: src/view/com/composer/Composer.tsx:455
+#: src/view/com/composer/Composer.tsx:1293
 msgid "This post's author has disabled quote posts."
 msgstr ""
 
@@ -18370,7 +19005,7 @@ msgstr ""
 msgid "This reply is about the whole video."
 msgstr "This reply is about the whole video."
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:896
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:897
 msgid "This reply will be sorted into a hidden section at the bottom of your thread and will mute notifications for subsequent replies - both for yourself and others."
 msgstr ""
 
@@ -18411,6 +19046,18 @@ msgstr "This subject can no longer be appealed."
 #: src/screens/ModerationInbox/Notice.tsx:365
 msgid "This subject has already been appealed."
 msgstr "This subject has already been appealed."
+
+#: src/features/supplements/SupplementScreen.tsx:237
+msgid "This supplement changed in another editor. Reload the published version before editing again."
+msgstr "This supplement changed in another editor. Reload the published version before editing again."
+
+#: src/features/supplements/ArticlePicker.tsx:59
+msgid "This supplement is full. Remove an article to add another."
+msgstr "This supplement is full. Remove an article to add another."
+
+#: src/features/supplements/SupplementScreen.tsx:86
+msgid "This supplement isn’t available."
+msgstr "This supplement isn’t available."
 
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:165
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:88
@@ -18511,7 +19158,7 @@ msgstr ""
 msgid "This will remove @{0} from the quick access list."
 msgstr ""
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:889
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:890
 msgid "This will remove your post from this quote post for all users, and replace it with a placeholder."
 msgstr ""
 
@@ -18534,7 +19181,7 @@ msgstr ""
 msgid "Threaded"
 msgstr ""
 
-#: src/Navigation.tsx:527
+#: src/Navigation.tsx:587
 msgid "Threads Preferences"
 msgstr ""
 
@@ -18557,6 +19204,8 @@ msgstr "Timeline"
 
 #: src/components/SendErrorReportDialog.tsx:68
 #: src/features/profileLinks/components/LinkFormDialog.tsx:398
+#: src/features/supplements/SupplementScreen.tsx:456
+#: src/features/supplements/SupplementScreen.tsx:461
 msgid "Title"
 msgstr "Title"
 
@@ -18621,7 +19270,7 @@ msgstr "Toggle tall content"
 msgid "Toggle tallest card"
 msgstr "Toggle tallest card"
 
-#: src/screens/Moderation/index.tsx:443
+#: src/screens/Moderation/index.tsx:450
 msgid "Toggle to enable or disable adult content"
 msgstr ""
 
@@ -18646,6 +19295,11 @@ msgstr ""
 msgid "Too many contacts - you've exceeded the number of contacts you can import to find your friends"
 msgstr ""
 
+#: src/features/tiles/screens/AppsScreen.tsx:228
+msgctxt "category of minis"
+msgid "Tools"
+msgstr "Tools"
+
 #: src/features/mediaTime/components/MomentRoom.tsx:450
 #: src/features/mediaTime/components/MomentRoom.tsx:451
 #: src/screens/Hashtag.tsx:88
@@ -18662,7 +19316,7 @@ msgstr ""
 msgid "Top replies first"
 msgstr ""
 
-#: src/Navigation.tsx:698
+#: src/Navigation.tsx:758
 msgid "Topic"
 msgstr ""
 
@@ -18674,7 +19328,7 @@ msgstr ""
 msgid "Topics"
 msgstr "Topics"
 
-#: src/Navigation.tsx:583
+#: src/Navigation.tsx:643
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:287
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:299
 #: src/screens/Settings/NetworkServicesSettings/index.tsx:53
@@ -18739,6 +19393,11 @@ msgstr ""
 msgid "Trending"
 msgstr ""
 
+#: src/features/tiles/screens/AppsScreen.tsx:167
+msgctxt "heading: minis that are popular right now"
+msgid "Trending"
+msgstr "Trending"
+
 #. Accessibility label for the icon-only pill that shows currently trending/featured GIFs in the GIF picker.
 #: src/features/gifPicker/components/GifCategoryPills.tsx:45
 msgid "Trending GIFs"
@@ -18790,14 +19449,14 @@ msgstr "Try a different search term."
 #: src/features/frontpages/editorial/FeaturedFeeds.tsx:122
 #: src/features/frontpages/editorial/FeaturedFeeds.tsx:283
 #: src/features/frontpages/editorial/FeaturedFeeds.tsx:288
-#: src/features/frontpages/editorial/index.tsx:715
-#: src/features/frontpages/editorial/index.tsx:722
-#: src/features/frontpages/editorial/index.tsx:948
-#: src/features/frontpages/editorial/index.tsx:954
-#: src/features/frontpages/editorial/ResourceSlot.tsx:146
-#: src/features/frontpages/editorial/ResourceSlot.tsx:151
-#: src/features/frontpages/editorial/SlotPicker.tsx:834
-#: src/features/frontpages/editorial/SlotPicker.tsx:845
+#: src/features/frontpages/editorial/index.tsx:743
+#: src/features/frontpages/editorial/index.tsx:750
+#: src/features/frontpages/editorial/index.tsx:976
+#: src/features/frontpages/editorial/index.tsx:982
+#: src/features/frontpages/editorial/ResourceSlot.tsx:177
+#: src/features/frontpages/editorial/ResourceSlot.tsx:182
+#: src/features/frontpages/editorial/SlotPicker.tsx:964
+#: src/features/frontpages/editorial/SlotPicker.tsx:975
 #: src/features/frontpages/FrontpageScreen.tsx:46
 #: src/features/frontpages/FrontpageScreen.tsx:51
 #: src/features/frontpages/PublicationScreen.tsx:52
@@ -18810,6 +19469,16 @@ msgstr "Try a different search term."
 #: src/features/newsFeed/components/interests/InterestEditor.tsx:750
 #: src/features/newsFeed/components/NewsFeedTab.tsx:92
 #: src/features/newsFeed/components/NewsFeedTab.tsx:97
+#: src/features/supplements/SupplementScreen.tsx:150
+#: src/features/supplements/SupplementScreen.tsx:155
+#: src/features/supplements/SupplementsScreen.tsx:95
+#: src/features/supplements/SupplementsScreen.tsx:100
+#: src/features/tiles/components/TileCatalogue.tsx:86
+#: src/features/tiles/components/TileCatalogue.tsx:91
+#: src/features/tiles/screens/AppsScreen.tsx:323
+#: src/features/tiles/screens/AppsScreen.tsx:328
+#: src/features/tiles/screens/TileAppScreen.tsx:163
+#: src/features/tiles/screens/TileAppScreen.tsx:171
 #: src/screens/Settings/components/AccountFootprintDialog/index.tsx:138
 #: src/screens/Settings/components/AccountFootprintDialog/index.tsx:143
 #: src/screens/Settings/DecorationsSettings.tsx:299
@@ -18927,6 +19596,7 @@ msgid "Unapply Pull Request {currentChannel}"
 msgstr ""
 
 #: src/components/ageAssurance/AgeRestrictedScreen.tsx:43
+#: src/features/tiles/screens/AppsScreen.tsx:458
 msgid "Unavailable"
 msgstr ""
 
@@ -19055,6 +19725,23 @@ msgstr ""
 msgid "Unfortunately, none of your subscribed labelers supports this report type."
 msgstr ""
 
+#: src/features/tiles/components/TileActions.tsx:77
+msgctxt "action: remove an installed mini"
+msgid "Uninstall"
+msgstr "Uninstall"
+
+#: src/features/tiles/components/TileActions.tsx:69
+msgid "Uninstall {name}"
+msgstr "Uninstall {name}"
+
+#: src/features/tiles/components/TileInstallButton.tsx:59
+msgid "Uninstall this mini"
+msgstr "Uninstall this mini"
+
+#: src/features/tiles/actions.ts:57
+msgid "Uninstalled."
+msgstr "Uninstalled."
+
 #: src/screens/ModerationInbox/Report.tsx:184
 msgid "Unknown report reason"
 msgstr "Unknown report reason"
@@ -19079,7 +19766,7 @@ msgstr ""
 #. Like button, liked state: action followed by total likes.
 #. placeholder {0}: post.likeCount ?? 0
 #. placeholder {0}: shadow.likeCount ?? 0
-#: src/components/PostControls/index.tsx:248
+#: src/components/PostControls/index.tsx:249
 #: src/screens/PostThread/components/ReaderSeam.tsx:270
 msgid "Unlike ({0, plural, one {# like} other {# likes}})"
 msgstr ""
@@ -19213,11 +19900,11 @@ msgstr ""
 msgid "Unsubscribed from list"
 msgstr ""
 
-#: src/view/com/composer/text-input/TextInput.tsx:129
+#: src/view/com/composer/text-input/TextInput.tsx:202
 msgid "Unsupported clipboard content"
 msgstr "Unsupported clipboard content"
 
-#: src/view/com/composer/Composer.tsx:1789
+#: src/view/com/composer/Composer.tsx:1851
 msgid "Unsupported video type: {mimeType}"
 msgstr ""
 
@@ -19237,6 +19924,16 @@ msgstr "Untitled section"
 #: src/components/dialogs/nuxs/GroupChatsAnnouncement.tsx:159
 msgid "Up to 50 people"
 msgstr "Up to 50 people"
+
+#: src/features/supplements/components.tsx:54
+msgctxt "A supplement before its start date"
+msgid "Upcoming"
+msgstr "Upcoming"
+
+#: src/features/supplements/SupplementsScreen.tsx:123
+msgctxt "Supplements before their start date"
+msgid "Upcoming"
+msgstr "Upcoming"
 
 #: src/screens/Settings/components/OTAInfo.tsx:66
 #: src/screens/Settings/components/OTAInfo.tsx:82
@@ -19326,21 +20023,21 @@ msgstr ""
 msgid "Upload from Library"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2845
+#: src/view/com/composer/Composer.tsx:2917
 msgid "Uploading GIF..."
 msgstr ""
 
-#: src/lib/api/index.ts:447
-#: src/lib/api/index.ts:474
+#: src/lib/api/index.ts:523
+#: src/lib/api/index.ts:550
 msgid "Uploading images..."
 msgstr ""
 
-#: src/lib/api/index.ts:547
-#: src/lib/api/index.ts:571
+#: src/lib/api/index.ts:623
+#: src/lib/api/index.ts:647
 msgid "Uploading link thumbnail..."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2847
+#: src/view/com/composer/Composer.tsx:2919
 msgid "Uploading video..."
 msgstr ""
 
@@ -19501,11 +20198,11 @@ msgstr ""
 msgid "Verification failed, please try again."
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:398
+#: src/screens/Moderation/index.tsx:405
 msgid "Verification settings"
 msgstr ""
 
-#: src/Navigation.tsx:340
+#: src/Navigation.tsx:400
 #: src/screens/Moderation/VerificationSettings.tsx:34
 msgid "Verification Settings"
 msgstr ""
@@ -19641,7 +20338,7 @@ msgid "Video by {authorName}"
 msgstr "Video by {authorName}"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:405
+#: src/Navigation.tsx:465
 msgid "Video by @{0}"
 msgstr "Video by @{0}"
 
@@ -19649,7 +20346,7 @@ msgstr "Video by @{0}"
 msgid "Video failed to process"
 msgstr ""
 
-#: src/Navigation.tsx:766
+#: src/Navigation.tsx:826
 msgid "Video Feed"
 msgstr ""
 
@@ -19668,7 +20365,7 @@ msgstr ""
 msgid "Video Games"
 msgstr ""
 
-#: src/Navigation.tsx:418
+#: src/Navigation.tsx:478
 #: src/screens/PostInsights/index.tsx:72
 msgid "Video insights"
 msgstr "Video insights"
@@ -19689,7 +20386,7 @@ msgstr ""
 msgid "Video settings"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:2865
+#: src/view/com/composer/Composer.tsx:2937
 msgid "Video uploaded"
 msgstr ""
 
@@ -19704,8 +20401,8 @@ msgstr ""
 msgid "Videos"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:518
-#: src/view/com/composer/Composer.tsx:650
+#: src/view/com/composer/Composer.tsx:562
+#: src/view/com/composer/Composer.tsx:694
 #: src/view/com/composer/SelectMediaButton.tsx:446
 msgid "Videos must be 10 minutes or less."
 msgstr "Videos must be 10 minutes or less."
@@ -19714,7 +20411,7 @@ msgstr "Videos must be 10 minutes or less."
 msgid "View"
 msgstr "View"
 
-#: src/view/com/composer/Composer.tsx:1352
+#: src/view/com/composer/Composer.tsx:1404
 msgctxt "Action to view the post the user just created"
 msgid "View"
 msgstr ""
@@ -19751,13 +20448,18 @@ msgstr "View {0}’s profile"
 msgid "View {displayName}’s profile"
 msgstr "View {displayName}’s profile"
 
-#: src/features/frontpages/editorial/index.tsx:601
+#: src/features/frontpages/editorial/index.tsx:615
 msgid "View {masthead}’s profile"
 msgstr "View {masthead}’s profile"
+
+#: src/features/tiles/components/TileAuthor.tsx:52
+msgid "View {name}'s profile"
+msgstr "View {name}'s profile"
 
 #: src/features/frontpages/components/FrontpageMasthead.tsx:47
 #: src/features/frontpages/legacy/NewsroomMasthead.tsx:61
 #: src/features/frontpages/legacy/NewsroomMasthead.tsx:77
+#: src/features/tiles/components/TileAuthor.tsx:168
 msgid "View {name}’s profile"
 msgstr "View {name}’s profile"
 
@@ -19909,14 +20611,14 @@ msgstr "View photos in {0}"
 msgid "View photos in {title}"
 msgstr "View photos in {title}"
 
-#: src/view/com/composer/Composer.tsx:1347
+#: src/view/com/composer/Composer.tsx:1399
 msgid "View post"
 msgstr ""
 
 #: src/components/ProfileHoverCard/index.web.tsx:499
 #: src/components/ProfileHoverCard/index.web.tsx:519
 #: src/components/ProfileHoverCard/index.web.tsx:546
-#: src/features/frontpages/editorial/index.tsx:587
+#: src/features/frontpages/editorial/index.tsx:601
 #: src/screens/Atmosphere/components/AppDialog.tsx:173
 #: src/screens/Atmosphere/components/AppDialog.tsx:183
 #: src/screens/Atmosphere/components/FeaturedAppCard.tsx:173
@@ -19980,11 +20682,11 @@ msgstr ""
 msgid "View video"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:378
+#: src/screens/Moderation/index.tsx:385
 msgid "View your blocked accounts"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:318
+#: src/screens/Moderation/index.tsx:325
 msgid "View your default post interaction settings"
 msgstr ""
 
@@ -19993,15 +20695,15 @@ msgstr ""
 msgid "View your feeds and explore more"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:285
+#: src/screens/Moderation/index.tsx:291
 msgid "View your moderation inbox"
 msgstr "View your moderation inbox"
 
-#: src/screens/Moderation/index.tsx:348
+#: src/screens/Moderation/index.tsx:355
 msgid "View your moderation lists"
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:363
+#: src/screens/Moderation/index.tsx:370
 msgid "View your muted accounts"
 msgstr ""
 
@@ -20266,7 +20968,7 @@ msgstr ""
 msgid "We were unable to load your birthdate preferences. Please try again."
 msgstr ""
 
-#: src/screens/Moderation/index.tsx:542
+#: src/screens/Moderation/index.tsx:549
 msgid "We were unable to load your configured labelers at this time."
 msgstr ""
 
@@ -20355,7 +21057,7 @@ msgstr "We’re sorry, but your search could not be completed. Please try again 
 msgid "We're sorry, you cannot access this screen at this time."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1243
+#: src/view/com/composer/Composer.tsx:1291
 msgid "We're sorry! The post you are replying to has been deleted."
 msgstr ""
 
@@ -20469,7 +21171,7 @@ msgid "what’s up"
 msgstr "what’s up"
 
 #: src/view/com/auth/SplashScreen.web.tsx:90
-#: src/view/com/composer/Composer.tsx:1753
+#: src/view/com/composer/Composer.tsx:1809
 #: src/view/com/feeds/ComposerPrompt.tsx:206
 msgid "What's up?"
 msgstr ""
@@ -20641,7 +21343,7 @@ msgstr "Would you like to block this user and/or leave this conversation?"
 msgid "Would you like to save this as a draft before viewing your drafts?"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1668
+#: src/view/com/composer/Composer.tsx:1721
 msgid "Would you like to save this as a draft to edit later?"
 msgstr ""
 
@@ -20650,12 +21352,16 @@ msgstr ""
 msgid "Write a post"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1851
+#: src/features/tiles/components/TileActions.tsx:89
+msgid "Write a post with {name} in it"
+msgstr "Write a post with {name} in it"
+
+#: src/view/com/composer/Composer.tsx:1915
 msgid "Write post"
 msgstr ""
 
 #: src/screens/PostThread/components/ThreadComposePrompt.tsx:112
-#: src/view/com/composer/Composer.tsx:1751
+#: src/view/com/composer/Composer.tsx:1807
 msgid "Write your reply"
 msgstr ""
 
@@ -20706,11 +21412,11 @@ msgstr ""
 msgid "Yes, delete this Starter Pack"
 msgstr "Yes, delete this Starter Pack"
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:891
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:892
 msgid "Yes, detach"
 msgstr ""
 
-#: src/components/PostControls/PostMenu/PostMenuItems.tsx:898
+#: src/components/PostControls/PostMenu/PostMenuItems.tsx:899
 msgid "Yes, hide"
 msgstr ""
 
@@ -20839,11 +21545,11 @@ msgid "You can now sign in with your new password."
 msgstr ""
 
 #. Toast shown when the user tries to add more images but the post gallery is already at the cap
-#: src/view/com/composer/Composer.tsx:226
+#: src/view/com/composer/Composer.tsx:232
 msgid "You can only add up to {MAX_GALLERY_IMAGES, plural, other {# images}} per post"
 msgstr "You can only add up to {MAX_GALLERY_IMAGES, plural, other {# images}} per post"
 
-#: src/view/com/composer/Composer.tsx:1673
+#: src/view/com/composer/Composer.tsx:1726
 msgid "You can only save drafts up to 1000 characters."
 msgstr ""
 
@@ -20859,7 +21565,7 @@ msgstr ""
 msgid "You can only select one video at a time."
 msgstr ""
 
-#: src/features/frontpages/editorial/index.tsx:303
+#: src/features/frontpages/editorial/index.tsx:315
 msgid "You can pin up to 100 items, with up to 60 slots in a section."
 msgstr "You can pin up to 100 items, with up to 60 slots in a section."
 
@@ -21008,7 +21714,7 @@ msgstr ""
 msgid "You have temporarily reached the limit for video uploads. Please try again later."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1663
+#: src/view/com/composer/Composer.tsx:1716
 msgid "You have unsaved changes to this draft, would you like to save them?"
 msgstr ""
 
@@ -21166,7 +21872,7 @@ msgid "You will be eligible to appear in this Starter Pack again."
 msgstr "You will be eligible to appear in this Starter Pack again."
 
 #: src/screens/Settings/Settings.tsx:346
-#: src/view/shell/desktop/LeftNav.tsx:268
+#: src/view/shell/desktop/LeftNav.tsx:273
 msgid "You will be signed out of all your accounts."
 msgstr ""
 
@@ -21301,7 +22007,7 @@ msgstr ""
 msgid "You've reached the end of your feed! Find some more accounts to follow."
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:803
+#: src/view/com/composer/Composer.tsx:847
 msgid "You've reached the maximum number of drafts"
 msgstr ""
 
@@ -21513,7 +22219,7 @@ msgstr ""
 msgid "Your declared age is below the minimum required to use {0} in your region."
 msgstr "Your declared age is below the minimum required to use {0} in your region."
 
-#: src/screens/Moderation/index.tsx:270
+#: src/screens/Moderation/index.tsx:275
 msgid "Your declared age is under 18. Some settings below may be disabled. If this was a mistake, you may edit your birthdate in your <0>account settings</0>."
 msgstr ""
 
@@ -21587,7 +22293,7 @@ msgstr "Your hosting provider is detected automatically from the username you en
 
 #: src/features/newsFeed/components/interests/NewsInterestsSetup.tsx:141
 #: src/features/newsFeed/components/NewsFeedRightRail.tsx:106
-#: src/Navigation.tsx:670
+#: src/Navigation.tsx:730
 #: src/screens/Search/modules/ExploreInterestsCard.tsx:62
 #: src/screens/Settings/ContentAndMediaSettings.tsx:94
 #: src/screens/Settings/ContentAndMediaSettings.tsx:97
@@ -21615,6 +22321,14 @@ msgstr "Your links changed in another app. Reload your links to continue."
 #: src/screens/Signup/StepInfo/index.tsx:371
 msgid "Your location has been updated."
 msgstr ""
+
+#: src/features/tiles/screens/AppsScreen.tsx:153
+msgid "Your minis"
+msgstr "Your minis"
+
+#: src/features/tiles/screens/AppsScreen.tsx:320
+msgid "Your minis could not be loaded."
+msgstr "Your minis could not be loaded."
 
 #: src/components/dialogs/MutedWords.tsx:380
 msgid "Your muted words"
@@ -21673,21 +22387,21 @@ msgstr "Your post was removed"
 msgid "Your post was restored"
 msgstr "Your post was restored"
 
-#: src/view/com/composer/Composer.tsx:1343
+#: src/view/com/composer/Composer.tsx:1395
 msgid "Your post was sent"
 msgstr ""
 
-#: src/view/com/composer/Composer.tsx:1126
+#: src/view/com/composer/Composer.tsx:1174
 msgid "Your post was updated"
 msgstr "Your post was updated"
 
 #: src/features/frontpages/editorial/FillMenu.tsx:64
 #: src/features/frontpages/editorial/FillMenu.tsx:97
-#: src/features/frontpages/editorial/SlotPicker.tsx:584
+#: src/features/frontpages/editorial/SlotPicker.tsx:714
 msgid "Your posts"
 msgstr "Your posts"
 
-#: src/view/com/composer/Composer.tsx:1340
+#: src/view/com/composer/Composer.tsx:1392
 msgid "Your posts were sent"
 msgstr ""
 
@@ -21712,11 +22426,11 @@ msgstr "Your profile, posts, and everything else in your Atmosphere account will
 msgid "Your pronouns show next to your handle on your profile."
 msgstr "Your pronouns show next to your handle on your profile."
 
-#: src/view/com/composer/Composer.tsx:1342
+#: src/view/com/composer/Composer.tsx:1394
 msgid "Your reply was sent"
 msgstr ""
 
-#: src/Navigation.tsx:306
+#: src/Navigation.tsx:362
 #: src/screens/ModerationInbox/Report.tsx:113
 msgid "Your report"
 msgstr "Your report"
@@ -21767,7 +22481,13 @@ msgstr "Your subscription is active"
 msgid "Your subscription will not renew"
 msgstr "Your subscription will not renew"
 
-#: src/view/com/composer/Composer.tsx:1698
+#: src/features/frontpages/editorial/index.tsx:669
+#: src/features/supplements/SupplementsScreen.tsx:45
+#: src/Navigation.tsx:304
+msgid "Your supplements"
+msgstr "Your supplements"
+
+#: src/view/com/composer/Composer.tsx:1751
 msgid "Your thread has empty posts that will be skipped. The remaining posts will be published as a thread."
 msgstr "Your thread has empty posts that will be skipped. The remaining posts will be published as a thread."
 
