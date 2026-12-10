@@ -1,4 +1,12 @@
-import {createContext, use, useImperativeHandle, useRef, useState} from 'react'
+import {
+  Children,
+  createContext,
+  isValidElement,
+  use,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
 import {
   type LayoutChangeEvent,
   ScrollView,
@@ -30,6 +38,9 @@ import {
 
 /** The page padding a shelf bleeds into, set by `SectionStack`. */
 const PagePadding = createContext(0)
+
+/** Narrowest a scaled shelf card gets, such as a vertical short. */
+const MIN_SCALED_SHELF_WIDTH = 140
 
 /** Content width of the stack, before any section has measured itself. */
 const STACK_MAX_WIDTH = 1400
@@ -183,6 +194,7 @@ export function Section<T>({
   renderItem,
   accentIndex,
   actions = [],
+  shelfWidthScale,
   testID,
 }: {
   title?: string
@@ -197,6 +209,11 @@ export function Section<T>({
   /** The one item to accent, such as a breaking lead. */
   accentIndex?: number
   actions?: SectionAction[]
+  /**
+   * In a shelf, an item's width relative to a standard card: 0.45 for a
+   * vertical short beside 16:9 videos. Defaults to 1.
+   */
+  shelfWidthScale?: (item: T) => number
   testID?: string
 }) {
   const window = useWindowDimensions()
@@ -250,6 +267,7 @@ export function Section<T>({
             }
             keyFor={index => keyExtractor(items[index])}
             shelfRef={scroller}
+            shelfScale={index => shelfWidthScale?.(items[index]) ?? 1}
           />
         ))}
       </View>
@@ -267,6 +285,7 @@ function BlockView({
   renderShelfItem,
   keyFor,
   shelfRef,
+  shelfScale,
 }: {
   block: Block
   width: number
@@ -276,6 +295,7 @@ function BlockView({
   renderShelfItem: (index: number, size: 'medium' | 'small') => React.ReactNode
   keyFor: (index: number) => string
   shelfRef: React.RefObject<ShelfHandle | null>
+  shelfScale: (index: number) => number
 }) {
   switch (block.type) {
     case 'large':
@@ -333,7 +353,12 @@ function BlockView({
       return (
         <Shelf
           ref={shelfRef}
-          itemWidth={shelfItemWidth(width, block.perView, gap)}
+          widths={block.indices.map(index =>
+            Math.max(
+              MIN_SCALED_SHELF_WIDTH,
+              shelfItemWidth(width, block.perView, gap) * shelfScale(index),
+            ),
+          )}
           gap={gap}>
           {block.indices.map(index => (
             <View key={keyFor(index)}>
@@ -414,6 +439,56 @@ function ListPanel({
       ))}
     </View>
   )
+}
+
+/**
+ * A white panel of list rows with inset hairlines, for blocks a layout can't
+ * express, such as rows grouped under small sub-headings. Each child is one
+ * row. Wrap a row in `SectionListPanel.Plain` to leave out the line above
+ * it, for example the first row under a sub-heading.
+ */
+export function SectionListPanel({
+  children,
+  testID,
+}: {
+  children: React.ReactNode
+  testID?: string
+}) {
+  const t = useTheme()
+  const surfaces = useNewsSurfaces()
+  const rows = Children.toArray(children).filter(Boolean)
+  return (
+    <View
+      testID={testID}
+      style={[
+        a.overflow_hidden,
+        {borderRadius: 14, backgroundColor: surfaces.card},
+      ]}>
+      {rows.map((row, position) => (
+        <View key={isValidElement(row) && row.key != null ? row.key : position}>
+          {position > 0 && !isPlain(row) && (
+            <View
+              style={[
+                {height: 1, marginLeft: 16},
+                {backgroundColor: t.atoms.border_contrast_low.borderColor},
+              ]}
+            />
+          )}
+          {row}
+        </View>
+      ))}
+    </View>
+  )
+}
+
+/** A row of a `SectionListPanel` with no line above it, such as a sub-heading's first row. */
+function PlainRow({children}: {children: React.ReactNode}) {
+  return <>{children}</>
+}
+SectionListPanel.Plain = PlainRow
+
+function isPlain(node: React.ReactNode) {
+  return isValidElement(node) && node.type === PlainRow
 }
 
 function SectionHeader({
@@ -530,15 +605,22 @@ type ShelfHandle = {page: (direction: -1 | 1) => void}
  */
 function Shelf({
   ref,
-  itemWidth,
+  widths,
   gap,
   children,
 }: {
   ref: React.RefObject<ShelfHandle | null>
-  itemWidth: number
+  /** Each card's width, in order. */
+  widths: number[]
   gap: number
   children: React.ReactNode[]
 }) {
+  const itemWidth = widths[0] ?? 0
+  const uniform = widths.every(w => w === itemWidth)
+  const offsets = widths.reduce<number[]>(
+    (all, w, i) => [...all, i === 0 ? 0 : all[i - 1] + widths[i - 1] + gap],
+    [],
+  )
   const padding = use(PagePadding)
   const scrollView = useRef<React.ComponentRef<typeof ScrollView>>(null)
   const offset = useRef(0)
@@ -557,7 +639,8 @@ function Shelf({
       ref={scrollView}
       horizontal
       showsHorizontalScrollIndicator={false}
-      snapToInterval={itemWidth + gap}
+      snapToInterval={uniform ? itemWidth + gap : undefined}
+      snapToOffsets={uniform ? undefined : offsets}
       decelerationRate="fast"
       onLayout={e => (viewport.current = e.nativeEvent.layout.width)}
       onScroll={e => (offset.current = e.nativeEvent.contentOffset.x)}
@@ -570,7 +653,7 @@ function Shelf({
       {children.map((child, index) => (
         <View
           key={index}
-          style={[{width: itemWidth}, web({scrollSnapAlign: 'start'})]}>
+          style={[{width: widths[index]}, web({scrollSnapAlign: 'start'})]}>
           {child}
         </View>
       ))}
