@@ -328,28 +328,6 @@ function BlockView({
           ))}
         </View>
       )
-    case 'split':
-      return (
-        <View style={[a.flex_row, a.align_start, {gap}]}>
-          <View style={[{flex: 2, gap}]}>
-            {cell(block.lead, 'large')}
-            {splitRows(block.under, 2).map(row => (
-              <View
-                key={keyFor(row[0])}
-                style={[a.flex_row, a.align_stretch, {gap}]}>
-                {row.map(index => cell(index, 'medium'))}
-              </View>
-            ))}
-          </View>
-          <View style={{flex: 1}}>
-            <ListPanel
-              indices={block.rows}
-              keyFor={keyFor}
-              renderRow={renderRow}
-            />
-          </View>
-        </View>
-      )
     case 'rows':
       return (
         <View style={[a.flex_row, a.align_start, {gap}]}>

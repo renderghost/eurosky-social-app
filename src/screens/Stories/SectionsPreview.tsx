@@ -65,7 +65,7 @@ export function SectionsPreviewScreen() {
       actions: true,
     },
     {
-      note: 'Lead and a long list: medium cards fill the space under the lead',
+      note: 'Lead and a long list: the list runs in two columns under the lead',
       layout: 'leadList',
       title: 'Sport',
       items: mixed(2, 10),

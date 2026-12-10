@@ -27,7 +27,7 @@ export type Slot = {
 export type SectionLayout =
   /** Large, medium row, small row, then list rows. */
   | 'priority'
-  /** Large with list rows beside it (or below, when narrow). */
+  /** Large on its own row, then list rows below it. */
   | 'leadList'
   /** Three (or four, when wide) medium cards; a shelf when narrow. */
   | 'mediumRow'
@@ -107,16 +107,6 @@ export type Block =
        * than stretching them.
        */
       fill?: boolean
-    }
-  | {
-      /**
-       * Large on two thirds, list rows beside it. `under` are medium cards in
-       * two columns below the large one, so the two sides end near level.
-       */
-      type: 'split'
-      lead: number
-      under: number[]
-      rows: number[]
     }
   | {type: 'rows'; columns: number; indices: number[]; ranked: boolean}
   | {
@@ -220,29 +210,12 @@ export function planSection({
       ]
     }
 
-    case 'leadList': {
-      const rest = all.slice(1)
-      if (widthClass === 'desktop' || widthClass === 'wide') {
-        const under = balanceSplit(
-          width,
-          SPACING[widthClass].gap,
-          rest,
-          hasPicture,
-        )
-        return [
-          {
-            type: 'split',
-            lead: 0,
-            under,
-            rows: rest.filter(i => !under.includes(i)),
-          },
-        ]
-      }
+    /* A large card is always the only card on its row, at every width. */
+    case 'leadList':
       return [
         {type: 'large', index: 0},
-        ...rows(rest, widthClass === 'tablet' ? 2 : 1),
+        ...rows(range(1, count), widthClass === 'phone' ? 1 : 2),
       ]
-    }
 
     case 'mediumRow': {
       const pictured = all.filter(i => hasPicture[i])
@@ -363,49 +336,6 @@ export function splitColumns<T>(items: readonly T[], columns: number): T[][] {
   return range(0, columns)
     .map(c => items.slice(c * per, (c + 1) * per))
     .filter(column => column.length > 0)
-}
-
-/*
- * Rough heights for balancing a split, in pixels: a side-by-side large card
- * runs about 0.4 of its width tall, a medium card is a 16:9 picture plus about
- * 150 of text, and a list row with its 3:2 thumbnail about 100.
- */
-const SPLIT_LARGE_RATIO = 0.4
-const MEDIUM_TEXT_HEIGHT = 150
-const LIST_ROW_HEIGHT = 100
-/** A split's list keeps at least this many rows beside the large card. */
-const SPLIT_MIN_ROWS = 3
-
-/**
- * How many of a split's items move under the large card as medium cards, in
- * pairs (none, 1x2 or 2x2), so that the large card's column and the list
- * beside it end as close to level as they can. Only pictured items move, most
- * important first.
- */
-export function balanceSplit(
-  width: number,
-  gap: number,
-  rest: number[],
-  hasPicture: readonly boolean[],
-): number[] {
-  const leadWidth = ((width - gap) * 2) / 3
-  const cellWidth = (leadWidth - gap) / 2
-  const leadHeight = leadWidth * SPLIT_LARGE_RATIO
-  const mediumHeight = (cellWidth * 9) / 16 + MEDIUM_TEXT_HEIGHT
-  const pictured = rest.filter(i => hasPicture[i])
-  let best: number[] = []
-  let bestGap = Infinity
-  for (const count of [0, 2, 4]) {
-    if (count > pictured.length || rest.length - count < SPLIT_MIN_ROWS) break
-    const left = leadHeight + (count / 2) * (mediumHeight + gap)
-    const right = (rest.length - count) * LIST_ROW_HEIGHT
-    const difference = Math.abs(left - right)
-    if (difference < bestGap) {
-      bestGap = difference
-      best = pictured.slice(0, count)
-    }
-  }
-  return best
 }
 
 /** The width of one shelf card, never narrower than the small minimum. */
