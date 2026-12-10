@@ -189,6 +189,7 @@ import {NEWS_V2_ENABLED} from '#/features/newsFeed/config'
 import {NewsFeedScreen as LegacyNewsFeedScreen} from '#/features/newsFeed/legacy/NewsFeedScreen'
 import {NewsFeedScreen} from '#/features/newsFeed/NewsFeedScreen'
 import {NewsSettingsScreen} from '#/features/newsFeed/NewsSettingsScreen'
+import {ONBOARDING_PROTOTYPE_ENABLED} from '#/features/newsOnboarding/config'
 import {router} from '#/routes'
 
 const navigationRef = createNavigationContainerRef<RootNavigatorParams>()
@@ -242,6 +243,34 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
           NEWS_V2_ENABLED ? NewsSettingsScreen : NotFoundScreen
         }
         options={{title: title(msg`News preferences`), requireAuth: true}}
+      />
+      {/*
+       * The onboarding prototype carries invented headlines under real outlet
+       * names, so it must never ship. Its screens are required only behind an
+       * inline __DEV__, which production builds fold to false before bundling,
+       * so the prototype and its data never enter a production bundle.
+       */}
+      <Stack.Screen
+        name="NewsWelcome"
+        getComponent={() =>
+          __DEV__ && ONBOARDING_PROTOTYPE_ENABLED
+            ? (
+                require('#/features/newsOnboarding/WelcomeScreen') as typeof import('#/features/newsOnboarding/WelcomeScreen')
+              ).WelcomeScreen
+            : NotFoundScreen
+        }
+        options={{title: title(msg`Welcome to News`)}}
+      />
+      <Stack.Screen
+        name="NewsWelcomeHome"
+        getComponent={() =>
+          __DEV__ && ONBOARDING_PROTOTYPE_ENABLED
+            ? (
+                require('#/features/newsOnboarding/ForYouPreviewScreen') as typeof import('#/features/newsOnboarding/ForYouPreviewScreen')
+              ).ForYouPreviewScreen
+            : NotFoundScreen
+        }
+        options={{title: title(msg`For you`)}}
       />
       <Stack.Screen
         name="TodaySetup"

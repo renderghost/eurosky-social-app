@@ -153,6 +153,12 @@
         },
         "Article": {
           "contentWidth": "wide"
+        },
+        "NewsWelcome": {
+          "contentWidth": "wide"
+        },
+        "NewsWelcomeHome": {
+          "contentWidth": "wide"
         }
       }
     },

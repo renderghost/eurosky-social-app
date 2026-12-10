@@ -39,6 +39,9 @@ export type CommonNavigatorParams = {
   TodaySetup: undefined
   /** The reader's news preferences, the same form as the first run. */
   TodaySettings: undefined
+  /** Dev-only onboarding prototype (`src/features/newsOnboarding`). */
+  NewsWelcome: {persona?: 'new' | 'social'} | undefined
+  NewsWelcomeHome: undefined
   Frontpage: {name?: string; view?: 'conversation'}
   PublisherDirectory: undefined
   /** Every publication, filtered by the params, which are all optional. */
