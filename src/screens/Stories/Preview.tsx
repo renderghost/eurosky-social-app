@@ -10,6 +10,7 @@ import {
 import {atoms as a, useTheme} from '#/alf'
 import * as Layout from '#/components/Layout'
 import {OutletAvatarsPreviewProvider} from '#/components/news/OutletLogo'
+import {useNewsSurfaces} from '#/components/news/surfaces'
 import {Text} from '#/components/Typography'
 import {DutchApiError} from '#/features/news/dutch/errors'
 import {toArticlePage} from '#/features/stories/articlePage'
@@ -75,10 +76,14 @@ export function StoriesPreviewScreen() {
     ...storyGroupItems(groups, ['en']),
     {type: 'caughtUp' as const, key: 'caughtUp'},
   ]
+  const surfaces = useNewsSurfaces()
   return (
     <moderationOptsOverrideContext.Provider value={PREVIEW_MODERATION_OPTS}>
       <OutletAvatarsPreviewProvider value={PREVIEW_OUTLET_AVATARS}>
-        <Layout.Screen testID="storiesPreviewScreen">
+        <Layout.Screen
+          testID="storiesPreviewScreen"
+          noCenterBorders
+          style={{backgroundColor: surfaces.page}}>
           <Layout.Content>
             <View
               style={[
@@ -88,7 +93,9 @@ export function StoriesPreviewScreen() {
                 a.gap_2xl,
                 {maxWidth: 1400, alignSelf: 'center'},
               ]}>
-              <Section title="Article page (EUR-759)">
+              <Section
+                title="Article page (EUR-759)"
+                testID="previewArticlePage">
                 <ArticleBody
                   page={toArticlePage(
                     {...previewArticleLookup(), postUri: PREVIEW_POSTS[0].uri},
@@ -125,7 +132,7 @@ export function StoriesPreviewScreen() {
               <Section title="Article page: not in the archive">
                 <ArticleNotFound url="https://example.com/news/some-article" />
               </Section>
-              <Section title="Story page (EUR-757)">
+              <Section title="Story page (EUR-757)" testID="previewStoryPage">
                 <StoryBody
                   story={PREVIEW_STORY_PAGE}
                   related={PREVIEW_MORE_STORIES.slice(0, 7)}
@@ -246,14 +253,16 @@ export function StoriesPreviewScreen() {
 
 function Section({
   title,
+  testID,
   children,
 }: {
   title: string
+  testID?: string
   children: React.ReactNode
 }) {
   const t = useTheme()
   return (
-    <View style={[a.gap_xl]}>
+    <View testID={testID} style={[a.gap_xl]}>
       <View
         style={[
           a.pt_md,
