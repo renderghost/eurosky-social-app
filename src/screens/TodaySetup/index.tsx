@@ -34,6 +34,7 @@ import {
   placeSections,
 } from '#/features/newsPreferences/today'
 import {type NewsPreferences} from '#/features/newsPreferences/types'
+import {requestReveal} from '#/features/today/reveal'
 import {reset as resetNavigation} from '#/Navigation'
 import {
   ChecklistDrawer,
@@ -190,6 +191,7 @@ export function TodaySetupFlow() {
       onboarded: choseNothing(answered) ? 'skipped' : 'done',
       welcomed: false,
     })
+    requestReveal()
     /*
      * Reset rather than switch tabs: opened straight at /setup, the stack
      * holds nothing but this screen, so switching to Home went nowhere.

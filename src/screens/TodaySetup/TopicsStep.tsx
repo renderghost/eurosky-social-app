@@ -11,8 +11,8 @@ import {useDutchThemesQuery} from '#/features/news/dutch/queries'
 import {type DutchTheme} from '#/features/news/dutch/types'
 import {InTodayBadge} from '#/features/newsPreferences/components/InTodayBadge'
 import {HoverPressable} from '#/features/newsPreferences/components/parts'
+import {topicIcon} from '#/features/newsPreferences/topicIcons'
 import {type NewsPreferences} from '#/features/newsPreferences/types'
-import {topicIcon} from './topicIcons'
 
 /**
  * The news service's themes as big tiles, with what each covers and how
@@ -154,9 +154,7 @@ function TopicTile({
       }
       onPress={onPress}
       style={({hovered, pressed}) => [
-        a.flex_row,
-        a.align_center,
-        a.gap_lg,
+        gtMobile && [a.flex_row, a.align_center, a.gap_lg],
         {
           padding: gtMobile ? 20 : 16,
           borderRadius: 20,
@@ -176,86 +174,184 @@ function TopicTile({
             'background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease',
         }),
       ]}>
-      <View
-        style={[
-          a.align_center,
-          a.justify_center,
-          a.rounded_full,
-          {
-            width: 48,
-            height: 48,
-            backgroundColor: selected
-              ? t.palette.primary_500
-              : surfaces.accent.surface,
-          },
-        ]}>
-        <Icon
-          size="lg"
-          fill={selected ? t.palette.white : t.palette.primary_600}
-        />
-      </View>
-      <View style={[a.flex_1, a.gap_xs]}>
-        <Text
-          style={[
-            a.text_xl,
-            a.font_bold,
-            a.leading_tight,
-            {color: selected ? surfaces.accent.headline : t.atoms.text.color},
-          ]}>
-          {theme.name}
-        </Text>
-        {theme.description ? (
-          <Text
-            style={[
-              a.text_md,
-              a.leading_snug,
-              {
-                color: selected
-                  ? surfaces.accent.body
-                  : t.atoms.text_contrast_medium.color,
-              },
-            ]}>
-            {theme.description}
-          </Text>
-        ) : null}
-        {today && (
-          <Text
-            style={[
-              a.text_sm,
-              a.font_semi_bold,
-              {
-                color: selected
-                  ? surfaces.accent.meta
-                  : t.atoms.text_contrast_medium.color,
-              },
-            ]}>
-            {today}
-          </Text>
-        )}
-      </View>
-      <View style={[a.align_end, {minWidth: 96}]}>
-        {selected ? (
-          <InTodayBadge size="medium" />
-        ) : (
+      {gtMobile ? (
+        <>
           <View
             style={[
-              a.flex_row,
               a.align_center,
-              a.gap_2xs,
+              a.justify_center,
               a.rounded_full,
               {
-                height: 36,
-                paddingHorizontal: 14,
-                backgroundColor: t.palette.contrast_50,
+                width: 48,
+                height: 48,
+                backgroundColor: selected
+                  ? t.palette.primary_500
+                  : surfaces.accent.surface,
               },
             ]}>
-            <Plus size="sm" fill={t.atoms.text.color} />
-            <Text style={[a.text_md, a.font_bold, t.atoms.text]}>
-              {l({message: 'Add', context: 'add a topic to your news'})}
-            </Text>
+            <Icon
+              size="lg"
+              fill={selected ? t.palette.white : t.palette.primary_600}
+            />
           </View>
-        )}
-      </View>
+          <View style={[a.flex_1, a.gap_xs]}>
+            <Text
+              style={[
+                a.text_xl,
+                a.font_bold,
+                a.leading_tight,
+                {
+                  color: selected
+                    ? surfaces.accent.headline
+                    : t.atoms.text.color,
+                },
+              ]}>
+              {theme.name}
+            </Text>
+            {theme.description ? (
+              <Text
+                style={[
+                  a.text_md,
+                  a.leading_snug,
+                  {
+                    color: selected
+                      ? surfaces.accent.body
+                      : t.atoms.text_contrast_medium.color,
+                  },
+                ]}>
+                {theme.description}
+              </Text>
+            ) : null}
+            {today && (
+              <Text
+                style={[
+                  a.text_sm,
+                  a.font_semi_bold,
+                  {
+                    color: selected
+                      ? surfaces.accent.meta
+                      : t.atoms.text_contrast_medium.color,
+                  },
+                ]}>
+                {today}
+              </Text>
+            )}
+          </View>
+          <View style={[a.align_end, {minWidth: 96}]}>
+            {selected ? (
+              <InTodayBadge size="medium" />
+            ) : (
+              <View
+                style={[
+                  a.flex_row,
+                  a.align_center,
+                  a.gap_2xs,
+                  a.rounded_full,
+                  {
+                    height: 36,
+                    paddingHorizontal: 14,
+                    backgroundColor: t.palette.contrast_50,
+                  },
+                ]}>
+                <Plus size="sm" fill={t.atoms.text.color} />
+                <Text style={[a.text_md, a.font_bold, t.atoms.text]}>
+                  {l({message: 'Add', context: 'add a topic to your news'})}
+                </Text>
+              </View>
+            )}
+          </View>
+        </>
+      ) : (
+        /* Phones stack the card, so the words get the full width. */
+        <View style={[a.gap_sm]}>
+          <View style={[a.flex_row, a.align_center, a.gap_md]}>
+            <View
+              style={[
+                a.align_center,
+                a.justify_center,
+                a.rounded_full,
+                {
+                  width: 48,
+                  height: 48,
+                  backgroundColor: selected
+                    ? t.palette.primary_500
+                    : surfaces.accent.surface,
+                },
+              ]}>
+              <Icon
+                size="lg"
+                fill={selected ? t.palette.white : t.palette.primary_600}
+              />
+            </View>
+            <View style={[a.flex_1]}>
+              <Text
+                style={[
+                  a.text_xl,
+                  a.font_bold,
+                  a.leading_tight,
+                  {
+                    color: selected
+                      ? surfaces.accent.headline
+                      : t.atoms.text.color,
+                  },
+                ]}>
+                {theme.name}
+              </Text>
+            </View>
+          </View>
+          {theme.description ? (
+            <Text
+              style={[
+                a.text_md,
+                a.leading_snug,
+                {
+                  color: selected
+                    ? surfaces.accent.body
+                    : t.atoms.text_contrast_medium.color,
+                },
+              ]}>
+              {theme.description}
+            </Text>
+          ) : null}
+          {today && (
+            <Text
+              style={[
+                a.text_sm,
+                a.font_semi_bold,
+                {
+                  color: selected
+                    ? surfaces.accent.meta
+                    : t.atoms.text_contrast_medium.color,
+                },
+              ]}>
+              {today}
+            </Text>
+          )}
+          <View style={[a.flex_row, a.pt_xs]}>
+            {selected ? (
+              <InTodayBadge size="medium" />
+            ) : (
+              <View
+                style={[
+                  a.flex_row,
+                  a.align_center,
+                  a.gap_2xs,
+                  a.rounded_full,
+                  {
+                    height: 36,
+                    paddingHorizontal: 14,
+                    backgroundColor: t.palette.contrast_50,
+                  },
+                ]}>
+                <Plus size="sm" fill={t.atoms.text.color} />
+                <Text style={[a.text_md, a.font_bold, t.atoms.text]}>
+                  {l({message: 'Add', context: 'add a topic to your news'})}
+                </Text>
+              </View>
+            )}
+          </View>
+        </View>
+      )}
     </HoverPressable>
   )
 }

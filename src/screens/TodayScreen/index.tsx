@@ -60,6 +60,7 @@ import {
   type TodayListParams,
   useTodayStoryLists,
 } from '#/features/today/queries'
+import {clearReveal, revealPending} from '#/features/today/reveal'
 import {
   SAMPLE_DISCUSSING,
   SAMPLE_DISCUSSING_POSITIONS,
@@ -131,6 +132,9 @@ export function TodayScreen() {
    * reader leaves Today.
    */
   const firstVisit = onboarded && preferences.welcomed === false
+  /* The ready curtain and confetti: only straight after setup, never on load. */
+  const [reveal] = useState(revealPending)
+  useEffect(() => clearReveal(), [])
   const leave = useRef<() => void>(() => {})
   useEffect(() => {
     leave.current = () => {
@@ -599,7 +603,7 @@ export function TodayScreen() {
         </View>
       </Layout.Content>
       <PreferencesSheet control={preferencesControl} />
-      {firstVisit && <TodayReveal name={name} />}
+      {reveal && <TodayReveal name={name} />}
     </Layout.Screen>
   )
 

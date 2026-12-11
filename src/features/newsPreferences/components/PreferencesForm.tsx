@@ -12,7 +12,10 @@ import {
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
+import {Check_Stroke2_Corner0_Rounded as Check} from '#/components/icons/Check'
 import {PinLocation_Stroke2_Corner0_Rounded as PinLocation} from '#/components/icons/PinLocation'
+import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
+import {useNewsSurfaces} from '#/components/news/section'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 import {useDutchThemesQuery} from '#/features/news/dutch/queries'
@@ -28,8 +31,9 @@ import {
   suggestPlaces,
 } from '../places'
 import {suggestPublishers} from '../suggest'
+import {topicIcon} from '../topicIcons'
 import {type NewsPreferences} from '../types'
-import {QuestionCard, SubLabelText, SuggestChip, Tile} from './parts'
+import {HoverPressable, QuestionCard, SubLabelText, SuggestChip} from './parts'
 import {usePlaceKind, usePlaceSearch} from './PlacePickers'
 import {TagInput} from './TagInput'
 
@@ -58,52 +62,68 @@ export function PreferencesForm({
   update,
   answered,
   onAnnounce,
-  onFollowsChange,
 }: {
   preferences: NewsPreferences
   update: (change: Partial<NewsPreferences>) => void
   answered?: Partial<Answered>
   onAnnounce?: (message: string) => void
-  /** How many suggested publications the reader follows, when it changes. */
-  onFollowsChange?: (count: number) => void
 }) {
+  const t = useTheme()
   const announce = onAnnounce ?? (() => {})
+  const questions = [
+    <NameQuestion
+      key="name"
+      plain
+      preferences={preferences}
+      update={update}
+      answered={answered?.name}
+    />,
+    <HomeQuestion
+      key="home"
+      plain
+      preferences={preferences}
+      update={update}
+      answered={answered?.home}
+      announce={announce}
+    />,
+    <PlacesQuestion
+      key="places"
+      plain
+      locate={false}
+      preferences={preferences}
+      update={update}
+      answered={answered?.places}
+      announce={announce}
+    />,
+    <LanguagesQuestion
+      key="languages"
+      plain
+      preferences={preferences}
+      update={update}
+      answered={answered?.languages}
+      announce={announce}
+    />,
+    <TopicsQuestion
+      key="topics"
+      plain
+      preferences={preferences}
+      update={update}
+      answered={answered?.topics}
+      announce={announce}
+    />,
+  ]
   return (
-    <View style={[a.gap_md]}>
-      <HomeQuestion
-        preferences={preferences}
-        update={update}
-        answered={answered?.home}
-        announce={announce}
-      />
-      <PlacesQuestion
-        preferences={preferences}
-        update={update}
-        answered={answered?.places}
-        announce={announce}
-      />
-      <LanguagesQuestion
-        preferences={preferences}
-        update={update}
-        answered={answered?.languages}
-        announce={announce}
-      />
-      <TopicsQuestion
-        preferences={preferences}
-        update={update}
-        answered={answered?.topics}
-        announce={announce}
-      />
-      <PublishersQuestion
-        preferences={preferences}
-        answered={answered?.publishers}
-        onFollowsChange={onFollowsChange}
-      />
-      <NameQuestion
-        preferences={preferences}
-        update={update}
-        answered={answered?.name}
-      />
+    <View>
+      {questions.map((question, i) => (
+        <View
+          key={question.key}
+          style={[
+            a.py_xl,
+            i > 0 && [a.border_t, {borderColor: t.palette.contrast_100}],
+          ]}>
+          {question}
+        </View>
+      ))}
     </View>
   )
 }
@@ -115,6 +135,8 @@ type QuestionProps = {
   announce: (message: string) => void
   /** Without the card and its heading, for a page that has its own. */
   bare?: boolean
+  /** No card around it, for a form that lists questions close together. */
+  plain?: boolean
 }
 
 /** The country the device or network says the reader is in, if we know one. */
@@ -130,6 +152,7 @@ export function HomeQuestion({
   answered,
   announce,
   bare,
+  plain,
 }: QuestionProps) {
   const {t: l} = useLingui()
   const {placeName, placeIcon} = usePlaceNames()
@@ -150,7 +173,8 @@ export function HomeQuestion({
       title={l`Where do you live?`}
       hint={l`Your country gets a section of its own, and its biggest stories can reach your top stories.`}
       answered={answered}
-      bare={bare}>
+      bare={bare}
+      plain={plain}>
       <TagInput
         testID="newsPrefs-home-input"
         tags={home ? [home] : []}
@@ -250,7 +274,12 @@ export function PlacesQuestion({
   answered,
   announce,
   bare,
-}: QuestionProps) {
+  plain,
+  locate = true,
+}: QuestionProps & {
+  /** Offer “Use my location”. Off where another question already does. */
+  locate?: boolean
+}) {
   const {t: l} = useLingui()
   const {placeName, placeIcon} = usePlaceNames()
   const searchAll = usePlaceSearch('places')
@@ -271,9 +300,10 @@ export function PlacesQuestion({
     <QuestionCard
       testID="newsPrefs-places"
       title={l`Where do you want news from?`}
-      hint={l`Each place you add gets a section of its own. We’ve started you with the EU.`}
+      hint={l`We’ll show you news and publications from these places.`}
       answered={answered}
-      bare={bare}>
+      bare={bare}
+      plain={plain}>
       <TagInput
         testID="newsPrefs-places-input"
         tags={places}
@@ -287,7 +317,7 @@ export function PlacesQuestion({
         placeholder={l`Search continents and countries`}
         noMatch={l`No match. States and cities are coming later.`}
       />
-      <LocationSuggestion onPick={add} chosen={places} />
+      {locate && <LocationSuggestion onPick={add} chosen={places} />}
       {suggestions.length > 0 && (
         <View style={[a.gap_sm]}>
           <SubLabelText>
@@ -329,6 +359,7 @@ export function LanguagesQuestion({
   answered,
   announce,
   bare,
+  plain,
 }: QuestionProps) {
   const {t: l} = useLingui()
   const {placeName, languageName, ownLanguageName} = usePlaceNames()
@@ -350,7 +381,8 @@ export function LanguagesQuestion({
       title={l`In which languages do you read the news?`}
       hint={l`We only show stories and publications in languages you read.`}
       answered={answered}
-      bare={bare}>
+      bare={bare}
+      plain={plain}>
       <TagInput
         testID="newsPrefs-languages-input"
         tags={languages}
@@ -396,6 +428,7 @@ export function TopicsQuestion({
   answered,
   announce,
   bare,
+  plain,
 }: QuestionProps) {
   const {t: l, i18n} = useLingui()
   const {themes: unsorted, isLoading} = useDutchThemesQuery()
@@ -417,23 +450,19 @@ export function TopicsQuestion({
       title={l`Which news topics interest you?`}
       hint={l`Your news always opens with the top stories. Each topic you pick adds a section for it.`}
       answered={answered}
-      bare={bare}>
+      bare={bare}
+      plain={plain}>
       {isLoading ? (
         <EmptyLineText>{l`Loading topics…`}</EmptyLineText>
       ) : themes.length === 0 ? (
         <EmptyLineText>{l`Topics are not available right now.`}</EmptyLineText>
       ) : (
-        <View style={[a.flex_row, a.flex_wrap, a.gap_sm]}>
+        <View style={[a.gap_xs]}>
           {themes.map(theme => (
-            <Tile
+            <TopicRow
               key={theme.slug}
               testID={`newsPrefs-topic-${theme.slug}`}
-              label={theme.name}
-              detail={
-                topics.includes(theme.slug)
-                  ? l({message: 'Added', context: 'topic tile'})
-                  : l({message: 'Add', context: 'topic tile'})
-              }
+              theme={theme}
               selected={topics.includes(theme.slug)}
               onPress={() => toggle(theme.slug, theme.name)}
             />
@@ -585,6 +614,7 @@ export function NameQuestion({
   update,
   answered,
   bare,
+  plain,
 }: Omit<QuestionProps, 'announce'>) {
   const {t: l} = useLingui()
   const {currentAccount} = useSession()
@@ -594,9 +624,10 @@ export function NameQuestion({
     <QuestionCard
       testID="newsPrefs-name"
       title={l`What should we call you?`}
-      hint={l`We greet you by name at the top of your news. We’ve filled in your profile name.`}
+      hint={l`We greet you by name at the top of your news.`}
       answered={answered}
       bare={bare}
+      plain={plain}
       optional>
       <TextField.Root>
         <TextField.Input
@@ -610,6 +641,94 @@ export function NameQuestion({
         />
       </TextField.Root>
     </QuestionCard>
+  )
+}
+
+/** One topic as a row in a list: icon, name, and whether it is in. */
+function TopicRow({
+  theme,
+  selected,
+  onPress,
+  testID,
+}: {
+  theme: {slug: string; name: string; description: string | null}
+  selected: boolean
+  onPress: () => void
+  testID?: string
+}) {
+  const t = useTheme()
+  const {t: l} = useLingui()
+  const surfaces = useNewsSurfaces()
+  const Icon = topicIcon(theme)
+  return (
+    <HoverPressable
+      testID={testID}
+      accessibilityRole="checkbox"
+      accessibilityState={{checked: selected}}
+      accessibilityLabel={theme.name}
+      accessibilityHint={
+        selected
+          ? l`Takes this section out of your news`
+          : l`Adds a section for this topic to your news`
+      }
+      onPress={onPress}
+      style={({hovered}) => [
+        a.flex_row,
+        a.align_center,
+        a.gap_md,
+        a.px_md,
+        {
+          minHeight: 56,
+          paddingVertical: 10,
+          borderRadius: 14,
+          backgroundColor: selected
+            ? surfaces.accent.surface
+            : hovered
+              ? surfaces.rowHover
+              : 'transparent',
+        },
+      ]}>
+      <View
+        style={[
+          a.align_center,
+          a.justify_center,
+          a.rounded_full,
+          {
+            width: 36,
+            height: 36,
+            backgroundColor: selected
+              ? t.palette.primary_500
+              : surfaces.accent.surface,
+          },
+        ]}>
+        <Icon
+          size="md"
+          fill={selected ? t.palette.white : t.palette.primary_600}
+        />
+      </View>
+      <View style={[a.flex_1, a.gap_2xs]}>
+        <Text
+          style={[
+            a.text_md,
+            a.font_semi_bold,
+            {color: selected ? surfaces.accent.headline : t.atoms.text.color},
+          ]}>
+          {theme.name}
+        </Text>
+        {theme.description ? (
+          <Text
+            numberOfLines={1}
+            style={[a.text_sm, t.atoms.text_contrast_medium]}>
+            {theme.description}
+          </Text>
+        ) : null}
+      </View>
+      {selected ? (
+        <Check size="md" fill={t.palette.primary_600} />
+      ) : (
+        <Plus size="md" fill={t.atoms.text_contrast_medium.color} />
+      )}
+    </HoverPressable>
   )
 }
 

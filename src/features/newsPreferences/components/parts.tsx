@@ -20,6 +20,7 @@ export function QuestionCard({
   answered = false,
   optional = false,
   bare = false,
+  plain = false,
   children,
 }: {
   testID?: string
@@ -29,6 +30,8 @@ export function QuestionCard({
   optional?: boolean
   /** Only the answers, for a page that shows the question itself. */
   bare?: boolean
+  /** No card around it, for a form that lists questions close together. */
+  plain?: boolean
   children: React.ReactNode
 }) {
   const t = useTheme()
@@ -47,12 +50,16 @@ export function QuestionCard({
       testID={testID}
       role="group"
       aria-label={title}
-      style={[
-        a.rounded_lg,
-        gtMobile ? a.p_2xl : a.p_xl,
-        a.gap_lg,
-        {backgroundColor: surfaces.card, borderRadius: 22},
-      ]}>
+      style={
+        plain
+          ? [a.gap_md]
+          : [
+              a.rounded_lg,
+              gtMobile ? a.p_2xl : a.p_xl,
+              a.gap_lg,
+              {backgroundColor: surfaces.card, borderRadius: 22},
+            ]
+      }>
       <View style={[a.flex_row, a.align_start, a.justify_between, a.gap_md]}>
         <View style={[a.flex_1, a.gap_xs]}>
           <Text
